@@ -94,7 +94,17 @@ const jsonLdExtra = [
               {method.blocks.map((block) => (
                 <div class="space-y-1.5">
                   <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">{block.title}</div>
-                  <pre class="bg-black/50 rounded-xl p-4 font-mono text-xs text-slate-300 border border-white/5 whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
+                  <div class="bg-black/50 rounded-xl p-4 font-mono text-xs text-slate-300 border border-white/5 flex items-start justify-between gap-4">
+                    <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
+                    <button
+                      type="button"
+                      data-qs-copy={block.code}
+                      data-copy-method={method.id}
+                      class="shrink-0 px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
+                    >
+                      Copy
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -104,20 +114,70 @@ const jsonLdExtra = [
 
       <section class="space-y-4">
         <h2 class="text-2xl font-bold text-white tracking-tight">First prompt to try</h2>
-        <div class="glass-panel rounded-2xl border border-cyan-500/30 p-6">
+        <div class="glass-panel rounded-2xl border border-cyan-500/30 p-6 space-y-3">
           <p class="text-slate-400 text-sm leading-relaxed">
-            Once connected, pick your model in Feather Wand and ask something like:
+            Once connected, pick your model in Feather Wand and paste this prompt:
           </p>
-          <blockquote class="mt-3 font-mono text-cyan-300 text-sm border-l-2 border-cyan-500/40 pl-4">
-            "Generate a JMX test plan with 50 virtual users, a ramp-up of 30 seconds, and assertions on the
-            response time."
-          </blockquote>
-          <p class="text-xs text-slate-500 mt-4">
+          <div class="flex items-start justify-between gap-4 bg-black/40 rounded-xl p-4 border border-cyan-500/20">
+            <blockquote class="font-mono text-cyan-300 text-sm">
+              "Generate a JMX test plan with 50 virtual users, a ramp-up of 30 seconds, and assertions on the
+              response time."
+            </blockquote>
+            <button
+              type="button"
+              data-qs-copy="Generate a JMX test plan with 50 virtual users, a ramp-up of 30 seconds, and assertions on the response time."
+              data-copy-method="first_prompt"
+              class="shrink-0 px-3 py-1 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 text-xs font-mono transition"
+            >
+              Copy prompt
+            </button>
+          </div>
+          <p class="text-xs text-slate-500">
             Agent Mode is on by default, so the AI edits the plan directly. Switch to Chat under the message box any
             time you just want answers.
           </p>
         </div>
       </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Connection troubleshooting</h2>
+        <div class="glass-panel rounded-2xl border border-white/10 p-6 space-y-3 text-sm text-slate-400">
+          <p>
+            <strong class="text-slate-200">Ollama network error?</strong> Make sure the Ollama daemon is running locally
+            (<code class="text-cyan-300">ollama serve</code> on <code class="text-cyan-300">http://localhost:11434</code>) and
+            at least one model is pulled (e.g. <code class="text-cyan-300">ollama pull llama3.2</code>) before clicking
+            <em>Test connection</em>.
+          </p>
+          <p>
+            <strong class="text-slate-200">AWS Bedrock or corporate gateway?</strong> Configure credentials and endpoint
+            properties in <code class="text-cyan-300">bin/user.properties</code> and restart JMeter so the SDK picks up your
+            environment or AWS profile.
+          </p>
+        </div>
+      </section>
     </div>
   </main>
+
+  <script>
+    import { trackEvent } from "../utils/analytics";
+
+    document.querySelectorAll<HTMLButtonElement>("[data-qs-copy]").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.qsCopy ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          return;
+        }
+        trackEvent("install_command_copy", { method: btn.dataset.copyMethod, location: "quickstart" });
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      });
+    });
+  </script>
 </JMeterLayout>

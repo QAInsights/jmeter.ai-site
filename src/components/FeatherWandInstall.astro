@@ -3,25 +3,39 @@ interface Props {
   location: "hero" | "bottom";
 }
 const { location } = Astro.props;
-const command = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
+const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
+const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 ---
 
 <section class="glass-panel rounded-2xl border border-cyan-500/30 p-5 md:p-6 space-y-4" aria-label="Install Feather Wand 4.0">
-  <p class="text-xs font-mono tracking-widest text-cyan-400">AVAILABLE NOW · VERSION 4.0</p>
+  <p class="text-xs font-mono tracking-widest text-cyan-400">AVAILABLE NOW · FREE &amp; OPEN SOURCE (MIT)</p>
   <h2 class="text-xl md:text-2xl font-bold text-white">
     {location === "hero" ? "Install Feather Wand. Stay in JMeter." : "Ready to design, repair, and run?"}
   </h2>
-  <p class="text-sm text-slate-400">In JMeter, open Options → Plugins Manager → Available Plugins, search “Feather Wand”, then Apply Changes and Restart.</p>
-  <p class="text-xs text-slate-400">Or run from your JMeter directory with Plugins Manager installed (Linux / macOS):</p>
-  <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center min-w-0">
-    <code class="text-sm text-cyan-300 break-all min-w-0 flex-1">{command}</code>
-    <button type="button" data-fw-copy={command} data-location={location} class="shrink-0 px-4 py-2 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono" aria-label="Copy Feather Wand install command">Copy command</button>
+  <p class="text-sm text-slate-400">
+    In JMeter, open <strong class="text-slate-200">Options → Plugins Manager → Available Plugins</strong>, search
+    <strong class="text-slate-200">“Feather Wand”</strong>, then click <strong class="text-slate-200">Apply Changes and Restart</strong>.
+  </p>
+  <p class="text-xs text-slate-400">Or install from your JMeter directory via Plugins Manager CLI:</p>
+  <div class="space-y-2">
+    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
+      <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
+      <code class="text-xs sm:text-sm text-cyan-300 break-all min-w-0 flex-1">{commandWin}</code>
+      <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono" aria-label="Copy Windows Feather Wand install command">Copy</button>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+      <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">macOS / Linux</span>
+      <code class="text-xs sm:text-sm text-slate-200 break-all min-w-0 flex-1">{commandNix}</code>
+      <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono" aria-label="Copy macOS and Linux Feather Wand install command">Copy</button>
+    </div>
   </div>
-  <p data-fw-status aria-live="polite" class="text-xs text-slate-400"></p>
-  <p class="text-xs text-slate-400">Windows: use <code>bin\PluginsManagerCMD.bat</code> instead. Restart JMeter after installation, then open Tools → Feather Wand.</p>
+  <p data-fw-status aria-live="polite" class="text-xs text-cyan-300 min-h-[1rem]"></p>
+  <p class="text-xs text-slate-400">
+    Restart JMeter, then open Feather Wand via the toolbar wand button, <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">Ctrl+Shift+A</kbd> (<kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">⌘⇧A</kbd> on macOS), or <strong class="text-slate-200">Run → AI</strong>. Connect any provider in the UI—no restart required.
+  </p>
   <div class="flex flex-wrap gap-3">
-    <a href="https://github.com/QAInsights/jmeter-ai/releases/tag/v4.0.0" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download v4.0.0 →</a>
-    <a href="/quickstart" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Installation &amp; provider setup →</a>
+    <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download latest release →</a>
+    <a href="/quickstart" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">5-minute Quickstart &amp; provider setup →</a>
   </div>
 </section>
 
@@ -29,20 +43,32 @@ const command = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
   import { trackEvent } from "../utils/analytics";
 
   document.querySelectorAll<HTMLButtonElement>("[data-fw-copy]").forEach((button) => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = "1";
     button.addEventListener("click", async () => {
       const status = button.closest("section")?.querySelector("[data-fw-status]");
+      const original = button.textContent;
       try {
         await navigator.clipboard.writeText(button.dataset.fwCopy!);
-        if (status) status.textContent = "Copied! Paste into your terminal.";
+        if (status) status.textContent = "Copied! Paste into your JMeter directory terminal.";
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.textContent = original;
+        }, 2000);
       } catch {
         if (status) status.textContent = "Could not copy. Select and copy the command above.";
         return;
       }
-      trackEvent("feather_wand_install_copy", { location: button.dataset.location });
+      trackEvent("feather_wand_install_copy", {
+        location: button.dataset.location,
+        method: button.dataset.copyMethod,
+      });
     });
   });
 
   document.querySelectorAll<HTMLAnchorElement>("[data-fw-install]").forEach((link) => {
+    if (link.dataset.bound) return;
+    link.dataset.bound = "1";
     link.addEventListener("click", () => {
       trackEvent("feather_wand_install_click", { location: link.dataset.location, link_url: link.href });
     });
