@@ -49,23 +49,7 @@ const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
         class="glass-panel rounded-xl p-3 sm:p-4 text-left font-mono text-[11px] sm:text-xs flex items-center justify-between gap-3 sm:gap-4 border border-cyan-500/30 bg-black/40"
       >
         <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap min-w-0">
-          <span class="text-cyan-400 select-none shrink-0">$</span>
-          <span class="text-slate-300">{installNix}</span>
-        </div>
-        <button
-          type="button"
-          data-copy={installNix}
-          data-copy-method="cli_unix"
-          class="copy-btn shrink-0 px-2.5 sm:px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition text-xs"
-        >
-          Copy
-        </button>
-      </div>
-      <div
-        class="glass-panel rounded-xl p-3 sm:p-4 text-left font-mono text-[11px] sm:text-xs flex items-center justify-between gap-3 sm:gap-4 border border-white/10 bg-black/40"
-      >
-        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap min-w-0">
-          <span class="text-slate-500 select-none shrink-0">C:\&gt;</span>
+          <span class="text-cyan-400 select-none shrink-0">WIN</span>
           <span class="text-slate-300">{installWin}</span>
         </div>
         <button
@@ -77,10 +61,27 @@ const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
           Copy
         </button>
       </div>
+      <div
+        class="glass-panel rounded-xl p-3 sm:p-4 text-left font-mono text-[11px] sm:text-xs flex items-center justify-between gap-3 sm:gap-4 border border-white/10 bg-black/40"
+      >
+        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap min-w-0">
+          <span class="text-slate-400 select-none shrink-0">MAC / LINUX</span>
+          <span class="text-slate-300">{installNix}</span>
+        </div>
+        <button
+          type="button"
+          data-copy={installNix}
+          data-copy-method="cli_unix"
+          class="copy-btn shrink-0 px-2.5 sm:px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition text-xs"
+        >
+          Copy
+        </button>
+      </div>
     </div>
 
-    <p class="text-xs text-slate-500 pt-2">
-      Runs inside Apache JMeter 5.6.3+ on Java 17+. <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Get JMeter first</a> if you don't have it.
+    <p class="text-xs text-slate-400 pt-2">
+      Free &amp; open source (MIT) · Runs inside Apache JMeter 5.6.3+ on Java 17+ · Connect any cloud or local provider in-app with no restart.
+      <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Get JMeter first</a> if you don't have it.
     </p>
   </div>
 </section>
