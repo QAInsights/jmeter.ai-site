@@ -148,6 +148,16 @@ html {
   transform: scale(1);
 }
 
+/* Expand compact header controls toward a comfortable touch target without widening the bar. */
+.header-icon-action {
+  position: relative;
+}
+.header-icon-action::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
 /* ===== Architecture graph edges ===== */
 @keyframes edgeFlow {
   to {
