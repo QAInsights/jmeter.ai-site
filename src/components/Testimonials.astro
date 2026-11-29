@@ -1,0 +1,67 @@
+---
+import { testimonials, type Testimonial } from "../data/testimonials";
+
+const testimonialFormUrl = "https://forms.gle/gEMZ2w3MRYvMSNmD9";
+const hasTestimonials = testimonials.length > 0;
+
+const attributionFor = (testimonial: Testimonial) =>
+  [testimonial.role, testimonial.company].filter(Boolean).join(" · ");
+---
+
+{
+  hasTestimonials && (
+    <section id="testimonials" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
+      <div class="text-center space-y-4 mb-12">
+        <p class="text-cyan-400 text-xs font-mono tracking-[0.25em] uppercase">Testimonials</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
+          Real work, <span class="gradient-text">real feedback</span>
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto">
+          Practical feedback from engineers using JMeter.AI tools in real performance testing workflows.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {testimonials.map((testimonial) => (
+          <li class="h-full">
+            <figure class="glass-panel glass-panel-hover h-full rounded-2xl border border-white/10 p-6 flex flex-col justify-between gap-6 transition duration-300">
+              <blockquote class="space-y-4">
+                <svg
+                  class="w-8 h-8 text-cyan-400/70"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M9.6 5C6 7 3.8 10.1 3.8 14.2c0 3 1.8 4.8 4 4.8 2 0 3.5-1.4 3.5-3.4 0-1.8-1.2-3.1-3-3.1-.3 0-.7 0-.8.1.3-2 1.8-4.1 3.9-5.4L9.6 5Zm10 0c-3.6 2-5.8 5.1-5.8 9.2 0 3 1.8 4.8 4 4.8 2 0 3.5-1.4 3.5-3.4 0-1.8-1.2-3.1-3-3.1-.3 0-.7 0-.8.1.3-2 1.8-4.1 3.9-5.4L19.6 5Z" />
+                </svg>
+                <p class="text-slate-200 leading-relaxed text-pretty">{testimonial.quote}</p>
+              </blockquote>
+              <figcaption class="border-t border-white/10 pt-4">
+                <div class="font-semibold text-white">{testimonial.name}</div>
+                {attributionFor(testimonial) && (
+                  <div class="text-sm text-slate-400 mt-1">{attributionFor(testimonial)}</div>
+                )}
+                {testimonial.product && (
+                  <div class="text-cyan-400 text-xs font-mono mt-2">{testimonial.product}</div>
+                )}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      <div class="text-center mt-10">
+        <a
+          href={testimonialFormUrl}
+          data-nav-event="testimonial"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-panel hover:bg-white/10 text-cyan-300 font-medium transition border border-cyan-400/20"
+        >
+          Share your experience
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  )
+}
