@@ -265,6 +265,12 @@ const jsonLdExtra = [
       document.querySelectorAll<HTMLDetailsElement>("details.release-card:not([open])").forEach((details) => {
         details.open = true;
       });
+    } else {
+      document.addEventListener("beforematch", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const details = event.target.closest("details.release-card");
+        if (details instanceof HTMLDetailsElement) details.open = true;
+      });
     }
   </script>
 </JMeterLayout>
