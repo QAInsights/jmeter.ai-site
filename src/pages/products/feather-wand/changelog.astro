@@ -1,0 +1,495 @@
+---
+import JMeterLayout from "../../../layouts/JMeterLayout.astro";
+import { changelogEntries, changelogMajors, changelogNoteCount, changelogStats } from "../../../data/changelog";
+import { products, siteConfig } from "../../../data/products";
+
+const product = products.find((item) => item.id === "feather-wand")!;
+const latest = changelogEntries.find((entry) => entry.featured) ?? changelogEntries[0];
+const timelineEntries = changelogEntries.filter((entry) => entry.version !== latest.version);
+const openVersions = new Set(["4.0.0", "3.9.0", "3.8.9", "3.8.8"]);
+const versionAnchor = (version: string) => `v${version.replace(/\./g, "-")}`;
+const entriesFor = (major: string) => timelineEntries.filter((entry) => entry.major === major);
+
+const jsonLdExtra = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${siteConfig.url}/products/feather-wand/changelog/#webpage`,
+    name: "Feather Wand Changelog",
+    url: `${siteConfig.url}/products/feather-wand/changelog/`,
+    description: "Release history for Feather Wand, the AI-powered Apache JMeter assistant.",
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#feather-wand` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: changelogEntries.length,
+      itemListElement: changelogEntries.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `Feather Wand ${entry.version}`,
+        url: `${siteConfig.url}/products/feather-wand/changelog/#${versionAnchor(entry.version)}`,
+      })),
+    },
+  },
+];
+---
+
+<JMeterLayout
+  title="Feather Wand Changelog"
+  description="Every stable Feather Wand release, from the first JMeter AI assistant prototype to the current agentic workflow."
+  product={product}
+  includeProductFaqs={false}
+  jsonLdExtra={jsonLdExtra}
+>
+  <main class="px-6 py-12 md:py-16 relative">
+    <div class="max-w-7xl mx-auto space-y-14">
+      <nav aria-label="Breadcrumb">
+        <a
+          href="/products/feather-wand/"
+          class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition"
+        >
+          ← Back to Feather Wand
+        </a>
+      </nav>
+
+      <section class="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-transparent p-6 md:p-10">
+        <div class="absolute -top-24 right-0 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-fuchsia-500/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative z-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div class="space-y-5 max-w-4xl">
+            <p class="text-xs font-mono tracking-[0.25em] text-cyan-300 uppercase">Feather Wand release history</p>
+            <div class="space-y-4">
+              <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white">Changelog</h1>
+              <p class="text-lg md:text-xl text-slate-300 leading-relaxed">
+                Every stable Feather Wand release, from the first JMeter AI assistant prototype to the current agentic workflow.
+              </p>
+              <p class="text-sm md:text-base text-slate-400 leading-relaxed max-w-3xl">
+                This page tracks user-facing features, provider support, workflow improvements, fixes, and release-level changes. Entries are grounded in the public GitHub releases and the commit history behind each release.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="https://github.com/QAInsights/jmeter-ai/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono font-bold rounded-lg bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition"
+              >
+                GitHub releases ↗
+              </a>
+              <a
+                href="#release-timeline"
+                class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono font-medium rounded-lg glass-panel hover:bg-white/10 transition border border-white/10 text-slate-200"
+              >
+                Browse timeline
+              </a>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-3 gap-3 min-w-full sm:min-w-[430px]">
+            <div class="glass-panel rounded-2xl p-4 border border-white/10">
+              <dt class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">Releases</dt>
+              <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-white">{changelogStats.releaseCount}</dd>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-white/10">
+              <dt class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">Latest</dt>
+              <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-cyan-300">v{changelogStats.latestVersion}</dd>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-white/10">
+              <dt class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">First</dt>
+              <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-white">v{changelogStats.firstVersion}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="latest-release" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Latest release</p>
+            <h2 id="latest-release" class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
+              Feather Wand {latest.version}
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-200">{latest.date}</span>
+            <a href={latest.url} target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/10 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 transition">
+              GitHub release ↗
+            </a>
+            {latest.compareUrl && (
+              <a href={latest.compareUrl} target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/10 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 transition">
+                Compare ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <article class="glass-panel rounded-3xl border border-cyan-400/20 overflow-hidden">
+          <div class="h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500" aria-hidden="true"></div>
+          <div class="p-6 md:p-8 space-y-8">
+            <p class="text-slate-300 leading-relaxed text-base md:text-lg max-w-4xl">{latest.summary}</p>
+            <div class="grid gap-6 lg:grid-cols-2">
+              {latest.sections?.map((section) => (
+                <section class="rounded-2xl border border-white/10 bg-black/20 p-5" aria-labelledby={`latest-${section.title.toLowerCase()}`}>
+                  <h3 id={`latest-${section.title.toLowerCase()}`} class="text-sm font-mono tracking-widest uppercase text-cyan-300 mb-4">
+                    {section.title}
+                  </h3>
+                  <ul class="space-y-3">
+                    {section.items.map((item) => (
+                      <li class="flex gap-3 text-sm text-slate-300 leading-relaxed">
+                        <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-300 shrink-0" aria-hidden="true"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="release-timeline" aria-labelledby="timeline-heading" class="scroll-mt-24">
+        <div class="grid gap-8 lg:grid-cols-[220px_1fr]">
+          <aside class="hidden lg:block">
+            <nav class="sticky top-28 glass-panel rounded-2xl border border-white/10 p-4" aria-label="Release groups">
+              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mb-3">Versions</p>
+              <ul class="space-y-1">
+                {changelogMajors.map((major) => (
+                  <li>
+                    <a href={`#major-${major.replace(".", "-").replace("Initial", "initial")}`} class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-slate-400 hover:text-cyan-300 hover:bg-white/5 transition">
+                      <span>{major}</span>
+                      <span class="text-[10px] font-mono text-slate-600">{entriesFor(major).length + (major === latest.major ? 1 : 0)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="space-y-10">
+            <div class="space-y-3">
+              <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Archive</p>
+              <h2 id="timeline-heading" class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">Release timeline</h2>
+              <p class="text-slate-400 leading-relaxed max-w-3xl">
+                Stable releases only. Recent milestones are expanded; older entries use native disclosures so their contents remain searchable in the browser.
+              </p>
+            </div>
+
+            {changelogMajors.map((major) => {
+              const majorEntries = entriesFor(major);
+              if (majorEntries.length === 0 && major !== latest.major) return null;
+              const majorId = `major-${major.replace(".", "-").replace("Initial", "initial")}`;
+              return (
+                <section id={majorId} aria-labelledby={`${majorId}-heading`} class="scroll-mt-24 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <h3 id={`${majorId}-heading`} class="text-xl md:text-2xl font-bold text-white">{major} releases</h3>
+                    <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
+                    <span class="text-xs font-mono text-slate-500">{majorEntries.length + (major === latest.major ? 1 : 0)} versions</span>
+                  </div>
+
+                  <div class="release-list">
+                    {major === latest.major && (
+                      <details class="release-card featured-card" open id={versionAnchor(latest.version)}>
+                        <summary>
+                          <span class="summary-copy">
+                            <span class="release-version">v{latest.version}</span>
+                            <span class="release-date">{latest.date}</span>
+                          </span>
+                          <span class="release-badge">Latest</span>
+                        </summary>
+                        <div class="release-content">
+                          <p>{latest.summary}</p>
+                          <a href="#latest-release" class="release-link">Read the highlighted release notes ↑</a>
+                        </div>
+                      </details>
+                    )}
+
+                    {majorEntries.map((entry) => (
+                      <details
+                        class="release-card"
+                        id={versionAnchor(entry.version)}
+                        open={openVersions.has(entry.version)}
+                      >
+                        <summary>
+                          <span class="summary-copy">
+                            <span class="release-version">v{entry.version}</span>
+                            <span class="release-date">{entry.date}</span>
+                          </span>
+                          <span class="release-count">{changelogNoteCount(entry)} notes</span>
+                        </summary>
+                        <div class="release-content">
+                          {entry.sections?.map((section) => (
+                            <div class="release-section">
+                              <p class="release-section-title">{section.title}</p>
+                              <ul>
+                                {section.items.map((item) => (
+                                  <li>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                          {entry.highlights && entry.highlights.length > 0 && (
+                            <ul>
+                              {entry.highlights.map((highlight) => (
+                                <li>{highlight}</li>
+                              ))}
+                            </ul>
+                          )}
+                          <div class="release-links">
+                            <a href={entry.url} target="_blank" rel="noopener noreferrer" class="release-link">GitHub release ↗</a>
+                            {entry.compareUrl && (
+                              <a href={entry.compareUrl} target="_blank" rel="noopener noreferrer" class="release-link">Compare ↗</a>
+                            )}
+                          </div>
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-panel rounded-2xl border border-white/10 p-5 md:p-6" aria-labelledby="grounding-heading">
+        <h2 id="grounding-heading" class="text-lg font-bold text-white mb-2">Grounding and maintenance</h2>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-4xl">
+          This changelog is based on the public release notes in <a href="https://github.com/QAInsights/jmeter-ai/releases" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">QAInsights/jmeter-ai</a>, with commit-history analysis used where early release notes were brief. Add a new entry only when a stable GitHub release is published. Release candidates stay out of the public timeline unless they contain a user-facing migration or breaking-change warning.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    if (!("onbeforematch" in HTMLElement.prototype)) {
+      document.querySelectorAll<HTMLDetailsElement>("details.release-card:not([open])").forEach((details) => {
+        details.open = true;
+      });
+    } else {
+      document.addEventListener("beforematch", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const details = event.target.closest("details.release-card");
+        if (details instanceof HTMLDetailsElement) details.open = true;
+      });
+    }
+  </script>
+</JMeterLayout>
+
+<style>
+  .release-list {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .release-list::before {
+    content: "";
+    position: absolute;
+    left: 1.05rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(0, 229, 255, 0.5), rgba(255, 255, 255, 0.08));
+  }
+
+  .release-card {
+    position: relative;
+    margin-left: 2.1rem;
+    overflow: clip;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    background: rgba(18, 21, 30, 0.72);
+    backdrop-filter: blur(16px);
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+
+  .release-card::before {
+    content: "";
+    position: absolute;
+    left: -1.35rem;
+    top: 1.35rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #00e5ff;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+  }
+
+  .release-card[open] {
+    border-color: rgba(0, 229, 255, 0.28);
+    background: rgba(18, 21, 30, 0.9);
+  }
+
+  .featured-card {
+    border-color: rgba(0, 229, 255, 0.35);
+  }
+
+  .release-card summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .release-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .release-card summary::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    flex-shrink: 0;
+    background: #67e8f9;
+    clip-path: polygon(20% 0, 80% 0, 50% 100%);
+    transform: rotate(-90deg);
+    transition: transform 180ms ease;
+  }
+
+  .release-card[open] summary::before {
+    transform: rotate(0deg);
+  }
+
+  .release-card summary:focus-visible {
+    outline: 2px solid #00e5ff;
+    outline-offset: -2px;
+  }
+
+  .summary-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .release-version {
+    color: white;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .release-date {
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .release-count,
+  .release-badge {
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.3rem 0.55rem;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .release-badge {
+    border-color: rgba(0, 229, 255, 0.4);
+    background: rgba(0, 229, 255, 0.1);
+    color: #67e8f9;
+  }
+
+  .release-content {
+    padding: 0 1.1rem 1.15rem 1.1rem;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .release-section + .release-section,
+  .release-section + ul {
+    margin-top: 1rem;
+  }
+
+  .release-section-title {
+    margin-bottom: 0.65rem;
+    color: #67e8f9;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .release-content ul {
+    display: grid;
+    gap: 0.65rem;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .release-content li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .release-content li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: #22d3ee;
+  }
+
+  .release-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .release-link {
+    color: #67e8f9;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-decoration: none;
+  }
+
+  .release-link:hover {
+    text-decoration: underline;
+  }
+
+  .release-card::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .release-card:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .release-card::details-content {
+      transition: block-size 220ms ease-in-out, content-visibility 220ms ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .release-card {
+      margin-left: 1.55rem;
+    }
+
+    .release-list::before {
+      left: 0.78rem;
+    }
+
+    .release-card::before {
+      left: -1.08rem;
+    }
+
+    .release-count {
+      display: none;
+    }
+  }
+</style>

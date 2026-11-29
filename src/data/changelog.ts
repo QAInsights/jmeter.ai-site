@@ -1,0 +1,555 @@
+export interface ChangelogSection {
+  title: string;
+  items: string[];
+}
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  major: "4.x" | "3.x" | "2.x" | "1.x" | "Initial";
+  url: string;
+  compareUrl?: string;
+  summary?: string;
+  sections?: ChangelogSection[];
+  highlights?: string[];
+  featured?: boolean;
+}
+
+const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releases/tag/${tag}`;
+
+export const changelogEntries: ChangelogEntry[] = [
+  {
+    version: "4.0.1",
+    date: "November 24, 2026",
+    major: "4.x",
+    url: release("v4.0.1"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.0...v4.0.1",
+    summary: "Feather Wand 4.0.1 makes the first-run experience easier, adds a free chat path, and improves Agent Mode efficiency.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Feather Wand Free: start chatting in JMeter without an account or API key. Free is selected by default when no other chat provider is configured, shows the remaining allowance, and is chat-only.",
+          "First-run provider setup: when no provider is ready, Feather Wand opens a provider connection flow from the welcome screen. Users can choose Free or connect a supported provider without restarting JMeter.",
+          "OpenCode V2: OpenCode chat supports the V2 CLI while retaining compatibility with V1.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Agent Mode edits: literal HTTP request bodies are preserved, and JMeter properties use native property types.",
+          "Usage visibility: per-turn request sizes and token usage appear in the JMeter log and Make it pass reports.",
+          "Agent efficiency: stable Claude prompts use prompt caching on supported Anthropic endpoints, and unchanged large test trees are replaced by short notices instead of being resent.",
+          "Telemetry dashboard: the adoption table now groups less common plugin versions under Other.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.0",
+    date: "November 4, 2026",
+    major: "4.x",
+    url: release("v4.0.0"),
+    highlights: [
+      "Introduced Workload Designer for building workload models visually, including deterministic workload shapes, AI workload suggestions, distributed capacity checks, non-HTTP sampler support, shell-specific commands, validation, and a Run action.",
+      "Added Workload Preflight checks for issues such as blank CSV filenames and out-of-bounds workload values.",
+      "Introduced Make it pass, a guarded agent workflow that runs a test plan, observes failures, iterates fixes, captures plan diffs, adds listeners and assertions, and reports progress inside JMeter.",
+      "Added OpenRouter as a chat and Agent Mode provider.",
+      "Added OpenCode as a subscription CLI provider.",
+      "Added a unified Connect a provider dialog with live reload, provider logos, saved-key reuse, Smart routing, and Apple on-device panes.",
+      "Added contextual chat starter cards for empty chats, including CSV-aware prompts.",
+      "Reduced the plugin jar size by downloading the ONNX runtime on demand for the current platform.",
+      "Expanded privacy-safe anonymous feature telemetry and PostHog forwarding in the telemetry worker.",
+    ],
+  },
+  {
+    version: "3.9.0",
+    date: "October 23, 2026",
+    major: "3.x",
+    url: release("v3.9.0"),
+    highlights: [
+      "Added Apple Foundation Models as an on-device provider, with no API key or cloud dependency. Agent Mode remains disabled while this provider is selected.",
+      "Added a short quick-start properties file for first-time users, including key-only setup, JSR223 refactor enablement, Gemini guidance, and Ollama notes.",
+      "Hardened the Apple provider with helper hash verification, transient status reprobing, context-length guidance, and safer partial-output behavior.",
+      "Improved telemetry accuracy for failed tool calls, declined confirmations, per-tool failure counters, and tool-name matching.",
+      "Fixed Record and Donate header button sizing.",
+    ],
+  },
+  {
+    version: "3.8.9",
+    date: "October 22, 2026",
+    major: "3.x",
+    url: release("v3.8.9"),
+    highlights: [
+      "Added MCP server support so external AI tools such as Claude Code, Cursor, and OpenAI Codex can inspect, navigate, and edit active JMeter test plans through standard tool calls.",
+      "Added local Smart Routing with ONNX Runtime and EmbeddingGemma, without requiring Ollama or external API keys. Ollama embedding routing remains supported.",
+      "Enabled Agent Mode by default and added a dedicated Stop button for safe cancellation between turns and tool calls.",
+      "Added Extract this in View Results Tree response panes, creating configured Regular Expression, JSON Path, or Boundary Extractors under the target sampler.",
+      "Added natural-language @sla parsing for response-time and error-rate assertions.",
+      "Added severity scoring and confidence indicators to failure triage.",
+      "Improved dependency isolation by relocating bundled Netty classes.",
+      "Improved docking stability, chat-history reliability, CLI context handling, and process scoping.",
+    ],
+  },
+  {
+    version: "3.8.8",
+    date: "October 12, 2026",
+    major: "3.x",
+    url: release("v3.8.8"),
+    highlights: [
+      "Added OpenAI and OpenRouter backends for Smart Routing and failure triage through the Decisions API.",
+      "Surfaced real provider error messages in Agent Mode instead of generic failure text.",
+      "Expanded anonymous telemetry for agent outcomes, tool calls, routing judgments, triage judgments, provider errors, model metadata, and backend configuration.",
+      "Added telemetry-worker reporting for retention, version adoption, Java, architecture, agent, model, Decisions backend, and grouped feature usage.",
+      "Improved Jev behavior when no valid TypeSafe key is configured.",
+      "Fixed CSV shareMode validation and prevented chat questions from reaching the element parser.",
+      "Documented missing configuration properties and improved CI reliability for Swing tests.",
+    ],
+  },
+  {
+    version: "3.8.6",
+    date: "September 30, 2026",
+    major: "3.x",
+    url: release("v3.8.6"),
+    highlights: [
+      "Added anonymous usage telemetry, enabled by default with clear opt-out controls. The daily ping contains a random install id, plugin, JMeter, Java, OS, CPU, and feature counters. It does not collect prompts, generated content, or test-plan data.",
+      "Added the Cloudflare Workers and D1 telemetry backend.",
+      "Added extensive coverage for agent dispatch, error paths, recording, correlation, element management, test-plan reload, think-time clamping, optimization, subscription CLI failures, and provider streaming.",
+    ],
+  },
+  {
+    version: "3.8.5",
+    date: "September 19, 2026",
+    major: "3.x",
+    url: release("v3.8.5"),
+    highlights: [
+      "Added optional Jev smart routing through TypeSafe, classifying Agent Mode requests into focused tool packs.",
+      "Added mid-run tool expansion through an expand_tools escape hatch, allowing the agent to grow a focused tool set safely.",
+      "Added Jev failure triage for connection, timeout, HTTP status, authentication, assertion, script, and configuration failures.",
+      "Kept Jev advisory-only and disabled by default behind explicit configuration flags.",
+      "Improved transcript cards and extracted agent command execution into a dedicated runner.",
+    ],
+  },
+  {
+    version: "3.8.4",
+    date: "September 17, 2026",
+    major: "3.x",
+    url: release("v3.8.4"),
+    highlights: [
+      "Added per-turn token usage logging for Agent Mode.",
+      "Improved Gemini quota handling with clearer 429 explanations in chat streaming and worker error paths.",
+      "Added configurable SDK retries for AI providers.",
+      "Added a GUI-testing workflow for validating Feather Wand against a local gateway stub.",
+    ],
+  },
+  {
+    version: "3.8.3",
+    date: "September 14, 2026",
+    major: "3.x",
+    url: release("v3.8.3"),
+    highlights: [
+      "Enabled Agent Mode for DeepSeek, Grok, and Meta Muse.",
+      "Raised the default agent iteration limit to 16 and raised agent and recording caps to 500.",
+      "Made the recording iteration cap configurable.",
+      "Improved agent validation by rejecting unknown property keys and defaulting HTTP samplers to GET.",
+      "Refreshed the model-capability catalog.",
+      "Documented corporate LLM gateway configuration and troubleshooting.",
+      "Updated test dependencies for newer JDKs.",
+    ],
+  },
+  {
+    version: "3.8.2",
+    date: "September 2, 2026",
+    major: "3.x",
+    url: release("v3.8.2"),
+    highlights: [
+      "Added an explicit Chat and Agent mode selector. Chat remains the safe default, and JMeter tool calls require Agent mode.",
+      "Added support for OpenAI-compatible and Anthropic-compatible gateways with custom base URLs, headers, and configured model lists.",
+      "Added header-only gateway authentication and plaintext HTTP warnings.",
+      "Improved gateway model discovery and filtering.",
+      "Refreshed the vendored model-capability catalog.",
+      "Updated provider setup guidance and screenshots.",
+    ],
+  },
+  {
+    version: "3.8.1",
+    date: "August 26, 2026",
+    major: "3.x",
+    url: release("v3.8.1"),
+    highlights: [
+      "Added ChatGPT, Codex, and Claude Code subscription providers using authentication managed by the local CLI.",
+      "Added sign-in status and actions in the model picker, custom model ids, bounded history replay, cancellation, and lifecycle hardening.",
+      "Modernized the chat and model-picker UI with search, provider metadata, context and cost details, favorites, recents, reasoning controls, attachments, context status, and Send or Stop actions.",
+      "Introduced unified Feather Wand branding across the README, Run menu, toolbar, chat, terminal, and assistant messages.",
+      "Fixed picker layout, custom-model dialog ownership, duplicate failed-CLI calls, and selected-model readability.",
+    ],
+  },
+  {
+    version: "3.8.0",
+    date: "August 16, 2026",
+    major: "3.x",
+    url: release("v3.8.0"),
+    highlights: [
+      "Added Google Gemini support for Agent Mode using the same tool registry, system prompt, safety gates, and iteration limits as Claude and OpenAI.",
+      "Added Gemini thinking-effort configuration for supported reasoning models.",
+      "Changed new Thread Groups to default to one thread and a one-second ramp-up.",
+      "Reworked the Donate button into a native-style control with animated gradient treatment.",
+      "Fixed Gemini tool-call id handling and blocked or empty response handling.",
+    ],
+  },
+  {
+    version: "3.7.0",
+    date: "August 15, 2026",
+    major: "3.x",
+    url: release("v3.7.0"),
+    highlights: [
+      "Restored the self-contained jar on Maven Central after thin artifacts in 3.5.0 and 3.6.1 caused runtime dependency failures.",
+      "Added conversation persistence and Markdown or HTML export.",
+      "Added context and cost statistics, review hardening, and Shift+Enter newline support.",
+      "Added impact previews to destructive-tool confirmation dialogs.",
+      "Added a prompt library with an @prompts picker.",
+      "Moved the vendored model-capability catalog to daily refreshes.",
+    ],
+  },
+  {
+    version: "3.6.1",
+    date: "August 6, 2026",
+    major: "3.x",
+    url: release("v3.6.1"),
+    highlights: [
+      "Improved the model selector with anchored search, pinned models, recent models, and cost or context metadata.",
+      "Added onboarding and UX polish with review hardening.",
+      "Patched dependency security alerts through Jackson and Log4j updates.",
+      "Adjusted release packaging for Maven Central. Commit history shows the shaded-artifact split introduced here was later corrected in v3.7.0.",
+    ],
+  },
+  {
+    version: "3.4.0",
+    date: "August 3, 2026",
+    major: "3.x",
+    url: release("v3.4.0"),
+    highlights: [
+      "Added file attachments for chat through paperclip selection, drag and drop, paste, smart digests, and inline context.",
+      "Improved the input composer with a ChatGPT-style interaction model.",
+      "Added an agent-run Thoughts card and agent effort override.",
+      "Switched Meta Muse to the Responses API for visible reasoning summaries.",
+      "Improved recording documentation, retention sweep behavior, and think-time parsing.",
+      "Updated pet interactions, donation UI, screenshots, and general UI polish.",
+    ],
+  },
+  {
+    version: "3.1.0",
+    date: "August 2, 2026",
+    major: "3.x",
+    url: release("v3.1.0"),
+    highlights: [
+      "Modernized chat with theme-aware colors, a polished composer, styled chat turns, richer Markdown, bubbles, and collapsible agent activity.",
+      "Added a card-based transcript layout.",
+      "Documented the agent tool-calling provider comparison matrix.",
+      "Documented missing CLI enable flags and terminal skip reasons.",
+      "Fixed assorted UI and terminal behavior issues.",
+    ],
+  },
+  {
+    version: "3.0.6",
+    date: "July 29, 2026",
+    major: "3.x",
+    url: release("v3.0.6"),
+    highlights: [
+      "Added AI-driven browser recording using Playwright and Claude.",
+      "Added an MCP client workflow for recording.",
+      "Added animated JMeter pets, including quill, monkey, glim, and peacock sprites.",
+      "Removed dead blind-planner and HAR-converter code from the recording workflow.",
+    ],
+  },
+  {
+    version: "3.0.4",
+    date: "July 26, 2026",
+    major: "3.x",
+    url: release("v3.0.4"),
+    highlights: ["Added OpenAI tool-calling support for Agent Mode."],
+  },
+  {
+    version: "3.0.3",
+    date: "July 17, 2026",
+    major: "3.x",
+    url: release("v3.0.3"),
+    highlights: [
+      "Added AWS Bedrock integration through the Converse API.",
+      "Expanded multi-provider model support and documented Bedrock configuration.",
+    ],
+  },
+  {
+    version: "3.0.2",
+    date: "July 16, 2026",
+    major: "3.x",
+    url: release("v3.0.2"),
+    highlights: [
+      "Added Meta Muse support.",
+      "Added @testplan command context integration.",
+    ],
+  },
+  {
+    version: "3.0.1",
+    date: "July 16, 2026",
+    major: "3.x",
+    url: release("v3.0.1"),
+    highlights: [
+      "Added x.ai Grok chat and CLI support.",
+      "Fixed terminal font configuration and CJK fallback behavior.",
+      "Fixed UI sequencing race conditions in the embedded terminal flow.",
+    ],
+  },
+  {
+    version: "3.0.0",
+    date: "July 13, 2026",
+    major: "3.x",
+    url: release("3.0.0"),
+    highlights: [
+      "Introduced the first agent-mode tool-calling workflow for JMeter test plans.",
+      "Added tools for reading and editing test plans, including element creation, duplication, renaming, reordering, opening, saving, correlation discovery and application, and test-result inspection.",
+      "Added an animated agent-activity glow in the JMeter tree during tool calls.",
+      "Added an end-to-end agent test harness and user-facing Agent Mode documentation.",
+      "Established the foundation for later multi-provider agent support.",
+    ],
+  },
+  {
+    version: "2.0.9",
+    date: "June 10, 2026",
+    major: "2.x",
+    url: release("v2.0.9"),
+    highlights: [
+      "Added Claude Fable support.",
+      "Added a polished animated gradient treatment.",
+      "Improved correlation detection and initialized correlation-engine regression coverage.",
+      "Fixed build metadata and miscellaneous issues.",
+    ],
+  },
+  {
+    version: "2.0.8",
+    date: "May 26, 2026",
+    major: "2.x",
+    url: release("v2.0.8"),
+    highlights: [
+      "Added Antigravity CLI support.",
+      "Added Google Gemini support.",
+      "Added GitHub Copilot CLI adapter coverage.",
+      "Improved correlation detection.",
+      "Removed Gemini CLI from the embedded CLI path while retaining Gemini model support through the provider integration.",
+    ],
+  },
+  {
+    version: "2.0.7",
+    date: "May 14, 2026",
+    major: "2.x",
+    url: release("v2.0.7"),
+    highlights: [
+      "Added DeepSeek support.",
+      "Published the plugin through the Maven repository workflow.",
+      "Added the initial correlation architecture.",
+    ],
+  },
+  {
+    version: "2.0.6",
+    date: "May 5, 2026",
+    major: "2.x",
+    url: release("v2.0.6"),
+    highlights: [
+      "Added support for multiple AI CLIs, including Claude Code, OpenAI Codex CLI, Gemini CLI, and OpenCode.",
+      "Introduced an adapter pattern for embedded AI CLI integrations.",
+      "Added response chime audio notifications.",
+      "Added unit coverage for response chime behavior.",
+    ],
+  },
+  {
+    version: "2.0.5",
+    date: "May 2, 2026",
+    major: "2.x",
+    url: release("v2.0.5"),
+    highlights: [
+      "Added streaming AI responses for Claude and OpenAI.",
+      "Fixed Chinese-character rendering issues.",
+      "Improved code-block behavior, tests, OpenAI SDK usage, and minor UI details.",
+    ],
+  },
+  {
+    version: "2.0.4",
+    date: "April 13, 2026",
+    major: "2.x",
+    url: release("v2.0.4"),
+    highlights: [
+      "Refactored the AI chat panel and supporting services.",
+      "Added donation support.",
+      "Fixed OpenAI service behavior.",
+      "Removed obsolete element-suggestion code.",
+    ],
+  },
+  {
+    version: "2.0.3",
+    date: "March 27, 2026",
+    major: "2.x",
+    url: release("v2.0.3"),
+    highlights: ["Fixed dark and light theme conflicts."],
+  },
+  {
+    version: "2.0.2",
+    date: "March 23, 2026",
+    major: "2.x",
+    url: release("v2.0.2"),
+    highlights: [
+      "Added Ollama model support, including thinking behavior.",
+      "Added the system prompt foundation for local-model interactions.",
+      "Expanded the chat panel for Ollama-driven linting, optimization, and wrapping workflows.",
+    ],
+  },
+  {
+    version: "2.0.1",
+    date: "March 2, 2026",
+    major: "2.x",
+    url: release("v2.0.1"),
+    highlights: [
+      "Fixed macOS launch behavior.",
+      "Expanded Claude binary discovery across Windows, Linux, and macOS paths.",
+      "Documented Claude Code installation.",
+    ],
+  },
+  {
+    version: "2.0.0",
+    date: "February 28, 2026",
+    major: "2.x",
+    url: release("v2.0.0"),
+    highlights: [
+      "Added Claude Code integration inside JMeter.",
+      "Introduced an embedded Claude Code panel and terminal workflow.",
+      "Added CLI binary discovery, test-plan serialization, and context handoff.",
+      "Fixed element refresh and Run button behavior.",
+    ],
+  },
+  {
+    version: "1.0.10",
+    date: "April 16, 2025",
+    major: "1.x",
+    url: release("v1.0.10"),
+    highlights: [
+      "Added IntelliSense for chat commands.",
+      "Improved @code and @usage interactions.",
+      "Polish focused on faster command discovery inside chat.",
+    ],
+  },
+  {
+    version: "1.0.9",
+    date: "April 6, 2025",
+    major: "1.x",
+    url: release("v1.0.9"),
+    highlights: [
+      "Added right-click JSR223 code refactoring.",
+      "Added configurable AI refactoring properties.",
+      "Added JUnit 5 and Mockito test coverage for the code refactorer.",
+      "Improved multi-model service integration.",
+      "Fixed dependency issues.",
+    ],
+  },
+  {
+    version: "1.0.8",
+    date: "March 30, 2025",
+    major: "1.x",
+    url: release("v1.0.8"),
+    highlights: [
+      "Removed redundant error logging in the code command handler.",
+      "Minor stability cleanup.",
+    ],
+  },
+  {
+    version: "1.0.7",
+    date: "March 27, 2025",
+    major: "1.x",
+    url: release("v1.0.7"),
+    highlights: [
+      "Added the @usage command.",
+      "Updated user documentation.",
+    ],
+  },
+  {
+    version: "1.0.6",
+    date: "March 23, 2025",
+    major: "1.x",
+    url: release("v1.0.6"),
+    highlights: [
+      "Added OpenAI integration.",
+      "Added the @wrap workflow.",
+      "Refactored AI service architecture for multiple providers.",
+      "Updated Claude model configuration.",
+      "Fixed OpenAI model loading.",
+    ],
+  },
+  {
+    version: "1.0.5",
+    date: "March 21, 2025",
+    major: "1.x",
+    url: release("v1.0.5"),
+    highlights: [
+      "Added @code for code-oriented assistance.",
+      "Added @lint for AI-powered element renaming.",
+      "Fixed zoom-in and zoom-out behavior.",
+      "Fixed renaming issues.",
+      "Added redo operations and continued UI refactoring.",
+    ],
+  },
+  {
+    version: "1.0.4",
+    date: "March 15, 2025",
+    major: "1.x",
+    url: release("v1.0.4"),
+    highlights: ["Added navigation buttons."],
+  },
+  {
+    version: "1.0.3",
+    date: "March 14, 2025",
+    major: "1.x",
+    url: release("v1.0.3"),
+    highlights: [
+      "Added natural-language JMeter element creation.",
+      "Expanded element-type mapping and synonym matching.",
+      "Added @optimize for element-specific performance recommendations.",
+      "Improved support for JMeter elements and cross-platform run scripts.",
+    ],
+  },
+  {
+    version: "1.0.2",
+    date: "March 6, 2025",
+    major: "1.x",
+    url: release("v1.0.2"),
+    highlights: [
+      "Updated JMeter core support to 5.6.3.",
+      "Improved JSR223 element mapping, TestBeanGUI behavior, and placement validation.",
+      "Improved multi-instruction message handling.",
+      "Fixed recognition of abbreviated HTTP request commands.",
+      "Fixed simple messages not reaching the AI.",
+      "Updated the welcome message with Groovy scripting help.",
+    ],
+  },
+  {
+    version: "0.0.1",
+    date: "March 3, 2025",
+    major: "Initial",
+    url: release("v0.0.1"),
+    highlights: [
+      "Introduced the first Feather Wand prototype for AI-assisted JMeter test-plan work.",
+      "Included chat-driven element suggestions, @this notation, split-pane interaction, CSV Data Set fixes, token and cursor handling improvements, and initial UI alignment work.",
+    ],
+  },
+];
+
+export const changelogMajors = ["4.x", "3.x", "2.x", "1.x", "Initial"] as const;
+
+export const changelogNoteCount = (entry: ChangelogEntry) =>
+  (entry.highlights?.length ?? 0) +
+  (entry.sections?.reduce((count, section) => count + section.items.length, 0) ?? 0);
+
+export const changelogStats = {
+  releaseCount: changelogEntries.length,
+  latestVersion: changelogEntries[0].version,
+  latestDate: changelogEntries[0].date,
+  firstVersion: changelogEntries[changelogEntries.length - 1].version,
+};
