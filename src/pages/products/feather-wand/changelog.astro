@@ -259,6 +259,14 @@ const jsonLdExtra = [
       </section>
     </div>
   </main>
+
+  <script>
+    if (!("onbeforematch" in HTMLElement.prototype)) {
+      document.querySelectorAll<HTMLDetailsElement>("details.release-card:not([open])").forEach((details) => {
+        details.open = true;
+      });
+    }
+  </script>
 </JMeterLayout>
 
 <style>
