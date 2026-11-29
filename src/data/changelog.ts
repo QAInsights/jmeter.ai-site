@@ -543,6 +543,10 @@ export const changelogEntries: ChangelogEntry[] = [
 
 export const changelogMajors = ["4.x", "3.x", "2.x", "1.x", "Initial"] as const;
 
+export const changelogNoteCount = (entry: ChangelogEntry) =>
+  (entry.highlights?.length ?? 0) +
+  (entry.sections?.reduce((count, section) => count + section.items.length, 0) ?? 0);
+
 export const changelogStats = {
   releaseCount: changelogEntries.length,
   latestVersion: changelogEntries[0].version,

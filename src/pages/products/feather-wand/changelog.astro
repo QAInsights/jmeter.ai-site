@@ -1,6 +1,6 @@
 ---
 import JMeterLayout from "../../../layouts/JMeterLayout.astro";
-import { changelogEntries, changelogMajors, changelogStats } from "../../../data/changelog";
+import { changelogEntries, changelogMajors, changelogNoteCount, changelogStats } from "../../../data/changelog";
 import { products, siteConfig } from "../../../data/products";
 
 const product = products.find((item) => item.id === "feather-wand")!;
@@ -214,14 +214,26 @@ const jsonLdExtra = [
                             <span class="release-version">v{entry.version}</span>
                             <span class="release-date">{entry.date}</span>
                           </span>
-                          <span class="release-count">{entry.highlights?.length ?? 0} notes</span>
+                          <span class="release-count">{changelogNoteCount(entry)} notes</span>
                         </summary>
                         <div class="release-content">
-                          <ul>
-                            {entry.highlights?.map((highlight) => (
-                              <li>{highlight}</li>
-                            ))}
-                          </ul>
+                          {entry.sections?.map((section) => (
+                            <div class="release-section">
+                              <p class="release-section-title">{section.title}</p>
+                              <ul>
+                                {section.items.map((item) => (
+                                  <li>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                          {entry.highlights && entry.highlights.length > 0 && (
+                            <ul>
+                              {entry.highlights.map((highlight) => (
+                                <li>{highlight}</li>
+                              ))}
+                            </ul>
+                          )}
                           <div class="release-links">
                             <a href={entry.url} target="_blank" rel="noopener noreferrer" class="release-link">GitHub release ↗</a>
                             {entry.compareUrl && (
@@ -374,6 +386,21 @@ const jsonLdExtra = [
     color: #cbd5e1;
     font-size: 0.9rem;
     line-height: 1.7;
+  }
+
+  .release-section + .release-section,
+  .release-section + ul {
+    margin-top: 1rem;
+  }
+
+  .release-section-title {
+    margin-bottom: 0.65rem;
+    color: #67e8f9;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .release-content ul {
