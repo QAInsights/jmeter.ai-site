@@ -8,11 +8,13 @@ interface Props {
   image?: string;
   /** When set, emit only this product's SoftwareApplication schema + breadcrumbs instead of all products. */
   product?: Product;
+  /** Whether to emit the product FAQ schema. Disable on pages that do not render the FAQs. */
+  includeProductFaqs?: boolean;
   /** Extra schema.org nodes appended to the JSON-LD @graph. */
   jsonLdExtra?: Record<string, unknown>[];
 }
 
-const { title = siteConfig.title, description = siteConfig.description, image = "/og.png", product, jsonLdExtra = [] } = Astro.props;
+const { title = siteConfig.title, description = siteConfig.description, image = "/og.png", product, includeProductFaqs = true, jsonLdExtra = [] } = Astro.props;
 const fullTitle = title === siteConfig.title ? `${title} | AI-Powered Tools for Apache JMeter` : `${title} | ${siteConfig.title}`;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://jmeter.ai";
 const _rawUrl = new URL(Astro.url?.pathname ?? "/", siteUrl + "/");
@@ -120,7 +122,7 @@ const jsonLd = {
       ],
     },
     ...(product ? [productSchema(product)] : products.map(productSchema)),
-    ...(product ? faqSchema(product) : []),
+    ...(product && includeProductFaqs ? faqSchema(product) : []),
     ...breadcrumbSchema,
     ...jsonLdExtra,
   ],
