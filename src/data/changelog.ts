@@ -19,13 +19,47 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.2",
+    date: "December 1, 2026",
+    major: "4.x",
+    url: release("v4.0.2"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.1...v4.0.2",
+    summary: "Feather Wand 4.0.2 adds deterministic CSV parameterization, a richer chat composer, and more reliable Agent Mode completion.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Parameterize this: a deterministic CSV parameterization workflow in Feather Wand chat with precise, atomic replacements, safe CSV reuse, and undo.",
+          "Parameterize in Agent Mode and MCP: the same deterministic parameterization is available as an Agent Mode and MCP tool.",
+          "AI sample rows: the Parameterize dialog can generate private AI sample rows, validated against inferred numeric and boolean types.",
+          "Rich composer: links and element mentions render as pills with official vector icons, hover details, and click-to-navigate, in a compact auto-growing shell.",
+          "Composer undo: undo and redo route to chat when the text history is empty, and composer drafts are preserved when dispatching menu commands.",
+          "P95 Bench welcome card: a new welcome card links to P95 Bench and stays visible on new chat, and the composer resizes with the chat panel.",
+          "Header actions: What's new and testimonial actions in the Feather Wand header, with theme-aware icons.",
+          "OpenAI Responses API: Agent Mode uses the Responses API for OpenAI reasoning models with follow-up turns; custom gateways stay on chat completions.",
+          "Plan import tool: the new import_plan_content tool imports JMX plan content, rejects plan fragments, and restores the current plan when imports fail.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Agent completion: the agent is told how to finish, save, and set ramp-up, nudged to apply raw JMX plans, and respects declined tool confirmations.",
+          "Element creation: agent-added elements are created with JMeter GUI defaults and placement checks, and controller GUI class mappings are corrected for JMeter 5.6.3.",
+          "Agent property tools: property list keys and schema aliases are normalized, malformed list edits are rejected, and list callers are pointed to the scalar property updater.",
+          "Telemetry: aggregate token usage reporting covers CLI chat and Gemini reasoning tokens, with capped pending totals.",
+          "Browser launch: Linux tries the browser fallback after a Desktop launch failure.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.1",
     date: "November 24, 2026",
     major: "4.x",
     url: release("v4.0.1"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.0...v4.0.1",
     summary: "Feather Wand 4.0.1 makes the first-run experience easier, adds a free chat path, and improves Agent Mode efficiency.",
-    featured: true,
     sections: [
       {
         title: "Added",

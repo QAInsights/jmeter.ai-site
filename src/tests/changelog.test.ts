@@ -16,7 +16,7 @@ describe("Feather Wand changelog data", () => {
   });
 
   it("starts with the latest stable release and ends with the initial release", () => {
-    expect(changelogEntries[0].version).toBe("4.0.1");
+    expect(changelogEntries[0].version).toBe("4.0.2");
     expect(changelogEntries[0].featured).toBe(true);
     expect(changelogEntries.at(-1)?.version).toBe("0.0.1");
   });
