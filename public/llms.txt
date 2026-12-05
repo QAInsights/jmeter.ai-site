@@ -7,6 +7,23 @@ tools, and learning resources for Apache JMeter - one of the world's most popula
 performance testing frameworks. All plugins are available in the official JMeter Plugins Manager
 and as open-source projects on GitHub, compatible with Apache JMeter 5.x and later.
 
+## When to Use JMeter.AI
+
+Use JMeter.AI when a user needs:
+- **Apache JMeter AI plugins & install commands**: Fetch structured plugin metadata, feature lists, and Plugins Manager IDs (`feather-wand-jmeter-ai-agent`, `superkey`, `prism`, `jmeter-studio-oss`, `readme-config-element`) from `GET https://jmeter.ai/api/v1/products` or `GET https://jmeter.ai/api/v1/products/{id}`.
+- **Performance testing sizing calculations**: Retrieve exact formulas and inputs for Little's Law virtual users, pacing, test data, load generator sizing, and bandwidth via `GET https://jmeter.ai/api/v1/calculators` or `GET https://jmeter.ai/api/v1/calculators/{id}`.
+- **Performance engineering LLM prompts**: Look up copy-ready prompts by category (`test-planning`, `jmeter-scripts`, `correlation`, `groovy-scripting`, `cicd`, etc.) via `GET https://jmeter.ai/api/v1/prompts` or `GET https://jmeter.ai/api/v1/prompts/{category}`.
+- **30-Day Performance Testing Challenge scenarios**: Fetch daily exercises, metrics, and solutions via `GET https://jmeter.ai/api/v1/challenge` or `GET https://jmeter.ai/api/v1/challenge/{day}` (`1`–`30`).
+- **Canonical JMeter scripting guidance**: Read `https://jmeter.ai/skill.md` for JMX structure, correlation, Groovy scripting, and CI/CD patterns.
+
+Do not use JMeter.AI to run live cloud load tests against external targets or to mutate state — the public JSON API is strictly read-only (`GET`, `HEAD`, `OPTIONS`).
+
+### How Agents Should Call JMeter.AI
+- Request `https://jmeter.ai/` with `Accept: text/markdown` for a Markdown homepage (returns `Vary: Accept`).
+- Query `https://jmeter.ai/api/v1/*` per `https://jmeter.ai/openapi.json` (discovered via `https://jmeter.ai/.well-known/api-catalog`).
+- Rate limit: 60 requests per 60 seconds per client, reported via `RateLimit-Policy`, `RateLimit`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers (`Retry-After` on HTTP `429`).
+- Full agent guidance: https://jmeter.ai/agent-instructions.md
+
 ## Products
 
 - [Feather Wand](https://jmeter.ai/products/feather-wand/): A full AI agent living inside Apache
@@ -100,7 +117,8 @@ Copy-ready prompt templates for performance engineers using ChatGPT, Claude, or 
 
 ## Machine-Readable Resources
 
-- [OpenAPI Specification](https://jmeter.ai/openapi.json): OpenAPI 3.1.0 schema for the public read-only JMeter.AI JSON catalog API (`/api/v1/health`, `/api/v1/products`, `/api/v1/calculators`, `/api/v1/prompts`, `/api/v1/challenge`) with structured JSON error responses.
+- [Agent Instructions](https://jmeter.ai/agent-instructions.md): When-to-use guidance, API calling conventions, and rate-limit rules for AI agents.
+- [OpenAPI Specification](https://jmeter.ai/openapi.json): OpenAPI 3.1.0 schema for the public read-only JMeter.AI JSON catalog API (`/api/v1/health`, `/api/v1/products`, `/api/v1/calculators`, `/api/v1/prompts`, `/api/v1/challenge`) with structured JSON error responses and RFC RateLimit headers.
 - [API Catalog](https://jmeter.ai/.well-known/api-catalog): RFC 9727 `application/linkset+json` API discovery document linking the OpenAPI spec, documentation, and health endpoint.
 - [Homepage (Markdown)](https://jmeter.ai/index.md): Markdown representation of the homepage (also served at `https://jmeter.ai/` when requesting `Accept: text/markdown`).
 - [skill.md](https://jmeter.ai/skill.md): Canonical JMeter skill for AI agents - test plan
@@ -116,6 +134,9 @@ Copy-ready prompt templates for performance engineers using ChatGPT, Claude, or 
 JMeter.AI is maintained by NaveenKumar Namachivayam, a performance engineering expert, open-source
 contributor, and content creator.
 
+- **About Page**: https://jmeter.ai/about/
+- **Contact Page**: https://jmeter.ai/contact/
+- **Privacy Policy**: https://jmeter.ai/privacy/
 - **Author**: NaveenKumar Namachivayam
 - **Website**: https://qainsights.com
 - **GitHub**: https://github.com/QAInsights

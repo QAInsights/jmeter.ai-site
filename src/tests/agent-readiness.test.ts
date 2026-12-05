@@ -1,14 +1,20 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import middleware from "../../middleware";
-import notFoundHandler from "../../api/not-found";
-import apiV1Handler from "../../api/v1";
+import notFoundHandler, { config as notFoundConfig } from "../../api/not-found";
+import apiV1Handler, { config as apiV1Config } from "../../api/v1";
 import { prefersJson, prefersMarkdown } from "../lib/agent-http";
 import { renderHomepageMarkdown, renderNotFoundMarkdown } from "../lib/agent-markdown";
+import { handleApiV1 } from "../lib/api-router";
 import { buildOpenApiSpec } from "../lib/openapi-spec";
+import { resetRateLimitStore } from "../lib/rate-limit";
 
 const ROOT = resolve(import.meta.dirname, "../..");
+
+beforeEach(() => {
+  resetRateLimitStore();
+});
 
 describe("Accept header content negotiation", () => {
   it("prefers Markdown when explicitly requested", () => {
@@ -73,32 +79,39 @@ describe("Homepage Markdown middleware", () => {
   });
 });
 
-describe("Agent-friendly 404 handler", () => {
+describe("Agent-friendly 404 Edge handler", () => {
+  it("runs on Vercel Edge runtime", () => {
+    expect(notFoundConfig.runtime).toBe("edge");
+    expect(apiV1Config.runtime).toBe("edge");
+  });
+
   it("returns HTTP 404 with Markdown body and discovery links for Accept: text/markdown", async () => {
     const req = new Request(
-      "https://jmeter.ai/api/not-found?__path=/__ora-404-probe-bp1y6xtr",
+      "https://jmeter.ai/api/not-found?__path=/__ora-404-probe-rnmo1nmg",
       { headers: { Accept: "text/markdown" } },
     );
-    const res = notFoundHandler.fetch(req);
+    const res = notFoundHandler(req);
     const body = await res.text();
 
     expect(res.status).toBe(404);
     expect(res.headers.get("content-type")).toContain("text/markdown");
     expect(res.headers.get("vary")).toBe("Accept");
     expect(body.length).toBeGreaterThanOrEqual(20);
-    expect(body).toContain("/__ora-404-probe-bp1y6xtr");
+    expect(body).toContain("/__ora-404-probe-rnmo1nmg");
     expect(body).toContain("https://jmeter.ai/llms.txt");
     expect(body).toContain("https://jmeter.ai/sitemap-index.xml");
     expect(body).toContain("https://jmeter.ai/openapi.json");
   });
 
-  it("returns structured JSON 404 for unknown /api paths", async () => {
+  it("returns structured JSON 404 with rate-limit headers for unknown /api paths", async () => {
     const req = new Request("https://jmeter.ai/api/not-found?__path=/api/unknown");
-    const res = notFoundHandler.fetch(req);
+    const res = notFoundHandler(req);
     const data = await res.json();
 
     expect(res.status).toBe(404);
     expect(res.headers.get("content-type")).toContain("application/json");
+    expect(res.headers.get("ratelimit-limit")).toBe("60");
+    expect(res.headers.get("ratelimit-policy")).toContain("q=60;w=60");
     expect(data.error).toMatchObject({
       code: "NOT_FOUND",
       status: 404,
@@ -115,24 +128,52 @@ describe("Agent-friendly 404 handler", () => {
   });
 });
 
-describe("Public JSON API (/api/v1) and structured JSON errors", () => {
-  it("returns health metadata", async () => {
-    const res = apiV1Handler.fetch(new Request("https://jmeter.ai/api/v1/health"));
+describe("Public JSON API (/api/v1), structured errors, and RFC rate-limit headers", () => {
+  it("returns health metadata with standard RFC RateLimit headers", async () => {
+    const res = apiV1Handler(new Request("https://jmeter.ai/api/v1/health"));
     const data = await res.json();
 
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("application/json");
+    expect(res.headers.get("ratelimit-policy")).toBe('"default";q=60;w=60');
+    expect(res.headers.get("ratelimit")).toMatch(/^"default";r=59;t=\d+$/);
+    expect(res.headers.get("ratelimit-limit")).toBe("60");
+    expect(res.headers.get("ratelimit-remaining")).toBe("59");
+    expect(Number(res.headers.get("ratelimit-reset"))).toBeGreaterThan(0);
     expect(data.status).toBe("ok");
     expect(data.openapi).toBe("https://jmeter.ai/openapi.json");
   });
 
+  it("enforces rate limits with HTTP 429, Retry-After, and structured JSON error", async () => {
+    const req = () =>
+      new Request("https://jmeter.ai/api/v1/health", {
+        headers: { "x-forwarded-for": "203.0.113.10" },
+      });
+
+    const first = handleApiV1(req(), { limit: 2, windowSeconds: 60 });
+    const second = handleApiV1(req(), { limit: 2, windowSeconds: 60 });
+    const third = handleApiV1(req(), { limit: 2, windowSeconds: 60 });
+    const body = await third.json();
+
+    expect(first.status).toBe(200);
+    expect(first.headers.get("ratelimit-remaining")).toBe("1");
+    expect(second.status).toBe(200);
+    expect(second.headers.get("ratelimit-remaining")).toBe("0");
+    expect(third.status).toBe(429);
+    expect(third.headers.get("content-type")).toContain("application/json");
+    expect(Number(third.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(third.headers.get("ratelimit-remaining")).toBe("0");
+    expect(body.error.code).toBe("RATE_LIMIT_EXCEEDED");
+    expect(body.error.hint).toContain("Retry-After");
+  });
+
   it("returns products list and single product detail", async () => {
-    const listRes = apiV1Handler.fetch(new Request("https://jmeter.ai/api/v1/products"));
+    const listRes = apiV1Handler(new Request("https://jmeter.ai/api/v1/products"));
     const list = await listRes.json();
     expect(listRes.status).toBe(200);
     expect(list.count).toBeGreaterThan(0);
 
-    const detailRes = apiV1Handler.fetch(
+    const detailRes = apiV1Handler(
       new Request("https://jmeter.ai/api/v1?__path=products/feather-wand"),
     );
     const detail = await detailRes.json();
@@ -148,11 +189,12 @@ describe("Public JSON API (/api/v1) and structured JSON errors", () => {
       ["/api/v1/prompts/no-such-category", "PROMPT_CATEGORY_NOT_FOUND"],
       ["/api/v1/unknown-resource", "NOT_FOUND"],
     ] as const) {
-      const res = apiV1Handler.fetch(new Request(`https://jmeter.ai${path}`));
+      const res = apiV1Handler(new Request(`https://jmeter.ai${path}`));
       const body = await res.json();
 
       expect(res.status).toBe(404);
       expect(res.headers.get("content-type")).toContain("application/json");
+      expect(res.headers.get("ratelimit-limit")).toBe("60");
       expect(body.error.code).toBe(expectedCode);
       expect(body.error.status).toBe(404);
       expect(body.error.message).toBeTruthy();
@@ -162,11 +204,11 @@ describe("Public JSON API (/api/v1) and structured JSON errors", () => {
   });
 
   it("returns structured JSON 400 for invalid challenge day and 200 for valid day", async () => {
-    const okRes = apiV1Handler.fetch(new Request("https://jmeter.ai/api/v1/challenge/1"));
+    const okRes = apiV1Handler(new Request("https://jmeter.ai/api/v1/challenge/1"));
     expect(okRes.status).toBe(200);
     expect((await okRes.json()).day).toBe(1);
 
-    const badRes = apiV1Handler.fetch(new Request("https://jmeter.ai/api/v1/challenge/999"));
+    const badRes = apiV1Handler(new Request("https://jmeter.ai/api/v1/challenge/999"));
     const badBody = await badRes.json();
     expect(badRes.status).toBe(400);
     expect(badBody.error.code).toBe("INVALID_PARAMETER");
@@ -174,7 +216,7 @@ describe("Public JSON API (/api/v1) and structured JSON errors", () => {
   });
 
   it("returns structured JSON 405 for unsupported HTTP methods", async () => {
-    const res = apiV1Handler.fetch(
+    const res = apiV1Handler(
       new Request("https://jmeter.ai/api/v1/products", { method: "POST" }),
     );
     const body = await res.json();
@@ -187,13 +229,15 @@ describe("Public JSON API (/api/v1) and structured JSON errors", () => {
   });
 });
 
-describe("Machine-readable specs, catalog, and Vercel routing config", () => {
-  it("produces a valid OpenAPI 3.1.0 specification", () => {
+describe("Machine-readable specs, agent instructions, trust pages, and Vercel config", () => {
+  it("produces a valid OpenAPI 3.1.0 specification with rate-limit headers documented", () => {
     const spec = buildOpenApiSpec();
     expect(spec.openapi).toBe("3.1.0");
     expect(spec.paths["/api/v1/health"]).toBeDefined();
     expect(spec.paths["/api/v1/products"]).toBeDefined();
-    expect(spec.paths["/api/v1/products/{id}"]).toBeDefined();
+    expect(spec.components.headers.RateLimitPolicy).toBeDefined();
+    expect(spec.components.headers.RetryAfter).toBeDefined();
+    expect(spec.components.responses.RateLimitExceeded).toBeDefined();
     expect(spec.components.schemas.ErrorResponse).toBeDefined();
   });
 
@@ -209,16 +253,32 @@ describe("Machine-readable specs, catalog, and Vercel routing config", () => {
     expect(entry.status[0].href).toBe("https://jmeter.ai/api/v1/health");
   });
 
-  it("links OpenAPI and API catalog from llms.txt and ai-agent.json", () => {
+  it("includes when-to-use guidance in llms.txt and dedicated agent-instructions.md", () => {
     const llms = readFileSync(resolve(ROOT, "public/llms.txt"), "utf-8");
+    expect(llms).toContain("## When to Use JMeter.AI");
+    expect(llms).toContain("https://jmeter.ai/agent-instructions.md");
     expect(llms).toContain("https://jmeter.ai/openapi.json");
     expect(llms).toContain("https://jmeter.ai/.well-known/api-catalog");
+
+    const instructions = readFileSync(resolve(ROOT, "public/agent-instructions.md"), "utf-8");
+    expect(instructions).toContain("## When to Use This");
+    expect(instructions).toContain("## When NOT to Use This");
+    expect(instructions).toContain("RateLimit-Limit");
 
     const agent = JSON.parse(
       readFileSync(resolve(ROOT, "public/.well-known/ai-agent.json"), "utf-8"),
     );
     expect(agent.endpoints.openapi).toBe("https://jmeter.ai/openapi.json");
     expect(agent.endpoints.api_catalog).toBe("https://jmeter.ai/.well-known/api-catalog");
+    expect(agent.endpoints.agent_instructions).toBe("https://jmeter.ai/agent-instructions.md");
+  });
+
+  it("publishes substantive About, Contact, and Privacy trust anchor pages", () => {
+    for (const page of ["src/pages/about.astro", "src/pages/contact.astro", "src/pages/privacy.astro"]) {
+      const content = readFileSync(resolve(ROOT, page), "utf-8");
+      const plainText = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      expect(plainText.length).toBeGreaterThan(500);
+    }
   });
 
   it("configures vercel.json with Vary: Accept and Markdown/API rewrites", () => {

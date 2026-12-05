@@ -91,6 +91,7 @@
     "openapi": "https://jmeter.ai/openapi.json",
     "api_catalog": "https://jmeter.ai/.well-known/api-catalog",
     "api_base": "https://jmeter.ai/api/v1",
+    "agent_instructions": "https://jmeter.ai/agent-instructions.md",
     "skill_md": "https://jmeter.ai/skill.md",
     "agent_manifest": "https://jmeter.ai/.well-known/ai-agent.json",
     "llms_txt": "https://jmeter.ai/llms.txt"
