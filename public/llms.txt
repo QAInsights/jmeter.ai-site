@@ -100,6 +100,9 @@ Copy-ready prompt templates for performance engineers using ChatGPT, Claude, or 
 
 ## Machine-Readable Resources
 
+- [OpenAPI Specification](https://jmeter.ai/openapi.json): OpenAPI 3.1.0 schema for the public read-only JMeter.AI JSON catalog API (`/api/v1/health`, `/api/v1/products`, `/api/v1/calculators`, `/api/v1/prompts`, `/api/v1/challenge`) with structured JSON error responses.
+- [API Catalog](https://jmeter.ai/.well-known/api-catalog): RFC 9727 `application/linkset+json` API discovery document linking the OpenAPI spec, documentation, and health endpoint.
+- [Homepage (Markdown)](https://jmeter.ai/index.md): Markdown representation of the homepage (also served at `https://jmeter.ai/` when requesting `Accept: text/markdown`).
 - [skill.md](https://jmeter.ai/skill.md): Canonical JMeter skill for AI agents - test plan
   structure, thread groups, correlation, Groovy scripting, distributed testing, CI/CD, and the
   QAInsights plugin suite with install commands.
