@@ -1,0 +1,87 @@
+---
+import JMeterLayout from "../layouts/JMeterLayout.astro";
+import { siteConfig } from "../data/products";
+
+const jsonLdExtra = [
+  {
+    "@type": "WebPage",
+    "@id": `${siteConfig.url}/privacy/#webpage`,
+    name: "Privacy Policy | JMeter.AI",
+    url: `${siteConfig.url}/privacy/`,
+    description:
+      "Privacy Policy for JMeter.AI — how website analytics, optional account settings, public read-only API requests, and local JMeter plugins handle data.",
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+  },
+];
+---
+
+<JMeterLayout
+  title="Privacy Policy"
+  description="Privacy Policy for JMeter.AI covering website analytics, optional Clerk authentication, public API requests, and local JMeter plugin data handling."
+  jsonLdExtra={jsonLdExtra}
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+    <header class="space-y-4">
+      <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">Legal &amp; Trust</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Privacy Policy
+      </h1>
+      <p class="text-sm font-mono text-slate-400">Last updated: December 2026</p>
+      <p class="text-lg text-slate-300 leading-relaxed">
+        JMeter.AI (operated by QAInsights) respects your privacy. This policy explains what data is
+        collected when you visit <strong class="text-white">https://jmeter.ai</strong>, query our public
+        read-only API, or run our open-source Apache JMeter plugins locally.
+      </p>
+    </header>
+
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <h2 class="text-2xl font-bold text-white">1. Website Hosting &amp; Analytics</h2>
+      <p class="text-slate-300 leading-relaxed">
+        JMeter.AI is hosted on Vercel. Standard web server logs (such as IP address, user agent, and
+        requested URL) may be processed temporarily by Vercel to deliver pages, mitigate abuse, and enforce
+        API rate limits. We use Google Analytics 4 to understand aggregate page views, outbound documentation
+        clicks, and feature interest. We do not sell personal data to third parties.
+      </p>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <h2 class="text-2xl font-bold text-white">2. Optional Account Sign-In</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Browsing JMeter.AI, using the calculators, reading the 30-Day Challenge, copying prompts, and
+        downloading plugins require no account. If you optionally sign in via Clerk on the Settings page,
+        authentication credentials and profile details are managed by Clerk in accordance with their
+        security and privacy controls.
+      </p>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <h2 class="text-2xl font-bold text-white">3. Local Apache JMeter Plugins (Feather Wand &amp; Suite)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        JMeter.AI desktop plugins run locally inside your Apache JMeter installation. In Feather Wand,
+        provider settings and API keys are stored locally in your JMeter
+        <code class="font-mono text-cyan-300">bin/user.properties</code> file and requests are sent directly
+        from your machine to the LLM provider you configure (such as Anthropic, OpenAI, Google Gemini,
+        DeepSeek, Grok, AWS Bedrock, Ollama, or Apple on-device models). JMeter.AI does not proxy, store,
+        or inspect your JMX test plans, prompts, or API keys.
+      </p>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <h2 class="text-2xl font-bold text-white">4. Public Read-Only API</h2>
+      <p class="text-slate-300 leading-relaxed">
+        The public catalog API under <code class="font-mono text-cyan-300">/api/v1/*</code> is read-only,
+        requires no authentication, and does not accept or persist user payloads. Client IP addresses are
+        used transiently in memory solely for short-window rate limiting (60 requests per 60 seconds).
+      </p>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
+      <h2 class="text-2xl font-bold text-white">5. Privacy Inquiries</h2>
+      <p class="text-slate-300 leading-relaxed">
+        If you have questions about this policy or wish to request deletion of optional account data, please
+        reach out through our <a href="/contact/" class="text-cyan-400 hover:underline">Contact page</a>.
+      </p>
+    </section>
+  </main>
+</JMeterLayout>

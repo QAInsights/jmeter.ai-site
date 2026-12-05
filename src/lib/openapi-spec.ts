@@ -11,7 +11,7 @@ export function buildOpenApiSpec() {
       title: "JMeter.AI Public Catalog API",
       version: "1.0.0",
       description:
-        "Read-only JSON API for JMeter.AI products, Apache JMeter AI plugins, performance testing calculators, AI prompt templates, and the 30-Day Performance Testing Challenge.",
+        "Read-only JSON API for JMeter.AI products, Apache JMeter AI plugins, performance testing calculators, AI prompt templates, and the 30-Day Performance Testing Challenge. Rate limit: 60 requests per 60-second window per client, advertised via RFC RateLimit headers (RateLimit-Policy, RateLimit, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset) and Retry-After on HTTP 429.",
       contact: {
         name: "JMeter.AI (QAInsights)",
         url: SITE_URL,
@@ -43,6 +43,13 @@ export function buildOpenApiSpec() {
           responses: {
             "200": {
               description: "API is healthy",
+              headers: {
+                "RateLimit-Policy": { $ref: "#/components/headers/RateLimitPolicy" },
+                RateLimit: { $ref: "#/components/headers/RateLimit" },
+                "RateLimit-Limit": { $ref: "#/components/headers/RateLimitLimit" },
+                "RateLimit-Remaining": { $ref: "#/components/headers/RateLimitRemaining" },
+                "RateLimit-Reset": { $ref: "#/components/headers/RateLimitReset" },
+              },
               content: {
                 "application/json": {
                   schema: {
@@ -60,6 +67,7 @@ export function buildOpenApiSpec() {
                 },
               },
             },
+            "429": { $ref: "#/components/responses/RateLimitExceeded" },
           },
         },
       },
@@ -298,6 +306,50 @@ export function buildOpenApiSpec() {
       },
     },
     components: {
+      headers: {
+        RateLimitPolicy: {
+          description: "IETF RateLimit-Policy header (e.g. '\"default\";q=60;w=60')",
+          schema: { type: "string" },
+        },
+        RateLimit: {
+          description: "IETF RateLimit quota status header (e.g. '\"default\";r=59;t=60')",
+          schema: { type: "string" },
+        },
+        RateLimitLimit: {
+          description: "Maximum requests allowed in the current window",
+          schema: { type: "integer", example: 60 },
+        },
+        RateLimitRemaining: {
+          description: "Remaining requests in the current window",
+          schema: { type: "integer", example: 59 },
+        },
+        RateLimitReset: {
+          description: "Seconds until the current rate-limit window resets",
+          schema: { type: "integer", example: 60 },
+        },
+        RetryAfter: {
+          description: "Seconds to wait before retrying after HTTP 429",
+          schema: { type: "integer", example: 60 },
+        },
+      },
+      responses: {
+        RateLimitExceeded: {
+          description: "Rate limit exceeded; retry after the Retry-After interval",
+          headers: {
+            "Retry-After": { $ref: "#/components/headers/RetryAfter" },
+            "RateLimit-Policy": { $ref: "#/components/headers/RateLimitPolicy" },
+            RateLimit: { $ref: "#/components/headers/RateLimit" },
+            "RateLimit-Limit": { $ref: "#/components/headers/RateLimitLimit" },
+            "RateLimit-Remaining": { $ref: "#/components/headers/RateLimitRemaining" },
+            "RateLimit-Reset": { $ref: "#/components/headers/RateLimitReset" },
+          },
+          content: {
+            "application/json": {
+              schema: errorRef,
+            },
+          },
+        },
+      },
       schemas: {
         ErrorResponse: {
           type: "object",

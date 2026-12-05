@@ -6,6 +6,11 @@ import {
   prefersMarkdown,
 } from "../src/lib/agent-http";
 import { renderNotFoundMarkdown } from "../src/lib/agent-markdown";
+import { evaluateRateLimit } from "../src/lib/rate-limit";
+
+export const config = {
+  runtime: "edge",
+};
 
 export function handleNotFound(request: Request): Response {
   const url = new URL(request.url);
@@ -16,6 +21,7 @@ export function handleNotFound(request: Request): Response {
   const isApiPath = requestedPath === "/api" || requestedPath.startsWith("/api/");
 
   if (isApiPath || (prefersJson(accept) && !prefersMarkdown(accept))) {
+    const rateLimit = evaluateRateLimit(request);
     return jsonResponse(
       buildJsonError({
         status: 404,
@@ -25,13 +31,13 @@ export function handleNotFound(request: Request): Response {
         path: requestedPath,
       }),
       404,
-      { Vary: "Accept" },
+      { Vary: "Accept", ...rateLimit.headers },
     );
   }
 
   return markdownResponse(renderNotFoundMarkdown(requestedPath), 404);
 }
 
-export default {
-  fetch: handleNotFound,
-};
+export default function handler(request: Request): Response {
+  return handleNotFound(request);
+}

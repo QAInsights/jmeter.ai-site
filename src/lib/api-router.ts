@@ -3,6 +3,7 @@ import { calculators } from "../data/calculators";
 import { promptCategories } from "../data/prompts";
 import { challengeDays, challengeMeta } from "../data/challenge";
 import { buildJsonError, jsonResponse } from "./agent-http";
+import { evaluateRateLimit, type RateLimitConfig } from "./rate-limit";
 
 const SITE_URL = siteConfig.url.replace(/\/$/, "");
 
@@ -43,7 +44,11 @@ function calculatorSummary(c: (typeof calculators)[number]) {
   };
 }
 
-function routeGet(segments: string[], fullPath: string): Response {
+function routeGet(
+  segments: string[],
+  fullPath: string,
+  baseHeaders: Record<string, string>,
+): Response {
   const [resource, rawId, ...extra] = segments;
 
   if (!resource || resource === "health") {
@@ -57,7 +62,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         404,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     return jsonResponse(
@@ -70,7 +75,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         llmsTxt: `${SITE_URL}/llms.txt`,
       },
       200,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -84,7 +89,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         path: fullPath,
       }),
       404,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -93,7 +98,7 @@ function routeGet(segments: string[], fullPath: string): Response {
       return jsonResponse(
         { count: products.length, items: products.map(productSummary) },
         200,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     const found = products.find((p) => p.id === rawId);
@@ -107,7 +112,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         404,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     return jsonResponse(
@@ -118,7 +123,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         faqs: found.faqs ?? [],
       },
       200,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -127,7 +132,7 @@ function routeGet(segments: string[], fullPath: string): Response {
       return jsonResponse(
         { count: calculators.length, items: calculators.map(calculatorSummary) },
         200,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     const found = calculators.find((c) => c.id === rawId);
@@ -141,7 +146,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         404,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     return jsonResponse(
@@ -153,7 +158,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         faqs: found.faqs,
       },
       200,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -170,7 +175,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           })),
         },
         200,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     const found = promptCategories.find((c) => c.id === rawId);
@@ -184,7 +189,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         404,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     return jsonResponse(
@@ -195,7 +200,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         prompts: found.prompts,
       },
       200,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -215,7 +220,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           })),
         },
         200,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     const dayNum = Number(rawId.replace(/^day-/i, ""));
@@ -229,7 +234,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         400,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     const found = challengeDays.find((d) => d.day === dayNum);
@@ -243,7 +248,7 @@ function routeGet(segments: string[], fullPath: string): Response {
           path: fullPath,
         }),
         404,
-        CORS_HEADERS,
+        baseHeaders,
       );
     }
     return jsonResponse(
@@ -252,7 +257,7 @@ function routeGet(segments: string[], fullPath: string): Response {
         url: `${SITE_URL}/challenge/day-${found.day}/`,
       },
       200,
-      CORS_HEADERS,
+      baseHeaders,
     );
   }
 
@@ -265,17 +270,37 @@ function routeGet(segments: string[], fullPath: string): Response {
       path: fullPath,
     }),
     404,
-    CORS_HEADERS,
+    baseHeaders,
   );
 }
 
-export function handleApiV1(request: Request): Response {
+export function handleApiV1(request: Request, rateLimitConfig?: RateLimitConfig): Response {
   const url = new URL(request.url);
   const subpath = resolveSubpath(url);
   const fullPath = subpath ? `/api/v1/${subpath}` : "/api/v1";
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
+
+  const rateLimit = evaluateRateLimit(request, rateLimitConfig);
+  const baseHeaders = { ...CORS_HEADERS, ...rateLimit.headers };
+
+  if (!rateLimit.allowed) {
+    const res = jsonResponse(
+      buildJsonError({
+        status: 429,
+        code: "RATE_LIMIT_EXCEEDED",
+        message: `Rate limit exceeded (${rateLimit.limit} requests per window).`,
+        hint: `Wait ${rateLimit.resetSeconds} seconds (see Retry-After header) before retrying.`,
+        path: fullPath,
+      }),
+      429,
+      baseHeaders,
+    );
+    return request.method === "HEAD"
+      ? new Response(null, { status: 429, headers: res.headers })
+      : res;
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -288,12 +313,12 @@ export function handleApiV1(request: Request): Response {
         path: fullPath,
       }),
       405,
-      { ...CORS_HEADERS, Allow: "GET, HEAD, OPTIONS" },
+      { ...baseHeaders, Allow: "GET, HEAD, OPTIONS" },
     );
   }
 
   const segments = subpath ? subpath.split("/").filter(Boolean) : [];
-  const response = routeGet(segments, fullPath);
+  const response = routeGet(segments, fullPath, baseHeaders);
 
   if (request.method === "HEAD") {
     return new Response(null, { status: response.status, headers: response.headers });
