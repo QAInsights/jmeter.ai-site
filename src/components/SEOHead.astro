@@ -81,9 +81,11 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
-      name: siteConfig.title,
+      name: "JMeter.AI",
+      alternateName: siteConfig.title,
       url: siteConfig.url,
       description: siteConfig.description,
+      keywords: "Apache JMeter, Feather Wand, JMeter AI plugins, performance testing, load testing",
       inLanguage: "en-US",
       publisher: { "@id": `${siteConfig.url}/#organization` },
     },
@@ -99,9 +101,17 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${siteConfig.url}/#organization`,
-      name: "QAInsights",
-      alternateName: "JMeter.AI",
-      url: siteConfig.authorUrl,
+      name: "JMeter.AI",
+      alternateName: ["QAInsights", "JMeter AI"],
+      url: siteConfig.url,
+      knowsAbout: [
+        "Apache JMeter",
+        "Feather Wand",
+        "JMeter AI plugins",
+        "performance testing",
+        "load testing",
+      ],
+      keywords: "Apache JMeter, Feather Wand, JMeter AI plugins, performance testing, load testing",
       logo: {
         "@type": "ImageObject",
         url: `${siteConfig.url}/favicon.svg`,
@@ -133,12 +143,15 @@ const jsonLd = {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
+<meta name="keywords" content="JMeter.AI, Apache JMeter, Feather Wand, JMeter AI plugins, performance testing, load testing" />
 <meta name="author" content={siteConfig.author} />
 <meta name="generator" content={Astro.generator} />
 <meta name="robots" content={isSettingsPage ? "noindex, nofollow" : "index, follow"} />
 
-<!-- RSS autodiscovery -->
+<!-- RSS, API catalog & Markdown autodiscovery -->
 <link rel="alternate" type="application/rss+xml" title="JMeter.AI" href={`${siteUrl}/rss.xml`} />
+<link rel="alternate" type="text/markdown" title="JMeter.AI (Markdown)" href={`${siteUrl}/index.md`} />
+<link rel="api-catalog" type="application/linkset+json" href={`${siteUrl}/.well-known/api-catalog`} />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />

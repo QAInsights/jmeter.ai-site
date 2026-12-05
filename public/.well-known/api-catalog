@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://jmeter.ai/api/v1",
+      "service-desc": [
+        {
+          "href": "https://jmeter.ai/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://jmeter.ai/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://jmeter.ai/api/v1/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
