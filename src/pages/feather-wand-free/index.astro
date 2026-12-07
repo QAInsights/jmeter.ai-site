@@ -1,0 +1,355 @@
+---
+import JMeterLayout from "../../layouts/JMeterLayout.astro";
+
+const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
+const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
+
+const included = [
+  {
+    title: "10 free chat messages",
+    description: "Every new install starts with 10 AI chat messages. No account, credit card, or API key is needed.",
+    icon: "💬",
+  },
+  {
+    title: "Automatic first-run setup",
+    description: "When no other chat provider is configured, Free is selected automatically on first run. Connect a provider later without editing properties manually.",
+    icon: "⚡",
+  },
+  {
+    title: "Plan-aware JMeter answers",
+    description: "Ask about failures, correlation, workload design, response checks, listeners, or the open test plan and selected element.",
+    icon: "🎯",
+  },
+  {
+    title: "A clear upgrade path",
+    description: "Free is chat-only. Connect Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, or another supported provider for unlimited chat and Agent Mode.",
+    icon: "🚀",
+  },
+];
+
+const prompts = [
+  "@testplan Review this test plan and list the top 3 problems before I run it.",
+  "@this Why would this HTTP Request fail with a 403 after login?",
+  "How do I correlate a CSRF token from the login page into the next request?",
+  "@optimize Which listeners and settings should I remove before a 1,000-user run?",
+  "Explain the difference between throughput and hits per second in my Summary Report.",
+];
+
+const faqs = [
+  {
+    question: "Is Feather Wand free?",
+    answer: "Yes. The plugin is free and open source under the MIT license. Feather Wand Free adds 10 chat messages with no API key, and you can continue free with local Ollama models or OpenCode free models.",
+  },
+  {
+    question: "Do I need an API key to start?",
+    answer: "No. Feather Wand Free is selected automatically when no provider is configured. You need your own provider for unlimited chat and Agent Mode.",
+  },
+  {
+    question: "Which model powers Feather Wand Free?",
+    answer: "Feather Wand Free uses NVIDIA Nemotron hosted on DeepInfra paid inference. Requests pass through jmeter.ai for quota enforcement.",
+  },
+  {
+    question: "Does Feather Wand Free support Agent Mode?",
+    answer: "No. Free is chat-only. Connect a supported provider when you want the agent to edit your test plan through tool calls.",
+  },
+  {
+    question: "What happens after the 10 free messages?",
+    answer: "Feather Wand prompts you to connect a provider. You can use a cloud API key, OpenRouter, a local Ollama model, or provider credentials already managed by a supported CLI.",
+  },
+  {
+    question: "Can my organization turn Free off?",
+    answer: "Yes. Set jmeter.ai.starter.enabled=false in bin/user.properties to disable the built-in free allowance.",
+  },
+];
+
+const jsonLdExtra = [
+  {
+    "@type": "WebPage",
+    "@id": "https://jmeter.ai/feather-wand-free/#webpage",
+    name: "Feather Wand Free",
+    url: "https://jmeter.ai/feather-wand-free/",
+    description: "Use AI inside Apache JMeter with 10 free Feather Wand chat messages and no API key.",
+    inLanguage: "en-US",
+    isPartOf: { "@id": "https://jmeter.ai/#website" },
+    about: { "@id": "https://jmeter.ai/#feather-wand" },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://jmeter.ai/" },
+      { "@type": "ListItem", position: 2, name: "Feather Wand", item: "https://jmeter.ai/products/feather-wand/" },
+      { "@type": "ListItem", position: 3, name: "Feather Wand Free", item: "https://jmeter.ai/feather-wand-free/" },
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://jmeter.ai/feather-wand-free/#faq",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  },
+];
+---
+
+<JMeterLayout
+  title="Feather Wand Free: AI in JMeter with no API key"
+  description="Try AI inside Apache JMeter with Feather Wand Free. Get 10 chat messages with no account, credit card, or API key, then connect your own provider when ready."
+  includeProductFaqs={false}
+  jsonLdExtra={jsonLdExtra}
+>
+  <main class="px-6 py-12 md:py-16 relative">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <a href="/products/feather-wand/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+        ← Back to Feather Wand
+      </a>
+
+      <section class="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:items-center">
+        <div class="space-y-8">
+          <div class="space-y-5">
+            <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Feather Wand Free · No API key required</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white">
+              AI in JMeter.<br />
+              <span class="gradient-text">Zero setup to start.</span>
+            </h1>
+            <p class="text-slate-400 leading-relaxed max-w-3xl text-base md:text-lg">
+              Feather Wand Free gives every new install <strong class="text-slate-200">10 AI chat messages</strong> inside Apache JMeter. Open the plugin and ask about the test plan you are working on today. No account. No credit card. No provider key.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#install" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
+              Install Feather Wand Free
+            </a>
+            <a href="/products/feather-wand/" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10 transition">
+              Explore the full AI agent
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 max-w-2xl">
+            <div class="glass-panel rounded-xl p-4 border border-cyan-500/20">
+              <div class="text-3xl font-extrabold text-cyan-300 font-mono">10</div>
+              <div class="text-[10px] font-mono tracking-widest text-slate-500 mt-1">FREE MESSAGES</div>
+            </div>
+            <div class="glass-panel rounded-xl p-4 border border-white/10">
+              <div class="text-3xl font-extrabold text-white font-mono">0</div>
+              <div class="text-[10px] font-mono tracking-widest text-slate-500 mt-1">API KEYS NEEDED</div>
+            </div>
+            <div class="glass-panel rounded-xl p-4 border border-white/10">
+              <div class="text-3xl font-extrabold text-white font-mono">1 min</div>
+              <div class="text-[10px] font-mono tracking-widest text-slate-500 mt-1">TO FIRST ANSWER</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl border border-cyan-500/25 p-5 md:p-6 relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-44 h-44 rounded-full bg-cyan-500/20 blur-3xl" aria-hidden="true"></div>
+          <div class="relative space-y-4">
+            <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+              <span class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-xl" aria-hidden="true">🪶</span>
+              <div>
+                <p class="text-sm font-bold text-white">Feather Wand</p>
+                <p class="text-xs text-cyan-300 font-mono">Free · NVIDIA Nemotron</p>
+              </div>
+              <span class="ml-auto px-2 py-1 rounded-full text-[10px] font-mono bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">READY</span>
+            </div>
+            <div class="rounded-xl bg-black/40 border border-white/10 p-4 space-y-3">
+              <p class="text-xs font-mono text-slate-500">You</p>
+              <p class="text-sm text-slate-200">@testplan Review this test plan before I run it.</p>
+            </div>
+            <div class="rounded-xl bg-cyan-400/10 border border-cyan-400/20 p-4 space-y-3">
+              <p class="text-xs font-mono text-cyan-300">Feather Wand Free</p>
+              <p class="text-sm text-slate-300 leading-relaxed">I found three risks: no response assertion on login, a hard-coded token in the next request, and a results tree listener that can consume memory at scale.</p>
+              <p class="text-[11px] font-mono text-slate-500">9 free messages remaining · Connect a provider</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="scroll-mt-24 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-start">
+        <div class="space-y-4">
+          <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Install in minutes</p>
+          <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">From Plugins Manager to first answer</h2>
+          <p class="text-slate-400 leading-relaxed">
+            Requires Apache JMeter 5.6.3 or newer running on Java 17 or newer. If you already use Feather Wand, update it from the Plugins Manager Upgrades tab.
+          </p>
+          <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside">
+            <li>Open <strong class="text-white">Options → Plugins Manager → Available Plugins</strong>.</li>
+            <li>Search <strong class="text-white">feather wand</strong> and select <strong class="text-white">Feather Wand: JMeter AI Agent</strong>.</li>
+            <li>Click <strong class="text-white">Apply Changes and Restart JMeter</strong>.</li>
+            <li>Open Feather Wand with the toolbar wand button, <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">Ctrl+Shift+A</kbd>, or <strong class="text-white">Run → AI</strong>.</li>
+            <li>Send your first message. <strong class="text-white">Feather Wand Free</strong> is selected automatically when no other chat provider is configured.</li>
+          </ol>
+        </div>
+
+        <div class="glass-panel rounded-2xl border border-white/10 p-5 md:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-lg font-bold text-white">CLI install</h3>
+            <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">CI friendly</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
+              <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
+              <code class="text-xs sm:text-sm text-cyan-300 break-all flex-1">{commandWin}</code>
+              <button type="button" data-fw-copy={commandWin} class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono">Copy</button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+              <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">macOS / Linux</span>
+              <code class="text-xs sm:text-sm text-slate-200 break-all flex-1">{commandNix}</code>
+              <button type="button" data-fw-copy={commandNix} class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono">Copy</button>
+            </div>
+          </div>
+          <p data-fw-status aria-live="polite" class="text-xs text-cyan-300 min-h-[1rem]"></p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download latest release →</a>
+            <a href="/quickstart/" class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Full quickstart →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-8">
+        <div class="space-y-3 max-w-3xl">
+          <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">What you get</p>
+          <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">A real test drive, not a demo video</h2>
+          <p class="text-slate-400 leading-relaxed">Use your allowance against the JMeter plan already open on your desktop. The value is in the context: assertions, samplers, variables, extractors, listeners, and workload settings.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {included.map((item) => (
+            <div class="glass-panel rounded-xl border border-white/10 p-5 space-y-3">
+              <span class="w-10 h-10 rounded-xl bg-cyan-400/10 flex items-center justify-center text-xl" aria-hidden="true">{item.icon}</span>
+              <h3 class="text-base font-bold text-white">{item.title}</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="space-y-5">
+          <div class="space-y-3">
+            <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Spend your 10 messages well</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">Prompts worth trying first</h2>
+          </div>
+          <div class="space-y-3">
+            {prompts.map((prompt) => (
+              <div class="glass-panel rounded-xl border border-white/10 p-4 flex items-start gap-3">
+                <span class="text-cyan-300 font-mono text-sm shrink-0" aria-hidden="true">›</span>
+                <code class="text-sm text-slate-200 leading-relaxed">{prompt}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <div class="px-5 py-4 border-b border-white/10">
+            <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Free vs your provider</p>
+            <h2 class="text-xl font-bold text-white mt-1">Know the boundary before you start</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[520px] text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-left">
+                  <th class="px-5 py-3 text-[10px] font-mono tracking-widest text-slate-500 uppercase">Capability</th>
+                  <th class="px-5 py-3 text-[10px] font-mono tracking-widest text-cyan-300 uppercase">Free</th>
+                  <th class="px-5 py-3 text-[10px] font-mono tracking-widest text-slate-500 uppercase">Your provider</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                <tr>
+                  <td class="px-5 py-3.5 text-slate-200 font-medium">Messages</td>
+                  <td class="px-5 py-3.5 text-slate-400">10 per install</td>
+                  <td class="px-5 py-3.5 text-slate-400">Provider limit</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 text-slate-200 font-medium">API key</td>
+                  <td class="px-5 py-3.5 text-emerald-300">Not needed</td>
+                  <td class="px-5 py-3.5 text-slate-400">Required for most cloud providers</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 text-slate-200 font-medium">Agent Mode and tool calls</td>
+                  <td class="px-5 py-3.5 text-rose-300">No</td>
+                  <td class="px-5 py-3.5 text-emerald-300">Yes, with supported providers</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 text-slate-200 font-medium">Model choice</td>
+                  <td class="px-5 py-3.5 text-slate-400">NVIDIA Nemotron</td>
+                  <td class="px-5 py-3.5 text-slate-400">Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, and more</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-panel rounded-2xl border border-emerald-400/20 p-6 md:p-8 grid lg:grid-cols-[0.3fr_0.7fr] gap-6">
+        <div>
+          <p class="text-xs font-mono tracking-widest text-emerald-300 uppercase">Privacy posture</p>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight mt-2">What happens to your prompts?</h2>
+        </div>
+        <div class="space-y-4 text-sm text-slate-400 leading-relaxed">
+          <p>
+            Free messages pass through jmeter.ai to DeepInfra paid NVIDIA Nemotron inference. DeepInfra states that inference prompts are not used for training or retained; requests are processed in memory and request metadata is logged. The jmeter.ai worker stores quota and usage counts, not message content.
+          </p>
+          <p>
+            Feather Wand uses a random local starter ID in <code class="text-cyan-300">~/.jmeter-ai/starter-id</code> for quota enforcement. Do not paste passwords, production tokens, or other secrets into any AI chat. Organizations can disable Free with <code class="text-cyan-300">jmeter.ai.starter.enabled=false</code> in <code class="text-cyan-300">bin/user.properties</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <div class="space-y-2">
+          <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">FAQ</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Feather Wand Free questions</h2>
+        </div>
+        <div class="grid gap-3 md:grid-cols-2">
+          {faqs.map((faq) => (
+            <details class="glass-panel rounded-xl border border-white/10 group">
+              <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer list-none select-none text-sm font-semibold text-slate-100">
+                {faq.question}
+                <span class="ml-auto text-slate-500 text-xs transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
+              </summary>
+              <p class="px-5 pb-5 text-sm text-slate-400 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-500/10 via-blue-500/5 to-transparent p-6 md:p-8">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-cyan-500/20 blur-3xl" aria-hidden="true"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center gap-6">
+          <div class="flex-1 space-y-2">
+            <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Ready when you are</p>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Install it. Open your plan. Ask the first question.</h2>
+            <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">When the free messages run out, connect your own provider for unlimited chat and Agent Mode, or keep a fully local workflow with Ollama.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="#install" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Install Free</a>
+            <a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" target="_blank" rel="noopener noreferrer" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10">Read the announcement ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>("[data-fw-copy]").forEach((button) => {
+      if (button.dataset.bound) return;
+      button.dataset.bound = "1";
+      button.addEventListener("click", async () => {
+        const status = document.querySelector("[data-fw-status]");
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(button.dataset.fwCopy ?? "");
+          if (status) status.textContent = "Copied. Run it from your JMeter directory.";
+          button.textContent = "Copied!";
+          setTimeout(() => {
+            button.textContent = original;
+          }, 2000);
+        } catch {
+          if (status) status.textContent = "Could not copy. Select and copy the command above.";
+        }
+      });
+    });
+  </script>
+</JMeterLayout>

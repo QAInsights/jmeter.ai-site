@@ -113,6 +113,24 @@ const jsonLdExtra =
         </div>
 
         <p class="text-slate-400 leading-relaxed max-w-4xl text-base md:text-lg">{product.description}</p>
+        {
+          product.id === "feather-wand" && (
+            <div class="glass-panel rounded-2xl border border-cyan-500/25 p-5 flex flex-col md:flex-row md:items-center gap-4 max-w-4xl">
+              <div class="flex-1">
+                <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">Feather Wand Free</p>
+                <p class="text-sm text-slate-300 mt-1">
+                  Start with 10 AI chat messages in JMeter: no account, credit card, or API key.
+                </p>
+              </div>
+              <a
+                href="/feather-wand-free/"
+                class="shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition"
+              >
+                Try without an API key →
+              </a>
+            </div>
+          )
+        }
         {product.id === "feather-wand" && <FeatherWandInstall location="hero" />}
 
         {
