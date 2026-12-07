@@ -9,19 +9,20 @@ import type { Product } from "../data/products";
 
 interface Props {
   title?: string;
+  titleSuffix?: string;
   description?: string;
   product?: Product;
   includeProductFaqs?: boolean;
   jsonLdExtra?: Record<string, unknown>[];
 }
 
-const { title, description, product, includeProductFaqs, jsonLdExtra } = Astro.props;
+const { title, titleSuffix, description, product, includeProductFaqs, jsonLdExtra } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" class="dark">
   <head>
-    <SEOHead title={title} description={description} product={product} includeProductFaqs={includeProductFaqs} jsonLdExtra={jsonLdExtra} />
+    <SEOHead title={title} titleSuffix={titleSuffix} description={description} product={product} includeProductFaqs={includeProductFaqs} jsonLdExtra={jsonLdExtra} />
   </head>
   <body
     class="bg-graph-bg text-slate-200 antialiased relative min-h-screen selection:bg-cyan-500 selection:text-black overflow-x-hidden"

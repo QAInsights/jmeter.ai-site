@@ -1,5 +1,6 @@
 ---
 import CreationHeroAnimation from "./CreationHeroAnimation.astro";
+import { featherWandFreeSummary, featherWandInstallUrl } from "../data/feather-wand-install";
 
 const installNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
@@ -15,24 +16,21 @@ const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
     </div>
 
     <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-white">
-      Autonomous AI Intelligence for <span class="gradient-text">Apache JMeter</span>
+      AI Plugins for <span class="gradient-text">Apache JMeter</span>
     </h1>
 
-    <!-- Creation of Adam Inspired Hero Animation: Robot Hand & Feather Touch -->
-    <CreationHeroAnimation />
-
     <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
-      Transform your performance engineering workflow. Generate JMX scripts from plain natural language, run
-      context-aware diagnostic models, and navigate with a keyboard-first command palette.
+      Meet Feather Wand, the open-source AI plugin for Apache JMeter. Chat inside JMeter with Feather Wand Free:
+      <strong class="text-slate-200">{featherWandFreeSummary}</strong>
     </p>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
       <a
-        href="#installation"
+        href={featherWandInstallUrl}
         data-cta="installation"
         class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/25 transition transform hover:-translate-y-0.5"
       >
-        Install in JMeter →
+        Install Feather Wand with Plugins Manager →
       </a>
       <a
         href="#architecture"
@@ -42,6 +40,9 @@ const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
         Explore Architecture
       </a>
     </div>
+
+    <!-- Creation of Adam Inspired Hero Animation: Robot Hand & Feather Touch -->
+    <CreationHeroAnimation />
 
     <!-- Quick Install Box -->
     <div class="max-w-2xl mx-auto pt-6 space-y-2">
@@ -80,7 +81,7 @@ const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
     </div>
 
     <p class="text-xs text-slate-400 pt-2">
-      Free &amp; open source (MIT) · Runs inside Apache JMeter 5.6.3+ on Java 17+ · Connect any cloud or local provider in-app with no restart.
+      Free &amp; open source (MIT) · Runs inside Apache JMeter 5.6.3+ on Java 17+.
       <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Get JMeter first</a> if you don't have it.
     </p>
   </div>

@@ -1,9 +1,11 @@
 ---
 import { siteConfig, products } from "../data/products";
 import type { Product } from "../data/products";
+import { featherWandInstallUrl } from "../data/feather-wand-install";
 
 interface Props {
   title?: string;
+  titleSuffix?: string;
   description?: string;
   image?: string;
   /** When set, emit only this product's SoftwareApplication schema + breadcrumbs instead of all products. */
@@ -14,8 +16,8 @@ interface Props {
   jsonLdExtra?: Record<string, unknown>[];
 }
 
-const { title = siteConfig.title, description = siteConfig.description, image = "/og.png", product, includeProductFaqs = true, jsonLdExtra = [] } = Astro.props;
-const fullTitle = title === siteConfig.title ? `${title} | AI-Powered Tools for Apache JMeter` : `${title} | ${siteConfig.title}`;
+const { title = siteConfig.title, titleSuffix = title === siteConfig.title ? "AI-Powered Tools for Apache JMeter" : siteConfig.title, description = siteConfig.description, image = "/og.png", product, includeProductFaqs = true, jsonLdExtra = [] } = Astro.props;
+const fullTitle = `${title} | ${titleSuffix}`;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://jmeter.ai";
 const _rawUrl = new URL(Astro.url?.pathname ?? "/", siteUrl + "/");
 _rawUrl.search = "";
@@ -37,7 +39,7 @@ const productSchema = (p: Product) => ({
   operatingSystem: "Windows, macOS, Linux",
   url: `${siteConfig.url}/products/${p.id}/`,
   downloadUrl: `${p.github}/releases`,
-  installUrl: `${siteConfig.url}/products/${p.id}/`,
+  installUrl: p.id === "feather-wand" ? `${siteConfig.url}${featherWandInstallUrl}` : `${siteConfig.url}/products/${p.id}/`,
   ...(p.features.length > 0 ? { featureList: p.features.map((f) => f.title) } : {}),
   author: { "@id": `${siteConfig.url}/#organization` },
   publisher: { "@id": `${siteConfig.url}/#organization` },

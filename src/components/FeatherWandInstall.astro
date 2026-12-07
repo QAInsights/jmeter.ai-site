@@ -1,4 +1,6 @@
 ---
+import { featherWandFreeDetails, featherWandFreeSummary, featherWandInstallUrl } from "../data/feather-wand-install";
+
 interface Props {
   location: "hero" | "bottom";
 }
@@ -7,16 +9,24 @@ const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
 const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 ---
 
-<section class="glass-panel rounded-2xl border border-cyan-500/30 p-5 md:p-6 space-y-4" aria-label="Install Feather Wand 4.0">
+<section class="glass-panel rounded-2xl border border-cyan-500/30 p-5 md:p-6 space-y-4" aria-label="Install Feather Wand">
   <p class="text-xs font-mono tracking-widest text-cyan-400">AVAILABLE NOW · FREE &amp; OPEN SOURCE (MIT)</p>
   <h2 class="text-xl md:text-2xl font-bold text-white">
     {location === "hero" ? "Install Feather Wand. Stay in JMeter." : "Ready to design, repair, and run?"}
   </h2>
   <p class="text-sm text-slate-400">
-    In JMeter, open <strong class="text-slate-200">Options → Plugins Manager → Available Plugins</strong>, search
-    <strong class="text-slate-200">“Feather Wand”</strong>, then click <strong class="text-slate-200">Apply Changes and Restart</strong>.
+    In JMeter, open <strong class="text-slate-200">Options → Plugins Manager → Available Plugins</strong>, search for
+    <strong class="text-slate-200">Feather Wand</strong>, select it, then click <strong class="text-slate-200">Apply Changes and Restart JMeter</strong>.
   </p>
-  <p class="text-xs text-slate-400">Or install from your JMeter directory via Plugins Manager CLI:</p>
+  <p class="text-sm text-slate-400">
+    After restarting, open Feather Wand from the toolbar wand or <strong class="text-slate-200">Run → AI</strong>.
+    <strong class="text-slate-200">{featherWandFreeSummary}</strong> {featherWandFreeDetails}
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <a href={featherWandInstallUrl} data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">See Plugins Manager install steps →</a>
+    <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Download release JAR →</a>
+  </div>
+  <p class="text-xs text-slate-400">Prefer the terminal? Run the Plugins Manager CLI from your JMeter directory:</p>
   <div class="space-y-2">
     <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
       <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
@@ -30,13 +40,6 @@ const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agen
     </div>
   </div>
   <p data-fw-status aria-live="polite" class="text-xs text-cyan-300 min-h-[1rem]"></p>
-  <p class="text-xs text-slate-400">
-    Restart JMeter, then open Feather Wand via the toolbar wand button, <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">Ctrl+Shift+A</kbd> (<kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">⌘⇧A</kbd> on macOS), or <strong class="text-slate-200">Run → AI</strong>. Connect any provider in the UI—no restart required.
-  </p>
-  <div class="flex flex-wrap gap-3">
-    <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download latest release →</a>
-    <a href="/quickstart" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">5-minute Quickstart &amp; provider setup →</a>
-  </div>
 </section>
 
 <script>
