@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { products } from "../data/products";
+import { installMethods, products } from "../data/products";
+import { featherWandInstallHowTo, featherWandInstallSteps, featherWandInstallUrl } from "../data/feather-wand-install";
 
 describe("Feather Wand 4.0", () => {
   const product = products.find((product) => product.id === "feather-wand")!;
@@ -28,5 +29,21 @@ describe("Feather Wand 4.0", () => {
     expect(feature("Make it pass").description).toContain("real JMeter runs");
     expect(feature("Make it pass").description).toContain("passing result is not guaranteed");
     expect(feature("Make it pass").description).toContain("Undo all");
+  });
+
+  it("leads new installs to limited no-key chat, not provider setup", () => {
+    const defaultMethod = installMethods[0];
+    expect(defaultMethod.id).toBe("plugins-manager");
+    expect(defaultMethod.blocks.map(({ code }) => code).join(" ")).toContain("Apply Changes and Restart JMeter");
+    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/10 free chat messages, no API key required.*v4\.0\.4.*first run if no other chat provider is configured.*chat-only/s);
+    expect(product.faqs?.find(({ question }) => question === "Is Feather Wand free?")?.answer).toContain("one-time allowance");
+  });
+
+  it("describes the same four ordered install steps in HowTo data", () => {
+    expect(featherWandInstallHowTo["@id"]).toBe(`https://jmeter.ai${featherWandInstallUrl}`);
+    expect(featherWandInstallHowTo.step).toMatchObject(featherWandInstallSteps);
+    expect(featherWandInstallHowTo.step.map(({ name }) => name)).toEqual([
+      "Open Plugins Manager", "Install Feather Wand", "Open Feather Wand", "Try Feather Wand Free",
+    ]);
   });
 });

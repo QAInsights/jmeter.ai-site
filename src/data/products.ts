@@ -1,3 +1,5 @@
+import { featherWandFreeDetails, featherWandFreeSummary } from "./feather-wand-install";
+
 export interface Social {
   name: string;
   url: string;
@@ -245,12 +247,12 @@ export const products: Product[] = [
       },
       {
         title: "Manual JAR Install",
-        description: "Download the latest JAR from the GitHub Releases page, copy it into JMeter's lib/ext directory, and restart JMeter. Feather Wand appears in the Tools menu.",
+        description: "Download the latest JAR from GitHub Releases, copy it into JMeter's lib/ext directory, and restart JMeter. Open Feather Wand from the toolbar wand or Run → AI.",
         code: "# Download from https://github.com/QAInsights/jmeter-ai/releases\ncp <downloaded>.jar $JMETER_HOME/lib/ext/\n$JMETER_HOME/bin/jmeter",
       },
       {
-        title: "Configure AI Provider",
-        description: "Append jmeter-ai-quickstart.properties to your user.properties so existing settings are preserved. Uncomment one provider and add its key, then restart JMeter. Ollama and Apple on-device need no key.",
+        title: "Try Feather Wand Free",
+        description: `${featherWandFreeSummary} ${featherWandFreeDetails}`,
       },
     ],
     faqs: [
@@ -268,7 +270,7 @@ export const products: Product[] = [
       },
       {
         question: "Which LLMs does Feather Wand support?",
-        answer: "Eleven providers: Anthropic Claude, OpenAI, Google Gemini, DeepSeek, Ollama (local), Grok (xAI), Meta Muse, AWS Bedrock via the Converse API, OpenRouter, OpenCode (CLI), and Apple Foundation Models on-device. Apple requires macOS 26+ on Apple silicon, supports chat only, and needs no API key.",
+        answer: "Feather Wand supports cloud and local providers including Anthropic Claude, OpenAI, Google Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, OpenRouter and Apple Foundation Models. It also supports CLI-backed chat via ChatGPT/Codex, Claude Code and OpenCode. Apple requires macOS 26+ on Apple silicon, is chat-only, and needs no API key.",
       },
       {
         question: "What is Agent Mode in Feather Wand?",
@@ -276,11 +278,11 @@ export const products: Product[] = [
       },
       {
         question: "How do I install Feather Wand?",
-        answer: "The easiest way is the JMeter Plugins Manager: Options → Plugins Manager → Available Plugins → search \"Feather Wand\" → Apply Changes and Restart JMeter. For CI, use the Plugins Manager CLI: PluginsManagerCMD install feather-wand-jmeter-ai-agent. Append jmeter-ai-quickstart.properties to user.properties so existing settings are preserved, then uncomment one provider and add its key. Ollama and Apple on-device need no key.",
+        answer: `In JMeter, open Options → Plugins Manager → Available Plugins, search for Feather Wand, then click Apply Changes and Restart JMeter. Open the plugin with the toolbar wand or Run → AI. ${featherWandFreeSummary}`,
       },
       {
         question: "Is Feather Wand free?",
-        answer: "Yes, completely. Feather Wand is open source under the MIT license, including Agent Mode, cloud and local LLM providers, the CLI terminal, and every @command. You only pay for your own LLM API usage (or nothing at all with local Ollama models or Apple on-device).",
+        answer: `The plugin is open source under the MIT license. ${featherWandFreeSummary} ${featherWandFreeDetails} Your own provider may charge for usage.`,
       },
       {
         question: "Does my test data leave my machine?",
@@ -1598,6 +1600,11 @@ export interface InstallMethod {
   blocks: InstallCodeBlock[];
 }
 
+const openFeatherWand = {
+  title: "Open Feather Wand and start chatting",
+  code: `# Open Feather Wand: toolbar wand button, Ctrl+Shift+A (⌘⇧A on macOS), or Run → AI\n# ${featherWandFreeSummary}\n# ${featherWandFreeDetails}`,
+};
+
 export const installMethods: InstallMethod[] = [
   {
     id: "plugins-manager",
@@ -1612,10 +1619,7 @@ export const installMethods: InstallMethod[] = [
         title: "Search & install",
         code: '# Search "Feather Wand" → Apply Changes and Restart JMeter',
       },
-      {
-        title: "Connect a provider",
-        code: "# Open Feather Wand: toolbar wand button, Ctrl+Shift+A (⌘⇧A on macOS), or Run → AI\n# Click Connect a provider → pick a provider → Test connection → Save and connect\n# API-key providers: paste an API key (Get a key where available) before testing.\n# Ollama and Apple on-device need no key. OpenCode uses free models or CLI-managed credentials, not a Feather Wand API key.\n# Chat works immediately; Agent Mode requires a supported provider. Ollama, AWS Bedrock, and Apple on-device are chat-only.",
-      },
+      openFeatherWand,
     ],
   },
   {
@@ -1632,7 +1636,7 @@ export const installMethods: InstallMethod[] = [
         code: "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent",
       },
       {
-        title: "Configure a provider (headless / CI)",
+        title: "Optional: configure a provider in properties",
         code: "# Add to bin/user.properties before starting JMeter (example: Anthropic)\njmeter.ai.service.type=anthropic\nanthropic.api.key=YOUR_ANTHROPIC_API_KEY\n# Restart JMeter after manual edits if it is already running.",
       },
     ],
@@ -1650,10 +1654,7 @@ export const installMethods: InstallMethod[] = [
         title: "Copy into JMeter & restart",
         code: "cp <downloaded>.jar $JMETER_HOME/lib/ext/\n$JMETER_HOME/bin/jmeter",
       },
-      {
-        title: "Connect a provider",
-        code: "# Open Feather Wand: toolbar wand button, Ctrl+Shift+A (⌘⇧A on macOS), or Run → AI\n# Click Connect a provider → pick a provider → Test connection → Save and connect\n# API-key providers: paste an API key (Get a key where available) before testing.\n# Ollama and Apple on-device need no key. OpenCode uses free models or CLI-managed credentials, not a Feather Wand API key.\n# Chat works immediately; Agent Mode requires a supported provider. Ollama, AWS Bedrock, and Apple on-device are chat-only.",
-      },
+      openFeatherWand,
     ],
   },
 ];

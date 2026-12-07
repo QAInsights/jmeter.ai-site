@@ -28,6 +28,7 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const isFeatherWand = product.id === "feather-wand";
 const hasGithubRepo = !["academy", "prompts", "docs", "plugins"].includes(product.id);
 
 const jsonLdExtra =
@@ -48,7 +49,13 @@ const jsonLdExtra =
     : undefined;
 ---
 
-<JMeterLayout title={`${product.name} | ${product.tagline}`} description={product.description} product={product} jsonLdExtra={jsonLdExtra}>
+<JMeterLayout
+  title={isFeatherWand ? "Feather Wand: AI Plugin for Apache JMeter" : `${product.name} | ${product.tagline}`}
+  titleSuffix={isFeatherWand ? "JMeter.AI" : undefined}
+  description={isFeatherWand ? "Install Feather Wand, the open-source JMeter AI plugin, via Plugins Manager. Try 10 free chat messages without an API key or connect ChatGPT/Codex." : product.description}
+  product={product}
+  jsonLdExtra={jsonLdExtra}
+>
   <main class="px-6 py-12 md:py-16 relative">
     <div class="max-w-7xl mx-auto space-y-16">
       <!-- Breadcrumb -->
@@ -72,9 +79,11 @@ const jsonLdExtra =
             </span>
             <div>
               <p class="text-xs font-mono tracking-widest text-slate-500 mb-1">
-                {product.subtitlePrefix}
-                <span style={`color: ${product.color}`}> {product.subtitleHighlight}</span>
-                {product.subtitleSuffix && ` ${product.subtitleSuffix}`}
+                {isFeatherWand ? "AI Plugin for Apache JMeter" : <>
+                  {product.subtitlePrefix}
+                  <span style={`color: ${product.color}`}> {product.subtitleHighlight}</span>
+                  {product.subtitleSuffix && ` ${product.subtitleSuffix}`}
+                </>}
               </p>
               <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white">{product.name}</h1>
               <p class="text-sm md:text-base mt-1" style={`color: ${product.color}`}>{product.tagline}</p>
