@@ -19,13 +19,98 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.5",
+    date: "December 8, 2026",
+    major: "4.x",
+    url: release("v4.0.5"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.4...v4.0.5",
+    summary: "Feather Wand 4.0.5 introduces a unified design system across every surface, right-aligned chat bubbles with follow-up chips, and a live Reduce motion preference.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Unified Design System: shared design tokens (ThemeColors, UiTokens, UiElevation, MotionTokens) and the Ds* component kit (DsDialog, DsDialogHeader, DsCard, DsField, DsButton, DsPill, DsPopup, DsTable, DsScrollPane) with WCAG AA contrast across Darcula and Light themes, rolled out across Provider Setup, Workload Designer, Correlation Studio, Extract this, Prompt Editor, Fix Report, Fix Result Card, Configure Record Mode, AI CLI Terminal, Jev Route and Triage cards, and context menus.",
+          "Polished chat transcript: user messages render as right-aligned bubbles (up to 85% width) alongside flat assistant responses with rounded Markdown code blocks, live relative timestamps with full date and time hover tooltips, and an icon-only action strip with Copy (with checkmark feedback), Edit, Save prompt, Retry, and thumbs up/down ratings.",
+          "Welcome quick-start cards and follow-up chips: the empty-state welcome screen presents clickable quick-start use-case cards above P95 Bench and Share feedback, and assistant replies offer 2 to 3 context-aware follow-up suggestion chips.",
+          "Live Reduce motion preference: toggle Preferences > Reduce motion from the chat header menu (or set jmeter.ai.ui.reduce_motion=true) to pause activity animations and transcript spinners while keeping status outlines and elapsed counters visible.",
+          "Model picker and keyboard polish: pin models directly from the list with Ctrl+P or Cmd+P, snap list height to whole rows, navigate segmented controls with arrow keys, and land keyboard focus immediately on the first form input when opening dialogs.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Zoom and live theme-switch parity: zooming scales user bubbles, assistant Markdown headings, embedded code blocks, attachment chips, thinking streams, tool activity, and Jev route/triage cards together; live Darcula and Light theme switches refresh all cards, popups, and modeless dialogs while preserving active code and chat selections.",
+          "Darcula and Light contrast and layout: fixed Light-mode primary button text contrast, seamless JComboBox styling inside DsField in Darcula, Workload Designer layout overlap, read-only message carets, and copyable fallback links when the OS browser cannot be opened.",
+          "Test stability: fixed CI Surefire memory overhead and Xvfb EDT race conditions in dialog and IntelliSense tests.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.4",
+    date: "December 6, 2026",
+    major: "4.x",
+    url: release("v4.0.4"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.3...v4.0.4",
+    summary: "Feather Wand 4.0.4 adds multimodal vision with clipboard image paste and attachments, custom gateway and CLI subscription setup in Provider Setup, and live chat preferences.",
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Paste as image and multimodal vision: paste screenshots from the clipboard (Ctrl+V or Cmd+V), drag and drop image files, or attach PNG, JPEG, GIF, and WebP files up to 5 MB. Vision payloads work across Chat and Agent Mode for supported models (Claude, OpenAI Chat Completions and Responses API, OpenRouter, Grok, Meta Muse, and Google Gemini) and persist across saved conversations; models without vision support show a brief inline notice without popups and omit image payloads cleanly.",
+          "Taller chat composer: the chat input box starts at 3 rows by default and auto-expands up to 6 rows while clamping cleanly on shorter windows so the transcript remains visible.",
+          "Custom endpoint and Gateway UI: configure custom OpenAI and Anthropic base URLs and gateway API keys directly in Provider Setup, with full reset support when fields are cleared.",
+          "ChatGPT / Codex and Claude Code CLI setup: manage ChatGPT/Codex and Claude Code CLI subscriptions directly in Provider Setup with live installation checks, connection testing, and model refresh.",
+          "Live Preferences submenu: toggle Agent Mode, Auto-approve tool calls, Anonymous usage telemetry, and open Provider Setup from the chat header menu without editing jmeter.properties.",
+          "Remote welcome cards: welcome cards can refresh remotely with version-bound validation, coalesced background updates, and anonymous impression and click telemetry.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Base64 log redaction: image data URLs are redacted before logging HTTP error bodies.",
+          "Headless CI documentation: added links in README.md to the qainsights/jmeter Docker image and PerfAction for headless runs.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.3",
+    date: "December 3, 2026",
+    major: "4.x",
+    url: release("v4.0.3"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.2...v4.0.3",
+    summary: "Feather Wand 4.0.3 adds a feedback welcome card, stronger agentic transparency and undo handling, zoom-aware IntelliSense, and broad UI usability fixes.",
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Feedback welcome card: the welcome screen adds a \"Help shape Feather Wand\" card beside the P95 Bench card, with a Share feedback action that opens the Feather Wand feedback form in your browser in both provider states.",
+          "Agentic transparency and control: confirmation previews explain empty correlation stores, undo rewrites agent history so follow-up requests see the restored plan, and transcript selections stay highlighted when streaming completes.",
+          "Zoom-aware IntelliSense: the @ suggestion popup scales with JMeter zoom and keeps its placement when the chat panel resizes.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Keyboard-only focus ring: buttons draw the focus ring only for keyboard focus, so mouse clicks no longer leave an outline around welcome links and other actions.",
+          "Shared provider recovery: Chat and Agent Mode reuse one provider recovery path, and saved chat roles keep the Latest action visible.",
+          "Consistency and theming: cross-surface theming and dialog polish, code selections survive look-and-feel updates, and chat selections and tree navigation refresh after edits.",
+          "Onboarding and model picker: calmer onboarding and provider setup, empty model favorites stay hidden, whitespace is ignored in picker search, and Anthropic gateway discovery is fixed.",
+          "Chat follow and scroll: the transcript keeps its scroll position and text selection while live output grows, and chat follow resumes through reply layout changes.",
+          "Core usability: JSR223 shortcuts use the syntax editor undo history, refactors replace atomically, Markdown hover tips and Correlation Studio row approval shortcuts are fixed, scrollbar height and card metadata ellipsis are preserved, and the Free icon renders.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.2",
     date: "December 1, 2026",
     major: "4.x",
     url: release("v4.0.2"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.1...v4.0.2",
     summary: "Feather Wand 4.0.2 adds deterministic CSV parameterization, a richer chat composer, and more reliable Agent Mode completion.",
-    featured: true,
     sections: [
       {
         title: "Added",
