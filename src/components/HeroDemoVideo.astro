@@ -1,0 +1,150 @@
+---
+const poster = "/images/feather-wand-4-poster.webp";
+---
+
+<div
+  data-hero-demo
+  class="mx-auto w-full overflow-hidden rounded-2xl border border-cyan-500/25 bg-[#090d15] shadow-[0_0_48px_rgba(6,182,212,0.14)]"
+>
+  <div class="relative aspect-video">
+    <img
+      src={poster}
+      alt="Feather Wand 4: Build, debug, and tune tests inside JMeter"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      class="absolute inset-0 size-full"
+    />
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={poster}
+      aria-label="Feather Wand 4 demo"
+      class="absolute inset-0 size-full opacity-0"
+    >
+      <source data-src="/images/feather-wand-4.webm" type="video/webm" />
+      <source data-src="/images/feather-wand-4.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div
+    data-demo-controls
+    inert
+    class="invisible flex items-center justify-end gap-1 border-t border-white/10 bg-slate-950 px-1.5 py-0.5 text-white sm:px-3"
+  >
+    <button
+      type="button"
+      data-demo-play
+      aria-label="Play Feather Wand demo"
+      class="grid size-11 shrink-0 place-items-center rounded-full text-cyan-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-300"
+    >
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path data-play-icon d="M8 5v14l11-7z" />
+        <path data-pause-icon hidden d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-demo-sound
+      aria-label="Demo sound"
+      aria-pressed="false"
+      class="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-300"
+    >
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path data-muted-icon d="m16 9 5 6m0-6-5 6" />
+        <path data-sound-icon hidden d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+      </svg>
+      <span aria-hidden="true" data-demo-sound-text>Sound off</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  svg [hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import { toggleDemoSound } from "../utils/hero-demo-video";
+
+  const demo = document.querySelector<HTMLElement>("[data-hero-demo]");
+  const video = demo?.querySelector("video");
+  const poster = demo?.querySelector("img");
+  const controls = demo?.querySelector<HTMLElement>("[data-demo-controls]");
+  const play = controls?.querySelector<HTMLButtonElement>("[data-demo-play]");
+  const sound = controls?.querySelector<HTMLButtonElement>("[data-demo-sound]");
+
+  if (demo && video && poster && controls && play && sound) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const setIcon = (selector: string, visible: boolean) => {
+      controls.querySelector(selector)?.toggleAttribute("hidden", !visible);
+    };
+    const syncControls = () => {
+      const paused = video.paused;
+      play.setAttribute("aria-label", paused ? "Play Feather Wand demo" : "Pause Feather Wand demo");
+      sound.setAttribute("aria-pressed", String(!video.muted));
+      sound.querySelector("[data-demo-sound-text]")!.textContent = video.muted ? "Sound off" : "Sound on";
+      setIcon("[data-play-icon]", paused);
+      setIcon("[data-pause-icon]", !paused);
+      setIcon("[data-muted-icon]", video.muted);
+      setIcon("[data-sound-icon]", !video.muted);
+    };
+    const loadSources = () => {
+      const sources = video.querySelectorAll<HTMLSourceElement>("source[data-src]");
+      if (sources.length === 0) return;
+      sources.forEach((source) => {
+        source.src = source.dataset.src!;
+        delete source.dataset.src;
+      });
+      video.load();
+    };
+    const start = () => {
+      loadSources();
+      void video.play().catch(syncControls);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.25) return;
+      observer.disconnect();
+      if (motion.matches) return;
+      video.autoplay = true;
+      start();
+    }, { threshold: 0.25 });
+
+    video.addEventListener("playing", () => video.classList.remove("opacity-0"));
+    for (const event of ["play", "pause", "volumechange"]) {
+      video.addEventListener(event, syncControls);
+    }
+    play.addEventListener("click", () => {
+      observer.disconnect();
+      video.autoplay = false;
+      if (video.paused) start();
+      else video.pause();
+    });
+    sound.addEventListener("click", () => {
+      observer.disconnect();
+      video.autoplay = false;
+      loadSources();
+      void toggleDemoSound(video).catch(syncControls);
+      syncControls();
+    });
+    motion.addEventListener("change", ({ matches }) => {
+      if (!matches) return;
+      video.autoplay = false;
+      video.pause();
+      video.currentTime = 0;
+      video.muted = true;
+      video.classList.add("opacity-0");
+    });
+
+    controls.inert = false;
+    controls.classList.remove("invisible");
+    void poster.decode().catch(() => {}).then(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!motion.matches && !video.currentSrc) observer.observe(demo);
+      }));
+    });
+  }
+</script>
