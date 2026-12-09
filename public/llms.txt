@@ -135,6 +135,7 @@ JMeter.AI is maintained by NaveenKumar Namachivayam, a performance engineering e
 contributor, and content creator.
 
 - **About Page**: https://jmeter.ai/about/
+- **Design Language (H3)**: https://jmeter.ai/design/ (spec: https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md)
 - **Contact Page**: https://jmeter.ai/contact/
 - **Privacy Policy**: https://jmeter.ai/privacy/
 - **Author**: NaveenKumar Namachivayam
