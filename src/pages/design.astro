@@ -1,0 +1,99 @@
+---
+import JMeterLayout from "../layouts/JMeterLayout.astro";
+
+const specUrl = "https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md";
+
+const principles = [
+  { name: "Calm and native", text: "Hairline borders, a restrained accent and no decorative gradients, so the plugin looks at home in JMeter." },
+  { name: "State, not decoration", text: "Every border, badge, accent and animation shows a state or guides the next action." },
+  { name: "Performance-engineering language", text: "Short, direct nouns and verbs. No marketing copy inside the product." },
+  { name: "Every theme, every zoom", text: "Darcula and Light, any font zoom, and Reduce Motion are supported on every surface." },
+];
+
+const tokens = [
+  { name: "Spacing", value: "4, 8, 12, 16, 20, 24, 32 px", api: "UiTokens.SPACE_1..8" },
+  { name: "Radii", value: "8, 12, 18 px and pill", api: "UiTokens.RADIUS_*" },
+  { name: "Control height", value: "32 px, 28 px compact", api: "UiTokens.CONTROL_HEIGHT" },
+  { name: "Contrast", value: "At least 4.5:1 (WCAG AA)", api: "ThemeColors.contrastRatio" },
+  { name: "Motion", value: "150 ms transitions, none with Reduce Motion", api: "MotionTokens" },
+  { name: "Elevation", value: "Flat, card, elevated, popup", api: "UiElevation" },
+];
+
+const components = [
+  { name: "DsButton", text: "Primary, tonal, outlined, ghost and danger." },
+  { name: "DsPill", text: "Status tags, only for non-default or changing states." },
+  { name: "DsCard", text: "Flat, subtle, elevated and semantic variants." },
+  { name: "DsField", text: "Text and combo inputs with shared chrome." },
+  { name: "DsDialog", text: "Undecorated, resizable, Escape closes, body-first focus." },
+  { name: "DsTable, DsPopup, DsScrollPane", text: "Tables, menus and scrolling that follow the theme." },
+];
+---
+
+<JMeterLayout
+  title="H3 design language for Feather Wand"
+  titleSuffix="JMeter.AI"
+  description="H3 is the open design language behind Feather Wand: tokens, components and accessibility rules for a calm, native-feeling JMeter UI."
+>
+  <main class="px-6 py-12 md:py-16">
+    <div class="max-w-4xl mx-auto space-y-12">
+      <section class="space-y-4">
+        <p class="text-sm font-mono text-cyan-400">Design</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">H3 design language</h1>
+        <p class="text-slate-400 leading-relaxed max-w-2xl">
+          One design system for every Feather Wand surface. H3 defines the tokens, components and rules
+          that keep the plugin consistent in Darcula and Light. It is open source, and contributors and AI agents follow it.
+        </p>
+        <a href={specUrl} class="inline-block text-sm text-cyan-300 underline underline-offset-4">Read the full H3 spec on GitHub</a>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Principles</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {principles.map((p) => (
+            <div class="rounded-2xl border border-white/10 p-5 space-y-1.5">
+              <h3 class="font-bold text-white">{p.name}</h3>
+              <p class="text-sm text-slate-400">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Tokens</h2>
+        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+          {tokens.map((t) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
+              <span class="font-semibold text-white w-36">{t.name}</span>
+              <span class="font-mono tabular-nums text-slate-300 flex-1">{t.value}</span>
+              <code class="font-mono text-xs text-slate-500">{t.api}</code>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Components</h2>
+        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+          {components.map((c) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
+              <code class="font-mono text-cyan-300">{c.name}</code>
+              <span class="text-slate-400 flex-1 md:text-right">{c.text}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Contribute a UI change</h2>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-400">
+          <li>Read the <a class="text-cyan-300 underline" href={specUrl}>H3 spec</a> and reuse its tokens and components.</li>
+          <li>Verify the surface in Darcula and Light, and with Reduce Motion on.</li>
+          <li>Complete the UI design gate in the pull request template.</li>
+        </ol>
+        <p class="text-sm text-slate-400">
+          See <a class="text-cyan-300 underline" href="https://github.com/QAInsights/jmeter-ai/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> in the Feather Wand repository.
+        </p>
+      </section>
+    </div>
+  </main>
+</JMeterLayout>
