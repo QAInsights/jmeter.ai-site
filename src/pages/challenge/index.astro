@@ -46,17 +46,17 @@ const breadcrumbSchema = {
 <JMeterLayout title={title} description={description} jsonLdExtra={[courseSchema, itemListSchema, breadcrumbSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <div class="max-w-5xl mx-auto space-y-12">
-      <a href="/products/academy/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+      <a href="/products/academy/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
         ← Back to Academy
       </a>
 
       <header class="space-y-4">
-        <p class="text-xs font-mono tracking-widest text-violet-300 uppercase">🏆 30-Day Challenge</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-          {challengeMeta.heading} <span class="text-violet-400">{challengeMeta.highlight}</span>
+        <p class="text-xs tracking-widest text-(--accent) uppercase">🏆 30-Day Challenge</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-(--ink) tracking-tight">
+          {challengeMeta.heading} <span class="text-(--accent)">{challengeMeta.highlight}</span>
         </h1>
-        <p class="text-slate-400 leading-relaxed max-w-3xl">{challengeMeta.description}</p>
-        <p class="text-slate-400 leading-relaxed max-w-3xl">{challengeMeta.subdescription}</p>
+        <p class="text-(--muted) leading-relaxed max-w-3xl">{challengeMeta.description}</p>
+        <p class="text-(--muted) leading-relaxed max-w-3xl">{challengeMeta.subdescription}</p>
       </header>
 
       {
@@ -64,21 +64,21 @@ const breadcrumbSchema = {
           <section class="space-y-4">
             <div class="flex items-center gap-3">
               <span class="text-2xl" aria-hidden="true">{phase.emoji}</span>
-              <h2 class="text-xl md:text-2xl font-bold text-white">{phase.label}</h2>
-              <span class="text-xs font-mono text-violet-300">{phase.range}</span>
+              <h2 class="text-xl md:text-2xl font-bold text-(--ink)">{phase.label}</h2>
+              <span class="text-xs text-(--accent)">{phase.range}</span>
             </div>
             <div class="grid gap-3 sm:grid-cols-2">
               {phase.days.map((day) => (
                 <a
                   href={`/challenge/day-${day.day}/`}
-                  class="glass-panel rounded-xl border border-white/10 p-4 hover:border-violet-400/40 transition group"
+                  class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group"
                 >
                   <div class="flex items-center gap-3">
-                    <span class="text-xs font-mono text-violet-300 w-8 shrink-0">D{day.day}</span>
+                    <span class="text-xs text-(--accent) w-8 shrink-0">D{day.day}</span>
                     <span aria-hidden="true">{day.emoji}</span>
-                    <span class="font-semibold text-slate-100 group-hover:text-white">{day.title}</span>
+                    <span class="font-semibold text-(--ink) group-hover:text-(--ink)">{day.title}</span>
                   </div>
-                  <p class="mt-2 text-xs text-slate-400 leading-relaxed">{day.objective}</p>
+                  <p class="mt-2 text-xs text-(--muted) leading-relaxed">{day.objective}</p>
                 </a>
               ))}
             </div>
@@ -86,7 +86,7 @@ const breadcrumbSchema = {
         ))
       }
 
-      <p class="text-xs text-amber-400/80 font-mono leading-relaxed max-w-3xl">⚠️ {challengeMeta.disclaimer}</p>
+      <p class="text-xs text-(--accent) leading-relaxed max-w-3xl">⚠️ {challengeMeta.disclaimer}</p>
     </div>
   </main>
 </JMeterLayout>

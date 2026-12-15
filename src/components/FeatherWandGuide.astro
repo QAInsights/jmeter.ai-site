@@ -50,14 +50,14 @@ const jsonLdExtra = [
   <main class="px-6 pt-28 md:pt-36 pb-20">
     <div class="max-w-5xl mx-auto space-y-12 md:space-y-16">
       <header class="space-y-5">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-400">
-          <a href="/" class="hover:text-white">Home</a> /
-          <a href="/products/feather-wand/" class="hover:text-white">Feather Wand</a> /
-          <span aria-current="page" class="text-slate-200">{topic}</span>
+        <nav aria-label="Breadcrumb" class="text-sm text-(--muted)">
+          <a href="/" class="hover:text-(--ink)">Home</a> /
+          <a href="/products/feather-wand/" class="hover:text-(--ink)">Feather Wand</a> /
+          <span aria-current="page" class="text-(--text)">{topic}</span>
         </nav>
-        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight">{title}</h1>
-        <p class="max-w-3xl text-lg leading-relaxed text-slate-300">{intro}</p>
-        <a href="#install" class="inline-flex rounded-lg bg-cyan-400 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-300">Install Feather Wand →</a>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-(--ink) tracking-tight">{title}</h1>
+        <p class="max-w-3xl text-lg leading-relaxed text-(--text)">{intro}</p>
+        <a href="#install" class="inline-flex rounded-lg bg-(--action) px-5 py-3 font-bold text-(--on-action) hover:bg-(--hover)">Install Feather Wand →</a>
       </header>
 
       <div class="guide-content space-y-8">
@@ -65,20 +65,20 @@ const jsonLdExtra = [
       </div>
 
       {prompts && (
-        <section class="glass-panel rounded-2xl border border-white/10 p-6 space-y-4">
-          <h2 class="text-2xl font-bold text-white">Example prompts</h2>
-          <ul class="space-y-2 text-sm text-slate-300">
-            {prompts.map((prompt) => <li class="rounded-lg bg-black/40 p-3">{prompt}</li>)}
+        <section class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-4">
+          <h2 class="text-2xl font-bold text-(--ink)">Example prompts</h2>
+          <ul class="space-y-2 text-sm text-(--text)">
+            {prompts.map((prompt) => <li class="rounded-lg bg-(--panel) p-3">{prompt}</li>)}
           </ul>
         </section>
       )}
 
       <section class="space-y-3">
-        <h2 class="text-2xl font-bold text-white mb-4">Frequently asked questions</h2>
+        <h2 class="text-2xl font-bold text-(--ink) mb-4">Frequently asked questions</h2>
         {faqs.map(({ question, answer }) => (
-          <details class="glass-panel rounded-xl border border-white/10 p-4">
-            <summary class="cursor-pointer font-semibold text-white">{question}</summary>
-            <p class="mt-3 text-slate-300 leading-relaxed">{answer}</p>
+          <details class="bg-(--panel) border border-(--rule) rounded-xl p-4">
+            <summary class="cursor-pointer font-semibold text-(--ink)">{question}</summary>
+            <p class="mt-3 text-(--text) leading-relaxed">{answer}</p>
           </details>
         ))}
       </section>
@@ -94,7 +94,7 @@ const jsonLdExtra = [
   @reference "../styles/global.css";
 
   .guide-content :global(section) {
-    @apply rounded-2xl border border-white/10 p-5 md:p-6 space-y-4 leading-relaxed;
+    @apply rounded-2xl border p-5 md:p-6 space-y-4 leading-relaxed;
     border-color: var(--rule);
     color: var(--text);
   }

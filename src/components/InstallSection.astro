@@ -5,20 +5,20 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
 
 <section id="installation" class="py-20 px-6 max-w-5xl mx-auto scroll-mt-20">
   <div class="text-center space-y-4 mb-12">
-    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
-      Install <span class="text-cyan-400">Feather Wand</span>
+    <h2 class="text-3xl md:text-5xl font-bold text-(--ink) tracking-tight">
+      Install <span class="text-(--accent)">Feather Wand</span>
     </h2>
-    <p class="text-slate-400 max-w-2xl mx-auto">
+    <p class="text-(--muted) max-w-2xl mx-auto">
       Use JMeter Plugins Manager to get started, or choose a CLI or JAR install. {featherWandFreeSummary}
     </p>
-    <p class="text-xs text-slate-500">
-      Requires Apache JMeter 5.6.3+ on Java 17+. <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Download JMeter</a> if you don't have it yet.
+    <p class="text-xs text-(--muted)">
+      Requires Apache JMeter 5.6.3+ on Java 17+. <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-(--accent) hover:underline">Download JMeter</a> if you don't have it yet.
     </p>
   </div>
 
-  <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden">
+  <div class="bg-(--panel) border border-(--rule) rounded-2xl overflow-hidden">
     <!-- Tab bar -->
-    <div class="flex border-b border-white/10 bg-white/5" role="tablist" aria-label="Installation methods">
+    <div class="flex border-b border-(--rule) bg-(--panel)" role="tablist" aria-label="Installation methods">
       {
         installMethods.map((method, i) => (
           <button
@@ -46,17 +46,17 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
           data-install-panel={method.id}
           class:list={["p-6 md:p-8 space-y-6", i > 0 && "hidden"]}
         >
-          <p class="text-slate-400 text-sm">{method.description}</p>
+          <p class="text-(--muted) text-sm">{method.description}</p>
           {method.blocks.map((block) => (
             <div class="space-y-2">
-              <div class="text-xs text-slate-500 uppercase tracking-wider">{block.title}</div>
-              <div class="bg-black/50 rounded-xl p-4 text-xs text-slate-300 border border-white/5 flex items-start justify-between gap-4">
+              <div class="text-xs text-(--muted) uppercase tracking-wider">{block.title}</div>
+              <div class="bg-(--panel) rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4">
                 <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
                 <button
                   type="button"
                   data-copy={block.code}
                   data-copy-method={method.id}
-                  class="copy-btn shrink-0 px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
+                  class="copy-btn shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--muted) hover:text-(--ink) transition"
                 >
                   Copy
                 </button>

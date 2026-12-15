@@ -7,27 +7,27 @@ import { calculators } from "../../data/calculators";
   {/* Section label */}
   <div class="flex items-center gap-2 mb-1">
     <span class="text-xs">🧮</span>
-    <span class="text-xs tracking-[0.15em] uppercase font-bold" style="font-family: var(--font-mono); color: #ff6b6b;">PERFTRACTOR</span>
-    <span class="flex-1 h-px ml-1" style="background: linear-gradient(to right, #ff6b6b40, transparent);" />
+    <span class="text-xs tracking-[0.15em] uppercase font-bold" style="color: var(--accent);">PERFTRACTOR</span>
+    <span class="flex-1 h-px ml-1" style="background: var(--rule);" />
   </div>
 
   {/* Heading */}
-  <h3 class="text-4xl font-bold text-jm-text mb-2" style="font-family: var(--font-sans);">
-    Perftractor <span class="product-name-gradient">Calculators</span>
+  <h3 class="text-4xl font-bold text-(--ink) mb-2">
+    Perftractor <span class="text-(--accent)">Calculators</span>
   </h3>
-  <p class="text-base text-jm-text-dim leading-relaxed mb-8">All calculators in one convenient place for your performance testing needs.</p>
+  <p class="text-base text-(--text) leading-relaxed mb-8">All calculators in one convenient place for your performance testing needs.</p>
 
   {/* Little's Law Info */}
-  <div class="mb-6 bg-jm-surface border border-jm-border rounded-lg p-5">
-    <h4 class="text-lg font-bold text-jm-text mb-2" style="font-family: var(--font-sans);">⚖️ Little's Law</h4>
-    <p class="text-sm text-jm-text-dim mb-3" style="font-family: var(--font-mono);">
-      Simply put, here is the formula: <strong class="text-jm-text">N = Z × (R + T)</strong> where:
+  <div class="mb-6 bg-(--panel) border border-(--rule) rounded-lg p-5">
+    <h4 class="text-lg font-bold text-(--ink) mb-2">⚖️ Little's Law</h4>
+    <p class="text-sm text-(--text) mb-3">
+      Simply put, here is the formula: <strong class="text-(--ink)">N = Z × (R + T)</strong> where:
     </p>
-    <ul class="text-sm text-jm-text-dim space-y-1 ml-4" style="font-family: var(--font-mono);">
-      <li><strong class="text-jm-text">N</strong> = Number of Users</li>
-      <li><strong class="text-jm-text">Z</strong> = Number of Transactions per second</li>
-      <li><strong class="text-jm-text">R</strong> = Average Response Time in seconds</li>
-      <li><strong class="text-jm-text">T</strong> = Think Time in seconds</li>
+    <ul class="text-sm text-(--text) space-y-1 ml-4">
+      <li><strong class="text-(--ink)">N</strong> = Number of Users</li>
+      <li><strong class="text-(--ink)">Z</strong> = Number of Transactions per second</li>
+      <li><strong class="text-(--ink)">R</strong> = Average Response Time in seconds</li>
+      <li><strong class="text-(--ink)">T</strong> = Think Time in seconds</li>
     </ul>
   </div>
 
@@ -36,12 +36,12 @@ import { calculators } from "../../data/calculators";
     {calculators.map((c) => <CalculatorWidget calculator={c} />)}
   </div>
 
-  <p class="mt-6 text-xs font-mono text-jm-text-dim">
+  <p class="mt-6 text-xs text-(--text)">
     Each calculator also has a dedicated, shareable page:
     {calculators.map((c, i) => (
       <>
         {i > 0 && " · "}
-        <a href={`/calculators/${c.id}/`} class="text-jm-text hover:underline" style="color: #ff6b6b;">{c.name.replace(" Calculator", "").replace(" (Little's Law)", "")}</a>
+        <a href={`/calculators/${c.id}/`} class="text-(--ink) hover:underline" style="color: var(--accent);">{c.name.replace(" Calculator", "").replace(" (Little's Law)", "")}</a>
       </>
     ))}
   </p>

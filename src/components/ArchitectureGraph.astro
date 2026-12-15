@@ -18,17 +18,17 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
 
 <section id="architecture" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
   <div class="text-center space-y-4 mb-12">
-    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
-      How <span class="gradient-text">Feather Wand</span> Works
+    <h2 class="text-3xl md:text-5xl font-bold text-(--ink) tracking-tight">
+      How <span class="text-(--accent)">Feather Wand</span> Works
     </h2>
-    <p class="text-slate-400 max-w-2xl mx-auto">
+    <p class="text-(--muted) max-w-2xl mx-auto">
       Feather Wand is a full AI agent inside Apache JMeter. Connect a cloud or local provider, run embedded AI CLI
       terminals, or enable Agent Mode with a supported provider: the AI reads your test plan, adds and configures elements, auto-correlates
       dynamic values, and runs the test, verifying every change as it goes.
     </p>
   </div>
 
-  <div class="glass-panel rounded-2xl border border-white/10 p-4 md:p-8 overflow-x-auto">
+  <div class="bg-(--panel) border border-(--rule) rounded-2xl p-4 md:p-8 overflow-x-auto">
     <svg
       viewBox="0 0 960 340"
       class="w-full min-w-[640px] h-auto"
@@ -134,7 +134,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
   <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
     {
       badges.map((badge) => (
-        <span class="px-3 py-1.5 rounded-full glass-panel text-slate-400 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-(--panel) border border-(--rule) text-(--muted) text-xs">
           {badge}
         </span>
       ))

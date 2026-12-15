@@ -8,21 +8,21 @@ interface Props {
 const { release } = Astro.props;
 ---
 
-<section class="space-y-5 rounded-2xl border border-cyan-400/25 p-5 sm:p-7" aria-label={`Upcoming in ${release.version}`}>
+<section class="space-y-5 rounded-2xl border border-(--rule) p-5 sm:p-7" aria-label={`Upcoming in ${release.version}`}>
   <div class="space-y-3">
-    <p class="text-xs font-mono font-semibold tracking-widest uppercase text-cyan-400">
+    <p class="text-xs font-semibold tracking-widest uppercase text-(--accent)">
       Upcoming in {release.version}
     </p>
-    <h3 class="text-2xl sm:text-3xl font-bold text-jm-text leading-tight">{release.heading}</h3>
-    <p class="text-sm text-jm-text-dim leading-relaxed max-w-4xl">{release.description}</p>
+    <h3 class="text-2xl sm:text-3xl font-bold text-(--ink) leading-tight">{release.heading}</h3>
+    <p class="text-sm text-(--text) leading-relaxed max-w-4xl">{release.description}</p>
   </div>
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
     {release.features.map((feature) => (
       <div class="feature-card">
-        <h4 class="feature-card-title text-jm-text mb-3">{feature.title}</h4>
-        <p class="text-sm text-jm-text-dim leading-relaxed">{feature.description}</p>
+        <h4 class="feature-card-title text-(--ink) mb-3">{feature.title}</h4>
+        <p class="text-sm text-(--text) leading-relaxed">{feature.description}</p>
       </div>
     ))}
   </div>
-  <p class="text-sm text-jm-text-dim leading-relaxed">{release.note}</p>
+  <p class="text-sm text-(--text) leading-relaxed">{release.note}</p>
 </section>

@@ -53,58 +53,58 @@ const breadcrumbSchema = {
 <JMeterLayout title={title} description={description} jsonLdExtra={[howToSchema, breadcrumbSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <article class="max-w-3xl mx-auto space-y-8">
-      <a href="/challenge/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+      <a href="/challenge/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
         ← Back to 30-Day Challenge
       </a>
 
       <header class="space-y-3">
         {phase && (
-          <p class="text-xs font-mono tracking-widest text-violet-300 uppercase">
+          <p class="text-xs tracking-widest text-(--accent) uppercase">
             {phase.emoji} {phase.label} · {phase.range}
           </p>
         )}
-        <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-(--ink) tracking-tight">
           Day {day.day}: {day.title} <span aria-hidden="true">{day.emoji}</span>
         </h1>
       </header>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Objective</h2>
-        <p class="text-slate-200 leading-relaxed">{day.objective}</p>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Objective</h2>
+        <p class="text-(--text) leading-relaxed">{day.objective}</p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Scenario</h2>
-        <p class="text-slate-400 leading-relaxed">{day.scenario}</p>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Scenario</h2>
+        <p class="text-(--muted) leading-relaxed">{day.scenario}</p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Metrics to Watch</h2>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Metrics to Watch</h2>
         <div class="flex flex-wrap gap-1.5">
           {day.metrics.map((metric) => (
-            <span class="px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 text-xs font-mono">{metric}</span>
+            <span class="px-2 py-0.5 rounded bg-(--panel) text-(--accent) text-xs">{metric}</span>
           ))}
         </div>
       </section>
 
-      <section class="glass-panel rounded-xl border border-violet-400/20 p-5 space-y-1">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">When It Clicks</h2>
-        <p class="text-slate-200 leading-relaxed">{day.aha}</p>
+      <section class="bg-(--panel) border border-(--rule) rounded-xl p-5 space-y-1">
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">When It Clicks</h2>
+        <p class="text-(--text) leading-relaxed">{day.aha}</p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Solution</h2>
-        <p class="text-slate-400 leading-relaxed bg-black/40 rounded-lg border border-white/5 p-4">{day.solution}</p>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Solution</h2>
+        <p class="text-(--muted) leading-relaxed bg-(--panel) rounded-lg border border-(--rule) p-4">{day.solution}</p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Reflection</h2>
-        <p class="text-slate-400 leading-relaxed">{day.reflection}</p>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Reflection</h2>
+        <p class="text-(--muted) leading-relaxed">{day.reflection}</p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Deliverable</h2>
-        <p class="text-slate-200 leading-relaxed">{day.deliverable}</p>
+        <h2 class="text-sm tracking-widest text-(--accent) uppercase">Deliverable</h2>
+        <p class="text-(--text) leading-relaxed">{day.deliverable}</p>
       </section>
 
       <FeatherWandCallout
@@ -116,20 +116,20 @@ const breadcrumbSchema = {
         secondary={{ href: "/products/feather-wand/", label: "See Workload Designer →" }}
       />
 
-      <nav class="flex items-center justify-between border-t border-white/10 pt-6">
+      <nav class="flex items-center justify-between border-t border-(--rule) pt-6">
         {prev ? (
-          <a href={`/challenge/day-${prev.day}/`} class="text-sm text-slate-400 hover:text-violet-300 transition">
+          <a href={`/challenge/day-${prev.day}/`} class="text-sm text-(--muted) hover:text-(--accent) transition">
             ← Day {prev.day}: {prev.title}
           </a>
         ) : <span />}
         {next ? (
-          <a href={`/challenge/day-${next.day}/`} class="text-sm text-slate-400 hover:text-violet-300 transition">
+          <a href={`/challenge/day-${next.day}/`} class="text-sm text-(--muted) hover:text-(--accent) transition">
             Day {next.day}: {next.title} →
           </a>
         ) : <span />}
       </nav>
 
-      <p class="text-xs text-amber-400/80 font-mono leading-relaxed">⚠️ {challengeMeta.disclaimer}</p>
+      <p class="text-xs text-(--accent) leading-relaxed">⚠️ {challengeMeta.disclaimer}</p>
     </article>
   </main>
 </JMeterLayout>

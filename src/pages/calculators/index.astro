@@ -30,26 +30,26 @@ const breadcrumbSchema = {
 <JMeterLayout title={title} description={description} jsonLdExtra={[itemListSchema, breadcrumbSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <div class="max-w-7xl mx-auto space-y-10">
-      <a href="/products/perftractor/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+      <a href="/products/perftractor/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
         ← Back to Perftractor
       </a>
 
       <header class="space-y-3">
-        <p class="text-xs font-mono tracking-widest uppercase" style="color: #ff6b6b;">🧮 PERFTRACTOR</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-          Performance Testing <span style="color: #ff6b6b;">Calculators</span>
+        <p class="text-xs tracking-widest uppercase" style="color: var(--accent);">🧮 PERFTRACTOR</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-(--ink) tracking-tight">
+          Performance Testing <span style="color: var(--accent);">Calculators</span>
         </h1>
-        <p class="text-slate-400 leading-relaxed max-w-3xl">{description}</p>
+        <p class="text-(--muted) leading-relaxed max-w-3xl">{description}</p>
       </header>
 
       <nav class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {calculators.map((c) => (
-          <a href={`/calculators/${c.id}/`} class="glass-panel rounded-xl border border-white/10 p-4 hover:border-red-400/40 transition group">
+          <a href={`/calculators/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group">
             <div class="flex items-center gap-2">
               <span aria-hidden="true">{c.emoji}</span>
-              <span class="font-semibold text-slate-100 group-hover:text-white text-sm">{c.name}</span>
+              <span class="font-semibold text-(--ink) group-hover:text-(--ink) text-sm">{c.name}</span>
             </div>
-            <p class="mt-1.5 text-xs text-slate-400">{c.tagline}</p>
+            <p class="mt-1.5 text-xs text-(--muted)">{c.tagline}</p>
           </a>
         ))}
       </nav>

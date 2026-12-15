@@ -9,37 +9,37 @@ const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-ag
 const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 ---
 
-<section class="glass-panel rounded-2xl border border-cyan-500/30 p-5 md:p-6 space-y-4" aria-label="Install Feather Wand">
-  <p class="text-xs font-mono tracking-widest text-cyan-400">AVAILABLE NOW · FREE &amp; OPEN SOURCE (MIT)</p>
-  <h2 class="text-xl md:text-2xl font-bold text-white">
+<section class="bg-(--panel) border border-(--rule) rounded-2xl border border-(--rule) p-5 md:p-6 space-y-4" aria-label="Install Feather Wand">
+  <p class="text-xs tracking-widest text-(--accent)">AVAILABLE NOW · FREE &amp; OPEN SOURCE (MIT)</p>
+  <h2 class="text-xl md:text-2xl font-bold text-(--ink)">
     {location === "hero" ? "Install Feather Wand. Stay in JMeter." : "Ready to design, repair, and run?"}
   </h2>
-  <p class="text-sm text-slate-400">
-    In JMeter, open <strong class="text-slate-200">Options → Plugins Manager → Available Plugins</strong>, search for
-    <strong class="text-slate-200">Feather Wand</strong>, select it, then click <strong class="text-slate-200">Apply Changes and Restart JMeter</strong>.
+  <p class="text-sm text-(--muted)">
+    In JMeter, open <strong class="text-(--text)">Options → Plugins Manager → Available Plugins</strong>, search for
+    <strong class="text-(--text)">Feather Wand</strong>, select it, then click <strong class="text-(--text)">Apply Changes and Restart JMeter</strong>.
   </p>
-  <p class="text-sm text-slate-400">
-    After restarting, open Feather Wand from the toolbar wand or <strong class="text-slate-200">Run → AI</strong>.
-    <strong class="text-slate-200">{featherWandFreeSummary}</strong> {featherWandFreeDetails}
+  <p class="text-sm text-(--muted)">
+    After restarting, open Feather Wand from the toolbar wand or <strong class="text-(--text)">Run → AI</strong>.
+    <strong class="text-(--text)">{featherWandFreeSummary}</strong> {featherWandFreeDetails}
   </p>
   <div class="flex flex-wrap gap-3">
-    <a href={featherWandInstallUrl} data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">See Plugins Manager install steps →</a>
-    <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Download release JAR →</a>
+    <a href={featherWandInstallUrl} data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)">See Plugins Manager install steps →</a>
+    <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-(--rule) text-(--text) text-sm hover:bg-(--rule)">Download release JAR →</a>
   </div>
-  <p class="text-xs text-slate-400">Prefer the terminal? Run the Plugins Manager CLI from your JMeter directory:</p>
+  <p class="text-xs text-(--muted)">Prefer the terminal? Run the Plugins Manager CLI from your JMeter directory:</p>
   <div class="space-y-2">
-    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
-      <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
-      <code class="text-xs sm:text-sm text-cyan-300 break-all min-w-0 flex-1">{commandWin}</code>
-      <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono" aria-label="Copy Windows Feather Wand install command">Copy</button>
+    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
+      <span class="text-[11px] text-(--accent) shrink-0 uppercase">Windows</span>
+      <code class="text-xs sm:text-sm text-(--accent) break-all min-w-0 flex-1">{commandWin}</code>
+      <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--accent) hover:bg-(--rule) text-xs" aria-label="Copy Windows Feather Wand install command">Copy</button>
     </div>
-    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
-      <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">macOS / Linux</span>
-      <code class="text-xs sm:text-sm text-slate-200 break-all min-w-0 flex-1">{commandNix}</code>
-      <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono" aria-label="Copy macOS and Linux Feather Wand install command">Copy</button>
+    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center min-w-0 rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
+      <span class="text-[11px] text-(--muted) shrink-0 uppercase">macOS / Linux</span>
+      <code class="text-xs sm:text-sm text-(--text) break-all min-w-0 flex-1">{commandNix}</code>
+      <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" data-location={location} class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs" aria-label="Copy macOS and Linux Feather Wand install command">Copy</button>
     </div>
   </div>
-  <p data-fw-status aria-live="polite" class="text-xs text-cyan-300 min-h-[1rem]"></p>
+  <p data-fw-status aria-live="polite" class="text-xs text-(--accent) min-h-[1rem]"></p>
 </section>
 
 <script>

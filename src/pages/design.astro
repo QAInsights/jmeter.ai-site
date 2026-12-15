@@ -37,21 +37,21 @@ const components = [
   <main class="px-6 py-12 md:py-16">
     <div class="max-w-4xl mx-auto space-y-12">
       <section class="space-y-4">
-        <p class="text-sm text-cyan-400">Design</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Trace design system</h1>
-        <p class="text-slate-400 leading-relaxed max-w-2xl">
+        <p class="text-sm text-(--accent)">Design</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-(--ink)">Trace design system</h1>
+        <p class="text-(--muted) leading-relaxed max-w-2xl">
           Trace defines the web identity for JMeter.AI. It uses the Horizon palette, a feather mark, literal copy and functional workload previews. It complements Feather Wand's H3 interface language inside the plugin.
         </p>
-        <a href={specUrl} class="inline-block text-sm text-cyan-300 underline underline-offset-4">Read the full H3 spec on GitHub</a>
+        <a href={specUrl} class="inline-block text-sm text-(--accent) underline underline-offset-4">Read the full H3 spec on GitHub</a>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Principles</h2>
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Principles</h2>
         <div class="grid gap-4 md:grid-cols-2">
           {principles.map((p) => (
-            <div class="rounded-2xl border border-white/10 p-5 space-y-1.5">
-              <h3 class="font-bold text-white">{p.name}</h3>
-              <p class="text-sm text-slate-400">{p.text}</p>
+            <div class="rounded-2xl border border-(--rule) p-5 space-y-1.5">
+              <h3 class="font-bold text-(--ink)">{p.name}</h3>
+              <p class="text-sm text-(--muted)">{p.text}</p>
             </div>
           ))}
         </div>
@@ -59,8 +59,8 @@ const components = [
 
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Horizon color roles</h2>
-        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Horizon color roles</h2>
+        <div class="rounded-2xl border border-(--rule) divide-y divide-(--rule)">
           {[
             ["Page", "#02102f dark, #fffcf9 light", "The reading surface."],
             ["Panel", "#0a1845 dark, #eaf4fc light", "Interactive examples and install controls."],
@@ -69,18 +69,18 @@ const components = [
             ["Text", "#f6f9ff dark, #051333 light", "Headings and primary labels."],
           ].map(([name, value, use]) => (
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
-              <span class="font-semibold text-white w-28">{name}</span>
-              <code class="font-mono text-xs text-slate-400">{value}</code>
-              <span class="text-slate-400 flex-1 md:text-right">{use}</span>
+              <span class="font-semibold text-(--ink) w-28">{name}</span>
+              <code class="text-xs text-(--muted)">{value}</code>
+              <span class="text-(--muted) flex-1 md:text-right">{use}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Web rules</h2>
-        <p class="text-sm text-slate-400">Use IBM Plex Sans for headings, prose, and controls. Reserve Open Mono for code, commands, and configuration examples.</p>
-        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-400">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Web rules</h2>
+        <p class="text-sm text-(--muted)">Use IBM Plex Sans for headings, prose, and controls. Reserve Open Mono for code, commands, and configuration examples.</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-(--muted)">
           <li>Use the feather mark as the home link; do not redraw it or pair it with unrelated symbols.</li>
           <li>Use one workload line, labeled axes and a sentence that describes the current shape.</li>
           <li>Prefer rows and flat panels to nested cards. Use color only for selection, measurement and primary action.</li>
@@ -90,39 +90,39 @@ const components = [
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">H3 tokens</h2>
-        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">H3 tokens</h2>
+        <div class="rounded-2xl border border-(--rule) divide-y divide-(--rule)">
           {tokens.map((t) => (
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
-              <span class="font-semibold text-white w-36">{t.name}</span>
-              <span class="font-mono tabular-nums text-slate-300 flex-1">{t.value}</span>
-              <code class="font-mono text-xs text-slate-500">{t.api}</code>
+              <span class="font-semibold text-(--ink) w-36">{t.name}</span>
+              <span class="tabular-nums text-(--text) flex-1">{t.value}</span>
+              <code class="text-xs text-(--muted)">{t.api}</code>
             </div>
           ))}
         </div>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">H3 components</h2>
-        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">H3 components</h2>
+        <div class="rounded-2xl border border-(--rule) divide-y divide-(--rule)">
           {components.map((c) => (
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
-              <code class="font-mono text-cyan-300">{c.name}</code>
-              <span class="text-slate-400 flex-1 md:text-right">{c.text}</span>
+              <code class="text-(--accent)">{c.name}</code>
+              <span class="text-(--muted) flex-1 md:text-right">{c.text}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Contribute a UI change</h2>
-        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-400">
-          <li>Read the <a class="text-cyan-300 underline" href={specUrl}>H3 spec</a> and reuse its tokens and components.</li>
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Contribute a UI change</h2>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-(--muted)">
+          <li>Read the <a class="text-(--accent) underline" href={specUrl}>H3 spec</a> and reuse its tokens and components.</li>
           <li>Verify the surface in Darcula and Light, and with Reduce Motion on.</li>
           <li>Complete the UI design gate in the pull request template.</li>
         </ol>
-        <p class="text-sm text-slate-400">
-          See <a class="text-cyan-300 underline" href="https://github.com/QAInsights/jmeter-ai/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> in the Feather Wand repository.
+        <p class="text-sm text-(--muted)">
+          See <a class="text-(--accent) underline" href="https://github.com/QAInsights/jmeter-ai/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> in the Feather Wand repository.
         </p>
       </section>
     </div>

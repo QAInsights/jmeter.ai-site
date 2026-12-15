@@ -30,26 +30,26 @@ const breadcrumbSchema = {
 <JMeterLayout title={title} description={description} jsonLdExtra={[itemListSchema, breadcrumbSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <div class="max-w-7xl mx-auto space-y-10">
-      <a href="/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+      <a href="/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
         ← Home
       </a>
 
       <header class="space-y-3">
-        <p class="text-xs font-mono tracking-widest text-emerald-400 uppercase">📚 LLM HUB</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-          AI Prompts for <span class="text-emerald-400">Performance Engineers</span>
+        <p class="text-xs tracking-widest text-(--accent) uppercase">📚 LLM HUB</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-(--ink) tracking-tight">
+          AI Prompts for <span class="text-(--accent)">Performance Engineers</span>
         </h1>
-        <p class="text-slate-400 leading-relaxed max-w-3xl">{description}</p>
+        <p class="text-(--muted) leading-relaxed max-w-3xl">{description}</p>
       </header>
 
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {promptCategories.map((c) => (
-          <a href={`/prompts/${c.id}/`} class="glass-panel rounded-xl border border-white/10 p-4 hover:border-emerald-400/40 transition group">
+          <a href={`/prompts/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-slate-100 group-hover:text-white text-sm">{c.label}</span>
-              <span class="text-[10px] font-mono text-emerald-300 shrink-0">{c.prompts.length} prompts</span>
+              <span class="font-semibold text-(--ink) group-hover:text-(--ink) text-sm">{c.label}</span>
+              <span class="text-[10px] text-(--accent) shrink-0">{c.prompts.length} prompts</span>
             </div>
-            <p class="mt-1.5 text-xs text-slate-500">{c.prompts[0]?.title}</p>
+            <p class="mt-1.5 text-xs text-(--muted)">{c.prompts[0]?.title}</p>
           </a>
         ))}
       </div>

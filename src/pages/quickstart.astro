@@ -17,77 +17,77 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
   <main class="px-6 py-12 md:py-16">
     <div class="max-w-4xl mx-auto space-y-12">
       <section class="space-y-4">
-        <p class="text-xs font-mono tracking-widest text-cyan-400 uppercase">⚡ Quickstart</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
-          Install <span class="gradient-text">Feather Wand</span> for JMeter
+        <p class="text-xs tracking-widest text-(--accent) uppercase">⚡ Quickstart</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-(--ink)">
+          Install <span class="text-(--accent)">Feather Wand</span> for JMeter
         </h1>
-        <p class="text-slate-400 leading-relaxed max-w-2xl">
-          Add AI chat to Apache JMeter with Feather Wand. <strong class="text-slate-200">{featherWandFreeSummary}</strong>
+        <p class="text-(--muted) leading-relaxed max-w-2xl">
+          Add AI chat to Apache JMeter with Feather Wand. <strong class="text-(--text)">{featherWandFreeSummary}</strong>
         </p>
 
-        <nav aria-label="Quickstart sections" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-cyan-300">
+        <nav aria-label="Quickstart sections" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-(--accent)">
           <a class="underline underline-offset-4" href={`#${featherWandInstallAnchor}`}>Plugins Manager steps</a>
           <a class="underline underline-offset-4" href="#chatgpt">Use ChatGPT/Codex</a>
           <a class="underline underline-offset-4" href="#install-alternatives">CLI or JAR installation</a>
         </nav>
       </section>
 
-      <section id={featherWandInstallAnchor} class="glass-panel rounded-2xl border border-cyan-500/30 p-6 md:p-8 space-y-4 scroll-mt-24">
-        <h2 class="text-2xl font-bold text-white tracking-tight">{featherWandInstallHowTo.name}</h2>
-        <p class="text-sm text-slate-400">
-          You’ll need <a class="text-cyan-300 underline" href="https://jmeter.apache.org/download_jmeter.cgi">Apache JMeter 5.6.3+</a> on Java 17+.
-          If Plugins Manager is missing from the Options menu, <a class="text-cyan-300 underline" href="https://jmeter-plugins.org/install/Install/">install Plugins Manager</a> and restart JMeter.
+      <section id={featherWandInstallAnchor} class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">{featherWandInstallHowTo.name}</h2>
+        <p class="text-sm text-(--muted)">
+          You’ll need <a class="text-(--accent) underline" href="https://jmeter.apache.org/download_jmeter.cgi">Apache JMeter 5.6.3+</a> on Java 17+.
+          If Plugins Manager is missing from the Options menu, <a class="text-(--accent) underline" href="https://jmeter-plugins.org/install/Install/">install Plugins Manager</a> and restart JMeter.
         </p>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-slate-300">
+        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--text)">
           {featherWandInstallSteps.map((step) => (
-            <li><strong class="text-white">{step.name}:</strong> {step.text}</li>
+            <li><strong class="text-(--ink)">{step.name}:</strong> {step.text}</li>
           ))}
         </ol>
-        <p class="text-sm text-slate-400">{featherWandFreeDetails}</p>
+        <p class="text-sm text-(--muted)">{featherWandFreeDetails}</p>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Your first prompt in Feather Wand Free</h2>
-        <div class="glass-panel rounded-2xl border border-white/10 p-6 space-y-3">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Your first prompt in Feather Wand Free</h2>
+        <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-4">
-            <blockquote class="font-mono text-cyan-300 text-sm max-w-xl">{firstPrompt}</blockquote>
-            <button type="button" data-qs-copy={firstPrompt} data-copy-method="first_prompt" class="shrink-0 px-3 py-1 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 text-xs font-mono transition">Copy prompt</button>
+            <blockquote class="text-(--accent) text-sm max-w-xl">{firstPrompt}</blockquote>
+            <button type="button" data-qs-copy={firstPrompt} data-copy-method="first_prompt" class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--accent) text-xs transition">Copy prompt</button>
           </div>
-          <p class="text-sm text-slate-400">Free chat explains the steps without changing your test plan. Don’t include secrets in prompts.</p>
+          <p class="text-sm text-(--muted)">Free chat explains the steps without changing your test plan. Don’t include secrets in prompts.</p>
         </div>
       </section>
 
       <section id="chatgpt" class="space-y-4 scroll-mt-24">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Use ChatGPT with JMeter (optional)</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Use ChatGPT with JMeter (optional)</h2>
+        <p class="text-sm text-(--muted) leading-relaxed">
           Feather Wand can use your ChatGPT account via the local Codex CLI. This is separate from the OpenAI API provider and from Feather Wand Free. Check that your ChatGPT plan permits this use.
         </p>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-slate-400">
-          <li>Install the <a class="text-cyan-300 underline" href="https://github.com/openai/codex">Codex CLI</a>.</li>
-          <li>Set <code class="text-cyan-300">jmeter.ai.codex.enabled=true</code> in JMeter’s <code>bin/user.properties</code> and restart JMeter.</li>
-          <li>Open Feather Wand’s model picker. Under <strong class="text-slate-200">ChatGPT / Codex</strong>, choose <strong class="text-slate-200">Sign in with ChatGPT</strong>, complete sign-in, then select a Codex model.</li>
+        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--muted)">
+          <li>Install the <a class="text-(--accent) underline" href="https://github.com/openai/codex">Codex CLI</a>.</li>
+          <li>Set <code class="text-(--accent)">jmeter.ai.codex.enabled=true</code> in JMeter’s <code>bin/user.properties</code> and restart JMeter.</li>
+          <li>Open Feather Wand’s model picker. Under <strong class="text-(--text)">ChatGPT / Codex</strong>, choose <strong class="text-(--text)">Sign in with ChatGPT</strong>, complete sign-in, then select a Codex model.</li>
         </ol>
       </section>
 
       <section id="install-alternatives" class="space-y-4 scroll-mt-24">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Other install methods: CLI or JAR</h2>
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Other install methods: CLI or JAR</h2>
         {
           installMethods.filter((method) => method.id !== "plugins-manager").map((method) => (
-            <div class="glass-panel rounded-2xl border border-white/10 p-6 space-y-4">
+            <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-4">
               <div>
-                <h3 class="text-lg font-bold text-white">{method.label}</h3>
-                <p class="text-sm text-slate-400">{method.description}</p>
+                <h3 class="text-lg font-bold text-(--ink)">{method.label}</h3>
+                <p class="text-sm text-(--muted)">{method.description}</p>
               </div>
               {method.blocks.map((block) => (
                 <div class="space-y-1.5">
-                  <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">{block.title}</div>
-                  <div class="bg-black/50 rounded-xl p-4 font-mono text-xs text-slate-300 border border-white/5 flex items-start justify-between gap-4">
+                  <div class="text-xs text-(--muted) uppercase tracking-wider">{block.title}</div>
+                  <div class="bg-(--panel) rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4">
                     <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
                     <button
                       type="button"
                       data-qs-copy={block.code}
                       data-copy-method={method.id}
-                      class="shrink-0 px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
+                      class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--muted) hover:text-(--ink) transition"
                     >
                       Copy
                     </button>
@@ -100,36 +100,36 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Connect another AI provider (optional)</h2>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-slate-400">
-          <li>Click <strong class="text-slate-200">Connect a provider</strong> on the welcome screen, or choose ⋯ → Connect a provider….</li>
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Connect another AI provider (optional)</h2>
+        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--muted)">
+          <li>Click <strong class="text-(--text)">Connect a provider</strong> on the welcome screen, or choose ⋯ → Connect a provider….</li>
           <li>Pick a provider. Paste an API key if required. Ollama and Apple on-device (on supported Macs) need no key. OpenCode uses its CLI for free models or credentials.</li>
-          <li>Click <strong class="text-slate-200">Test connection</strong>, then <strong class="text-slate-200">Save and connect</strong> (<strong class="text-slate-200">Use Apple on-device</strong> for Apple). Pick a model to start chatting.</li>
+          <li>Click <strong class="text-(--text)">Test connection</strong>, then <strong class="text-(--text)">Save and connect</strong> (<strong class="text-(--text)">Use Apple on-device</strong> for Apple). Pick a model to start chatting.</li>
         </ol>
-        <p class="text-sm text-slate-400">
+        <p class="text-sm text-(--muted)">
           Agent Mode requires a supported provider; Ollama, AWS Bedrock, and Apple on-device are chat-only.
           Settings are saved to your JMeter user.properties file. The JSR223 refactor menu picks up a new provider after restart.
         </p>
-        <p class="text-sm text-slate-400">
-          <strong class="text-slate-200">Prefer properties?</strong> Append the
-          <a class="text-cyan-300 underline" href="https://github.com/QAInsights/jmeter-ai/blob/main/jmeter-ai-quickstart.properties">quick-start file</a>
+        <p class="text-sm text-(--muted)">
+          <strong class="text-(--text)">Prefer properties?</strong> Append the
+          <a class="text-(--accent) underline" href="https://github.com/QAInsights/jmeter-ai/blob/main/jmeter-ai-quickstart.properties">quick-start file</a>
           to bin/user.properties without overwriting existing settings. Uncomment a provider, add its key if needed, and restart JMeter.
           AWS Bedrock and corporate gateways are properties-only.
         </p>
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Connection troubleshooting</h2>
-        <div class="glass-panel rounded-2xl border border-white/10 p-6 space-y-3 text-sm text-slate-400">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Connection troubleshooting</h2>
+        <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-3 text-sm text-(--muted)">
           <p>
-            <strong class="text-slate-200">Ollama network error?</strong> Make sure the Ollama daemon is running locally
-            (<code class="text-cyan-300">ollama serve</code> on <code class="text-cyan-300">http://localhost:11434</code>) and
-            at least one model is pulled (e.g. <code class="text-cyan-300">ollama pull llama3.2</code>) before clicking
+            <strong class="text-(--text)">Ollama network error?</strong> Make sure the Ollama daemon is running locally
+            (<code class="text-(--accent)">ollama serve</code> on <code class="text-(--accent)">http://localhost:11434</code>) and
+            at least one model is pulled (e.g. <code class="text-(--accent)">ollama pull llama3.2</code>) before clicking
             <em>Test connection</em>.
           </p>
           <p>
-            <strong class="text-slate-200">AWS Bedrock or corporate gateway?</strong> Configure credentials and endpoint
-            properties in <code class="text-cyan-300">bin/user.properties</code> and restart JMeter so the SDK picks up your
+            <strong class="text-(--text)">AWS Bedrock or corporate gateway?</strong> Configure credentials and endpoint
+            properties in <code class="text-(--accent)">bin/user.properties</code> and restart JMeter so the SDK picks up your
             environment or AWS profile.
           </p>
         </div>

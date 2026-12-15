@@ -59,14 +59,14 @@ const collectionSchema = {
 <JMeterLayout title={title} titleSuffix={isJMeterScripts ? "JMeter.AI" : undefined} description={description} jsonLdExtra={[breadcrumbSchema, collectionSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <article class="max-w-4xl mx-auto space-y-10">
-      <a href="/prompts/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition">
+      <a href="/prompts/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
         ← All Prompt Categories
       </a>
 
       <header class="space-y-3">
-        <p class="text-xs font-mono tracking-widest text-emerald-400 uppercase">📚 LLM HUB · {category.prompts.length} PROMPTS</p>
-        <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">{category.label}</h1>
-        <p class="text-slate-400 leading-relaxed">{description}</p>
+        <p class="text-xs tracking-widest text-(--accent) uppercase">📚 LLM HUB · {category.prompts.length} PROMPTS</p>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-(--ink) tracking-tight">{category.label}</h1>
+        <p class="text-(--muted) leading-relaxed">{description}</p>
       </header>
 
       <FeatherWandCallout
@@ -80,25 +80,25 @@ const collectionSchema = {
 
       <div class="space-y-6">
         {category.prompts.map((prompt) => (
-          <section class="glass-panel rounded-xl border border-white/10 overflow-hidden">
-            <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/5">
-              <h2 class="text-sm font-semibold text-slate-100">{prompt.title}</h2>
+          <section class="bg-(--panel) border border-(--rule) rounded-xl overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-(--rule)">
+              <h2 class="text-sm font-semibold text-(--ink)">{prompt.title}</h2>
               <button
-                class="copy-prompt shrink-0 text-[10px] font-mono px-2.5 py-1 rounded border border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/10 transition"
+                class="copy-prompt shrink-0 text-[10px] px-2.5 py-1 rounded border border-(--rule) text-(--accent) hover:bg-(--rule) transition"
                 data-prompt-id={prompt.id}
               >Copy</button>
             </div>
-            <pre id={`prompt-${prompt.id}`} class="px-5 py-4 text-xs text-slate-300 leading-relaxed whitespace-pre-wrap font-mono overflow-x-auto">{prompt.body}</pre>
+            <pre id={`prompt-${prompt.id}`} class="px-5 py-4 text-xs text-(--text) leading-relaxed whitespace-pre-wrap overflow-x-auto">{prompt.body}</pre>
           </section>
         ))}
       </div>
 
-      <nav class="border-t border-white/10 pt-6 space-y-3">
-        <h2 class="text-sm font-mono tracking-widest text-slate-500 uppercase">More categories</h2>
+      <nav class="border-t border-(--rule) pt-6 space-y-3">
+        <h2 class="text-sm tracking-widest text-(--muted) uppercase">More categories</h2>
         <div class="grid gap-2 sm:grid-cols-2">
           {others.slice(0, 8).map((c) => (
-            <a href={`/prompts/${c.id}/`} class="text-sm text-slate-400 hover:text-emerald-300 transition">
-              {c.label} <span class="text-slate-600 font-mono text-xs">({c.prompts.length})</span>
+            <a href={`/prompts/${c.id}/`} class="text-sm text-(--muted) hover:text-(--accent) transition">
+              {c.label} <span class="text-(--muted) text-xs">({c.prompts.length})</span>
             </a>
           ))}
         </div>

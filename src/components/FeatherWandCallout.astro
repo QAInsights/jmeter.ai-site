@@ -11,16 +11,16 @@ interface Props {
 const { location, context, title, body, primary, secondary } = Astro.props;
 ---
 
-<aside class="glass-panel rounded-xl border border-cyan-500/30 px-5 py-4 space-y-3">
-  <h2 class="font-semibold text-white">{title}</h2>
-  <p class="text-sm text-slate-300">{body}</p>
+<aside class="bg-(--panel) border border-(--rule) rounded-xl border border-(--rule) px-5 py-4 space-y-3">
+  <h2 class="font-semibold text-(--ink)">{title}</h2>
+  <p class="text-sm text-(--text)">{body}</p>
   <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
     <a
       href={primary.href}
       data-fw-callout-link
       data-location={location}
       data-context={context}
-      class="inline-flex items-center px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300"
+      class="inline-flex items-center px-4 py-2 rounded-lg bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)"
     >{primary.label}</a>
     {secondary && (
       <a
@@ -28,7 +28,7 @@ const { location, context, title, body, primary, secondary } = Astro.props;
         data-fw-callout-link
         data-location={location}
         data-context={context}
-        class="text-sm font-semibold text-cyan-300 hover:underline"
+        class="text-sm font-semibold text-(--accent) hover:underline"
       >{secondary.label}</a>
     )}
   </div>

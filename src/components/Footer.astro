@@ -4,81 +4,81 @@ import { defaultSocials } from "../data/products";
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-white/10 py-12 px-6 bg-black/60 relative">
-  <div class="max-w-7xl mx-auto space-y-8 text-slate-400 text-sm">
+<footer class="border-t border-(--rule) py-12 px-6 bg-(--panel) relative">
+  <div class="max-w-7xl mx-auto space-y-8 text-(--muted) text-sm">
     <nav class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6" aria-label="Site sections">
       <div class="space-y-2">
-        <p class="text-xs tracking-widest text-slate-500 uppercase">Products</p>
+        <p class="text-xs tracking-widest text-(--muted) uppercase">Products</p>
         <ul class="space-y-1.5">
-          <li><a href="/products/feather-wand/" class="hover:text-white transition">Feather Wand</a></li>
-          <li><a href="/feather-wand-free/" class="hover:text-white transition">Feather Wand Free</a></li>
-          <li><a href="/products/feather-wand/changelog/" class="hover:text-white transition">Feather Wand Changelog</a></li>
-          <li><a href="/products/super-key/" class="hover:text-white transition">Super Key</a></li>
-          <li><a href="/products/prism/" class="hover:text-white transition">Prism</a></li>
-          <li><a href="/products/jmeter-studio/" class="hover:text-white transition">JMeter Studio</a></li>
-          <li><a href="/products/readme-config/" class="hover:text-white transition">README Config</a></li>
-          <li><a href="https://www.npmjs.com/package/perf-skills" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">perf-skills</a></li>
-          <li><a href="https://hub.docker.com/r/qainsights/jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">JMeter Docker Image</a></li>
-          <li><a href="https://github.com/marketplace/actions/perfaction-for-jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">PerfAction for GitHub Actions</a></li>
+          <li><a href="/products/feather-wand/" class="hover:text-(--ink) transition">Feather Wand</a></li>
+          <li><a href="/feather-wand-free/" class="hover:text-(--ink) transition">Feather Wand Free</a></li>
+          <li><a href="/products/feather-wand/changelog/" class="hover:text-(--ink) transition">Feather Wand Changelog</a></li>
+          <li><a href="/products/super-key/" class="hover:text-(--ink) transition">Super Key</a></li>
+          <li><a href="/products/prism/" class="hover:text-(--ink) transition">Prism</a></li>
+          <li><a href="/products/jmeter-studio/" class="hover:text-(--ink) transition">JMeter Studio</a></li>
+          <li><a href="/products/readme-config/" class="hover:text-(--ink) transition">README Config</a></li>
+          <li><a href="https://www.npmjs.com/package/perf-skills" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">perf-skills</a></li>
+          <li><a href="https://hub.docker.com/r/qainsights/jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">JMeter Docker Image</a></li>
+          <li><a href="https://github.com/marketplace/actions/perfaction-for-jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">PerfAction for GitHub Actions</a></li>
         </ul>
       </div>
       <div class="space-y-2">
-        <p class="text-xs tracking-widest text-slate-500 uppercase">Learn</p>
+        <p class="text-xs tracking-widest text-(--muted) uppercase">Learn</p>
         <ul class="space-y-1.5">
-          <li><a href="/quickstart/" class="hover:text-white transition">Quickstart</a></li>
-          <li><a href="/jmeter-auto-correlation/" class="hover:text-white transition">JMeter Auto Correlation</a></li>
-          <li><a href="/jmeter-ollama/" class="hover:text-white transition">JMeter with Ollama</a></li>
-          <li><a href="/jmeter-chatgpt/" class="hover:text-white transition">JMeter with ChatGPT</a></li>
-          <li><a href="/jmeter-claude-code/" class="hover:text-white transition">JMeter with Claude Code</a></li>
-          <li><a href="/jmeter-mcp-server/" class="hover:text-white transition">JMeter MCP Server</a></li>
-          <li><a href="/challenge/" class="hover:text-white transition">30-Day Challenge</a></li>
-          <li><a href="/products/academy/" class="hover:text-white transition">Academy</a></li>
-          <li><a href="/prompts/" class="hover:text-white transition">LLM Prompts</a></li>
+          <li><a href="/quickstart/" class="hover:text-(--ink) transition">Quickstart</a></li>
+          <li><a href="/jmeter-auto-correlation/" class="hover:text-(--ink) transition">JMeter Auto Correlation</a></li>
+          <li><a href="/jmeter-ollama/" class="hover:text-(--ink) transition">JMeter with Ollama</a></li>
+          <li><a href="/jmeter-chatgpt/" class="hover:text-(--ink) transition">JMeter with ChatGPT</a></li>
+          <li><a href="/jmeter-claude-code/" class="hover:text-(--ink) transition">JMeter with Claude Code</a></li>
+          <li><a href="/jmeter-mcp-server/" class="hover:text-(--ink) transition">JMeter MCP Server</a></li>
+          <li><a href="/challenge/" class="hover:text-(--ink) transition">30-Day Challenge</a></li>
+          <li><a href="/products/academy/" class="hover:text-(--ink) transition">Academy</a></li>
+          <li><a href="/prompts/" class="hover:text-(--ink) transition">LLM Prompts</a></li>
         </ul>
       </div>
       <div class="space-y-2">
-        <p class="text-xs tracking-widest text-slate-500 uppercase">Tools</p>
+        <p class="text-xs tracking-widest text-(--muted) uppercase">Tools</p>
         <ul class="space-y-1.5">
-          <li><a href="/calculators/" class="hover:text-white transition">All Calculators</a></li>
-          <li><a href="/calculators/virtual-users/" class="hover:text-white transition">Little's Law</a></li>
-          <li><a href="/calculators/pacing/" class="hover:text-white transition">Pacing</a></li>
-          <li><a href="/calculators/load-generator/" class="hover:text-white transition">Load Generators</a></li>
-          <li><a href="/calculators/bandwidth/" class="hover:text-white transition">Bandwidth</a></li>
+          <li><a href="/calculators/" class="hover:text-(--ink) transition">All Calculators</a></li>
+          <li><a href="/calculators/virtual-users/" class="hover:text-(--ink) transition">Little's Law</a></li>
+          <li><a href="/calculators/pacing/" class="hover:text-(--ink) transition">Pacing</a></li>
+          <li><a href="/calculators/load-generator/" class="hover:text-(--ink) transition">Load Generators</a></li>
+          <li><a href="/calculators/bandwidth/" class="hover:text-(--ink) transition">Bandwidth</a></li>
         </ul>
       </div>
       <div class="space-y-2">
-        <p class="text-xs tracking-widest text-slate-500 uppercase">Company &amp; Feeds</p>
+        <p class="text-xs tracking-widest text-(--muted) uppercase">Company &amp; Feeds</p>
         <ul class="space-y-1.5">
-          <li><a href="/about/" class="hover:text-white transition">About</a></li>
-          <li><a href="/design/" class="hover:text-white transition">Design</a></li>
-          <li><a href="/contact/" class="hover:text-white transition">Contact</a></li>
-          <li><a href="/privacy/" class="hover:text-white transition">Privacy</a></li>
-          <li><a href="/security/" class="hover:text-white transition">Security &amp; Enterprise</a></li>
-          <li><a href="/openapi.json" class="hover:text-white transition">OpenAPI</a></li>
-          <li><a href="/llms.txt" class="hover:text-white transition">llms.txt</a></li>
-          <li><a href="/skill.md" class="hover:text-white transition">skill.md</a></li>
-          <li><a href="/rss.xml" class="hover:text-white transition">RSS</a></li>
-          <li><a href="/sitemap-index.xml" class="hover:text-white transition">Sitemap</a></li>
+          <li><a href="/about/" class="hover:text-(--ink) transition">About</a></li>
+          <li><a href="/design/" class="hover:text-(--ink) transition">Design</a></li>
+          <li><a href="/contact/" class="hover:text-(--ink) transition">Contact</a></li>
+          <li><a href="/privacy/" class="hover:text-(--ink) transition">Privacy</a></li>
+          <li><a href="/security/" class="hover:text-(--ink) transition">Security &amp; Enterprise</a></li>
+          <li><a href="/openapi.json" class="hover:text-(--ink) transition">OpenAPI</a></li>
+          <li><a href="/llms.txt" class="hover:text-(--ink) transition">llms.txt</a></li>
+          <li><a href="/skill.md" class="hover:text-(--ink) transition">skill.md</a></li>
+          <li><a href="/rss.xml" class="hover:text-(--ink) transition">RSS</a></li>
+          <li><a href="/sitemap-index.xml" class="hover:text-(--ink) transition">Sitemap</a></li>
         </ul>
       </div>
     </nav>
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/5 pt-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-t border-(--rule) pt-8">
       <div class="flex items-center gap-3 flex-wrap justify-center">
-        <span class="font-bold text-white">JMeter.AI</span>
+        <span class="font-bold text-(--ink)">JMeter.AI</span>
         <span>
           · Maintained by <a
             href="https://qainsights.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-cyan-400 hover:underline">QAInsights</a
+            class="text-(--accent) hover:underline">QAInsights</a
           >
         </span>
-        <span class="text-slate-600 text-xs">© {year}</span>
+        <span class="text-(--muted) text-xs">© {year}</span>
       </div>
       <nav class="flex items-center gap-6" aria-label="Social links">
         {
           defaultSocials.map((social) => (
-            <a href={social.url} target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+            <a href={social.url} target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">
               {social.name}
             </a>
           ))

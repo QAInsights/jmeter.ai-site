@@ -57,23 +57,23 @@ const jsonLdExtra = [
 <JMeterLayout {title} {description} includeProductFaqs={false} {jsonLdExtra}>
   <main class="security-brief max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-20 space-y-6">
     <header class="space-y-3">
-      <p class="text-xs font-mono uppercase tracking-widest text-cyan-400">InfoSec approval one-pager</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">{title}</h1>
-      <p class="text-lg text-slate-300">Choose where Feather Wand processes Apache JMeter data, then document the settings your QA organization will deploy.</p>
+      <p class="text-xs uppercase tracking-widest text-(--accent)">InfoSec approval one-pager</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-(--ink) tracking-tight">{title}</h1>
+      <p class="text-lg text-(--text)">Choose where Feather Wand processes Apache JMeter data, then document the settings your QA organization will deploy.</p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <button id="print-security-brief" type="button" class="print-action rounded-lg bg-cyan-400 px-4 py-2 font-bold text-slate-950 hover:bg-cyan-300">Print / save as PDF</button>
+        <button id="print-security-brief" type="button" class="print-action rounded-lg bg-(--action) px-4 py-2 font-bold text-(--on-action) hover:bg-(--hover)">Print / save as PDF</button>
         <a href={sourceUrl}>Audit the source on GitHub</a>
         <a href="/privacy/">Read the JMeter.AI privacy policy</a>
       </div>
-      <p class="print-url hidden font-mono">{url}</p>
+      <p class="print-url hidden">{url}</p>
     </header>
 
-    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-xl font-bold text-white">Deployment &amp; data residency</h2>
+    <section class="bg-(--panel) border border-(--rule) rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-(--ink)">Deployment &amp; data residency</h2>
       <div class="table-wrap overflow-x-auto">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <thead>
-            <tr class="text-white"><th scope="col">Option</th><th scope="col">Where data goes</th><th scope="col">What to configure</th></tr>
+            <tr class="text-(--ink)"><th scope="col">Option</th><th scope="col">Where data goes</th><th scope="col">What to configure</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -101,15 +101,15 @@ const jsonLdExtra = [
       </div>
     </section>
 
-    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-xl font-bold text-white">Admin hardening controls</h2>
+    <section class="bg-(--panel) border border-(--rule) rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-(--ink)">Admin hardening controls</h2>
       <p>Add these lines to <code>bin/user.properties</code> in the managed JMeter installation, then restart JMeter:</p>
-      <pre class="rounded-lg bg-black/40 p-3 overflow-x-auto"><code>{hardening}</code></pre>
+      <pre class="rounded-lg bg-(--panel) p-3 overflow-x-auto"><code>{hardening}</code></pre>
       <p>The first line disables Feather Wand Free’s 10-message allowance and its external starter worker calls. The second disables anonymous plugin usage telemetry. They are independent controls.</p>
     </section>
 
-    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-xl font-bold text-white">Licensing, retention &amp; credentials</h2>
+    <section class="bg-(--panel) border border-(--rule) rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-(--ink)">Licensing, retention &amp; credentials</h2>
       <ul class="list-disc pl-5 space-y-1">
         <li><strong>MIT open source:</strong> Audit the <a href={sourceUrl}>full source</a> and <a href={`${sourceUrl}/blob/main/LICENSE`}>MIT license</a> on GitHub. Switch providers without replacing JMeter or migrating test plans.</li>
         <li><strong>Zero prompt retention by JMeter.AI:</strong> Configured provider requests go directly from JMeter to that provider or gateway. Optional Free chat is the exception: the worker relays prompts for inference but stores quota counts, not prompt content.</li>
@@ -117,8 +117,8 @@ const jsonLdExtra = [
       </ul>
     </section>
 
-    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-xl font-bold text-white">InfoSec review checklist</h2>
+    <section class="bg-(--panel) border border-(--rule) rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-(--ink)">InfoSec review checklist</h2>
       <ul class="list-disc pl-5 space-y-1">
         <li>Record the approved provider, model, endpoint, and Region if applicable. Confirm that provider’s retention and logging policies.</li>
         <li>Deploy both hardening flags and verify the expected network traffic in a pilot. For air-gapped use, stage dependencies and enforce your network policy.</li>
@@ -126,12 +126,12 @@ const jsonLdExtra = [
       </ul>
     </section>
 
-    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-xl font-bold text-white">Frequently asked questions</h2>
+    <section class="bg-(--panel) border border-(--rule) rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-(--ink)">Frequently asked questions</h2>
       <dl class="space-y-3">
         {faqs.map(({ question, answer }) => (
           <div class="faq-item">
-            <dt class="font-semibold text-white">{question}</dt>
+            <dt class="font-semibold text-(--ink)">{question}</dt>
             <dd>{answer}</dd>
           </div>
         ))}
@@ -142,7 +142,7 @@ const jsonLdExtra = [
 
 <style>
   .security-brief a {
-    color: var(--color-cyan-300);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -151,11 +151,11 @@ const jsonLdExtra = [
   td {
     padding: 0.55rem 0.75rem 0.55rem 0;
     vertical-align: top;
-    border-bottom: 1px solid var(--color-graph-border);
+    border-bottom: 1px solid var(--rule);
   }
 
   code {
-    color: var(--color-cyan-300);
+    color: var(--accent);
   }
 
   @page {
@@ -176,6 +176,12 @@ const jsonLdExtra = [
     }
 
     .security-brief {
+      --ink: #000;
+      --text: #000;
+      --muted: #000;
+      --accent: #000;
+      --panel: #fff;
+      --rule: #bbb;
       max-width: none;
       padding: 0;
       font-size: 9pt;
@@ -207,7 +213,7 @@ const jsonLdExtra = [
       line-height: inherit;
     }
 
-    .security-brief .glass-panel {
+    .security-brief section {
       background: none;
       backdrop-filter: none;
       border: 0;
