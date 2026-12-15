@@ -120,9 +120,9 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
               height="48"
               rx="10"
               fill="var(--page)"
-              stroke={i === 0 ? "rgba(0,242,254,0.5)" : "rgba(255,255,255,0.12)"}
+              stroke={i === 0 ? "var(--accent)" : "var(--rule)"}
             />
-            <text x="766" y={node.y + 21} fill={i === 0 ? "#00f2fe" : "#e2e8f0"} font-size="12" font-weight="600">
+            <text x="766" y={node.y + 21} fill={i === 0 ? "var(--accent)" : "var(--text)"} font-size="12" font-weight="600">
               {node.name}
             </text>
             <text x="766" y={node.y + 37} fill="var(--muted)" font-size="10">
