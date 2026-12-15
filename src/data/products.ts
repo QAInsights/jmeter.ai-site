@@ -258,7 +258,7 @@ export const products: Product[] = [
     faqs: [
       {
         question: "What ships in Feather Wand 4.0?",
-        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. Version 4.0 also adds Workload Preflight, contextual chat starters, and OpenRouter for chat and Agent Mode. Download v4.0.0 from GitHub Releases or install through JMeter Plugins Manager.",
+        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. Version 4.0 also adds Workload Preflight, contextual chat starters, and OpenRouter for chat and Agent Mode. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
       },
       {
         question: "Does Workload Preflight prove my plan is ready to run remotely?",

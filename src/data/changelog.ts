@@ -19,13 +19,46 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.6",
+    date: "December 13, 2026",
+    major: "4.x",
+    url: release("v4.0.6"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.5...v4.0.6",
+    summary: "Feather Wand 4.0.6 adds a Sessions sidebar, a guided first run, smoke run cards in chat, and agent plan review before changes are applied.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Sessions sidebar: chats are now a first-class sidebar with unlimited retention, Done and Archive, 30-day Trash recovery, Fork, row export, and JMeter workflow badges.",
+          "Guided first run wizard: a guided onboarding flow helps new users run a real first test with Feather Wand Free and Agent Mode, with fixes for blank-response assertions and incomplete guided runs.",
+          "Smoke run cards in chat: every in-JMeter run captures smoke-run metrics and shows a live summary card in chat, with Explain, Fix failures, and Suggest SLAs actions.",
+          "Agent plan review before apply: agent plan edits are staged on a detached copy, shown in a transcript review card before applying, and applied changes are highlighted in the JMeter tree.",
+          "Message queue and Send immediately: messages sent while a response is running can be queued or sent immediately, with bounded parallel chat handling and a fix for a MessageCard test deadlock.",
+          "Pop-out Feather Wand panel: the Feather Wand panel can pop out into its own window and dock back into JMeter.",
+          "Command palette and searchable Settings: a command palette is available with Ctrl/Cmd+Shift+P, and preferences moved into a searchable Settings dialog with zoom and layout fixes for cramped or clipped controls.",
+          "Design-system dialogs, toasts, and controls: remaining JOptionPane notices were replaced with design-system dialogs, toasts, and inline validation, with DsCheckBox, field dropdowns, dialog-header branding, and Alt-key mnemonics added across dialogs and menus.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Agent Mode reliability: plan-editing tools validate Java Request clients and defaults, configure elements at creation, reject incomplete adds, and check plan readiness before starting a run.",
+          "Provider setup: fixed Meta, Ollama setup, and Bedrock provider failures.",
+          "Load Profile funnel: routed /load locally with a starter preview and clearer empty and invalid states to reduce setup drop-off.",
+          "UI polish and accessibility: improved chat menus and scrollbars, agent activity readability and copy, wrapped code lines, labeled context ring, contrast, About and provider polish, visible header controls at minimum width, and clearer model-picker and zoom feedback.",
+          "Startup and housekeeping: skipped JMeter class scanning for the plugin jar to restore startup time, removed duplicate sidebar and chat-starter UI, refreshed the About dialog, and added anonymous plan-review, side-panel, and About interaction counters.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.5",
     date: "December 8, 2026",
     major: "4.x",
     url: release("v4.0.5"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.4...v4.0.5",
     summary: "Feather Wand 4.0.5 introduces a unified design system across every surface, right-aligned chat bubbles with follow-up chips, and a live Reduce motion preference.",
-    featured: true,
     sections: [
       {
         title: "Added",

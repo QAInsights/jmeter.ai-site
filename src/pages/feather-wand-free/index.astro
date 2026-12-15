@@ -22,7 +22,7 @@ const included = [
   },
   {
     title: "A clear upgrade path",
-    description: "Free is chat-only. Connect Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, or another supported provider for unlimited chat and Agent Mode.",
+    description: "Free chat is chat-only, plus one guided Agent run on first launch. Connect Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, or another supported provider for unlimited chat and Agent Mode.",
     icon: "🚀",
   },
 ];
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     question: "Does Feather Wand Free support Agent Mode?",
-    answer: "No. Free is chat-only. Connect a supported provider when you want the agent to edit your test plan through tool calls.",
+    answer: "Free chat does not use Agent Mode. Since v4.0.6, the guided first run includes one Agent Mode run on Free that builds, asserts, and runs a starter test plan. Connect a supported provider when you want the agent to edit your own test plans through tool calls.",
   },
   {
     question: "What happens after the 10 free messages?",
@@ -119,10 +119,10 @@ const jsonLdExtra = [
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <a href="#install" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
+            <a href="#install" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
               Install Feather Wand Free
             </a>
-            <a href="/products/feather-wand/" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10 transition">
+            <a href="/products/feather-wand/" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10 transition">
               Explore the full AI agent
             </a>
           </div>
@@ -192,18 +192,18 @@ const jsonLdExtra = [
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
               <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
               <code class="text-xs sm:text-sm text-cyan-300 break-all flex-1">{commandWin}</code>
-              <button type="button" data-fw-copy={commandWin} class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono">Copy</button>
+              <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono">Copy</button>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
               <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">macOS / Linux</span>
               <code class="text-xs sm:text-sm text-slate-200 break-all flex-1">{commandNix}</code>
-              <button type="button" data-fw-copy={commandNix} class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono">Copy</button>
+              <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono">Copy</button>
             </div>
           </div>
           <p data-fw-status aria-live="polite" class="text-xs text-cyan-300 min-h-[1rem]"></p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download latest release →</a>
-            <a href="/quickstart/" class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Full quickstart →</a>
+            <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location="free_install" class="inline-flex px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Download latest release →</a>
+            <a href="/quickstart/" data-fw-install data-location="free_install" class="inline-flex px-4 py-2 rounded-lg border border-white/10 text-slate-200 text-sm hover:bg-white/10">Full quickstart →</a>
           </div>
         </div>
       </section>
@@ -268,7 +268,7 @@ const jsonLdExtra = [
                 </tr>
                 <tr>
                   <td class="px-5 py-3.5 text-slate-200 font-medium">Agent Mode and tool calls</td>
-                  <td class="px-5 py-3.5 text-rose-300">No</td>
+                  <td class="px-5 py-3.5 text-amber-300">One guided first-run Agent run</td>
                   <td class="px-5 py-3.5 text-emerald-300">Yes, with supported providers</td>
                 </tr>
                 <tr>
@@ -324,8 +324,8 @@ const jsonLdExtra = [
             <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">When the free messages run out, connect your own provider for unlimited chat and Agent Mode, or keep a fully local workflow with Ollama.</p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
-            <a href="#install" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Install Free</a>
-            <a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" target="_blank" rel="noopener noreferrer" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10">Read the announcement ↗</a>
+            <a href="#install" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300">Install Free</a>
+            <a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" target="_blank" rel="noopener noreferrer" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl border border-white/10 text-slate-200 text-sm hover:bg-white/10">Read the announcement ↗</a>
           </div>
         </div>
       </section>
@@ -333,6 +333,8 @@ const jsonLdExtra = [
   </main>
 
   <script>
+    import { trackEvent } from "../../utils/analytics";
+
     document.querySelectorAll<HTMLButtonElement>("[data-fw-copy]").forEach((button) => {
       if (button.dataset.bound) return;
       button.dataset.bound = "1";
@@ -343,12 +345,24 @@ const jsonLdExtra = [
           await navigator.clipboard.writeText(button.dataset.fwCopy ?? "");
           if (status) status.textContent = "Copied. Run it from your JMeter directory.";
           button.textContent = "Copied!";
+          trackEvent("feather_wand_install_copy", {
+            location: "feather_wand_free",
+            method: button.dataset.copyMethod,
+          });
           setTimeout(() => {
             button.textContent = original;
           }, 2000);
         } catch {
           if (status) status.textContent = "Could not copy. Select and copy the command above.";
         }
+      });
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-fw-install]").forEach((link) => {
+      if (link.dataset.bound) return;
+      link.dataset.bound = "1";
+      link.addEventListener("click", () => {
+        trackEvent("feather_wand_install_click", { location: link.dataset.location, link_url: link.href });
       });
     });
   </script>

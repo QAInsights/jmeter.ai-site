@@ -13,6 +13,7 @@ import MetricsPanel from "../../components/panels/MetricsPanel.astro";
 import CalculatorsPanel from "../../components/panels/CalculatorsPanel.astro";
 import PromptsPanel from "../../components/PromptsPanel.astro";
 import FeatherWandInstall from "../../components/FeatherWandInstall.astro";
+import { featherWandDownloads } from "../../data/feather-wand-install";
 
 export function getStaticPaths() {
   return products
@@ -145,14 +146,14 @@ const jsonLdExtra =
               <div class="flex items-center gap-4 relative z-10">
                 <div class="flex flex-col">
                   <span class="text-4xl md:text-5xl font-extrabold text-cyan-400 leading-none font-mono">
-                    900+
+                    {featherWandDownloads.display}
                   </span>
-                  <span class="text-[10px] font-mono tracking-widest text-slate-500 mt-1">INSTALLS</span>
+                  <span class="text-[10px] font-mono tracking-widest text-slate-500 mt-1">DOWNLOADS</span>
                 </div>
                 <div class="h-12 w-px bg-white/10" />
                 <div>
                   <p class="text-sm md:text-base font-semibold text-white">
-                    Trusted by 900+ performance engineering teams worldwide
+                    {featherWandDownloads.full} Feather Wand downloads from GitHub Releases
                   </p>
                   <p class="text-xs text-slate-400 mt-0.5">
                     Installed via JMeter Plugins Manager across CI/CD pipelines, QA labs, and production environments.

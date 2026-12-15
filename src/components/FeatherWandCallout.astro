@@ -1,0 +1,51 @@
+---
+interface Props {
+  location: "prompts" | "calculator" | "challenge";
+  context: string;
+  title: string;
+  body: string;
+  primary: { href: string; label: string };
+  secondary?: { href: string; label: string };
+}
+
+const { location, context, title, body, primary, secondary } = Astro.props;
+---
+
+<aside class="glass-panel rounded-xl border border-cyan-500/30 px-5 py-4 space-y-3">
+  <h2 class="font-semibold text-white">{title}</h2>
+  <p class="text-sm text-slate-300">{body}</p>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <a
+      href={primary.href}
+      data-fw-callout-link
+      data-location={location}
+      data-context={context}
+      class="inline-flex items-center px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300"
+    >{primary.label}</a>
+    {secondary && (
+      <a
+        href={secondary.href}
+        data-fw-callout-link
+        data-location={location}
+        data-context={context}
+        class="text-sm font-semibold text-cyan-300 hover:underline"
+      >{secondary.label}</a>
+    )}
+  </div>
+</aside>
+
+<script>
+  import { trackEvent } from "../utils/analytics";
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-fw-callout-link]").forEach((link) => {
+    if (link.dataset.bound) return;
+    link.dataset.bound = "1";
+    link.addEventListener("click", () => {
+      trackEvent("feather_wand_install_click", {
+        location: link.dataset.location,
+        context: link.dataset.context,
+        link_url: link.href,
+      });
+    });
+  });
+</script>

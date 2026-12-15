@@ -1,8 +1,10 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import FeatherWandCallout from "../../components/FeatherWandCallout.astro";
 import { challengeDays, challengeMeta } from "../../data/challenge";
 import type { ChallengeDay } from "../../data/challenge";
 import { siteConfig } from "../../data/products";
+import { featherWandFreeSummary } from "../../data/feather-wand-install";
 
 export function getStaticPaths() {
   return challengeDays.map((day) => ({
@@ -104,6 +106,15 @@ const breadcrumbSchema = {
         <h2 class="text-sm font-mono tracking-widest text-violet-300 uppercase">Deliverable</h2>
         <p class="text-slate-200 leading-relaxed">{day.deliverable}</p>
       </section>
+
+      <FeatherWandCallout
+        location="challenge"
+        context={`day-${day.day}`}
+        title={`Work through Day ${day.day} inside JMeter`}
+        body={`Ask Feather Wand Free about this scenario against the test plan you have open. ${featherWandFreeSummary} Need a load shape? The built-in Workload Designer applies it to your Thread Group without an AI call.`}
+        primary={{ href: "/feather-wand-free/", label: "Install Feather Wand Free →" }}
+        secondary={{ href: "/products/feather-wand/", label: "See Workload Designer →" }}
+      />
 
       <nav class="flex items-center justify-between border-t border-white/10 pt-6">
         {prev ? (

@@ -1,6 +1,7 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
 import CalculatorWidget from "../../components/CalculatorWidget.astro";
+import FeatherWandCallout from "../../components/FeatherWandCallout.astro";
 import { calculators } from "../../data/calculators";
 import type { Calculator } from "../../data/calculators";
 import { siteConfig } from "../../data/products";
@@ -72,6 +73,15 @@ const appSchema = {
       </header>
 
       <CalculatorWidget calculator={calc} />
+
+      <FeatherWandCallout
+        location="calculator"
+        context={calc.id}
+        title="Apply this workload in JMeter"
+        body="Feather Wand's built-in Workload Designer turns rates, users, and load shapes into Thread Group settings. Apply this workload directly to your JMeter Thread Group, no API key required. Open it from the toolbar, Run > Workload Designer, or type @load in chat. Questions about the numbers? Feather Wand Free gives you 10 free chat messages, no API key required."
+        primary={{ href: "/feather-wand-free/", label: "Install Feather Wand Free →" }}
+        secondary={{ href: "/products/feather-wand/", label: "See Workload Designer →" }}
+      />
 
       <section class="glass-panel rounded-xl border border-white/10 p-5 space-y-3">
         <h2 class="text-sm font-mono tracking-widest uppercase" style="color: #ff6b6b;">The Formula</h2>
