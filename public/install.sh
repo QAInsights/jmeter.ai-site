@@ -10,6 +10,9 @@ REPO="${FEATHER_WAND_REPO:-QAInsights/jmeter-ai}"
 REQUESTED_VERSION="${FEATHER_WAND_VERSION:-latest}"
 CLI_JMETER_HOME=""
 TMP_DIR=""
+DETECTED_JMETER_HOME=""
+DETECTED_JMETER_LAUNCHER=""
+LAUNCHER_JAVA_HOME=""
 
 info() {
   printf '%s\n' "$*"
@@ -188,7 +191,9 @@ resolve_latest_tag_redirect() {
 
 check_java() {
   JAVA_BIN=""
-  if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
+  if [ -n "$LAUNCHER_JAVA_HOME" ] && [ -x "${LAUNCHER_JAVA_HOME}/bin/java" ]; then
+    JAVA_BIN="${LAUNCHER_JAVA_HOME}/bin/java"
+  elif [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
     JAVA_BIN="${JAVA_HOME}/bin/java"
   elif command -v java >/dev/null 2>&1; then
     JAVA_BIN=$(command -v java)
@@ -230,6 +235,17 @@ is_valid_jmeter_home() {
   [ -n "$candidate" ] && [ -d "${candidate}/lib/ext" ] && {
     [ -f "${candidate}/bin/ApacheJMeter.jar" ] || [ -f "${candidate}/bin/jmeter" ]
   }
+}
+
+extract_wrapper_java_home() {
+  wrapper="$1"
+  [ -r "$wrapper" ] || return 1
+  wjava=$(sed -n 's/.*JAVA_HOME="\([^"]*\)".*/\1/p' "$wrapper" 2>/dev/null | head -n 1)
+  if [ -n "$wjava" ] && [ -x "${wjava}/bin/java" ]; then
+    printf '%s\n' "$wjava"
+    return 0
+  fi
+  return 1
 }
 
 candidate_from_jmeter_bin() {
@@ -276,6 +292,10 @@ detect_jmeter_home() {
     fi
     if is_valid_jmeter_home "${explicit_resolved}/libexec"; then
       DETECTED_JMETER_HOME="${explicit_resolved}/libexec"
+      if [ -x "${explicit_resolved}/bin/jmeter" ]; then
+        DETECTED_JMETER_LAUNCHER="${explicit_resolved}/bin/jmeter"
+        LAUNCHER_JAVA_HOME=$(extract_wrapper_java_home "$DETECTED_JMETER_LAUNCHER" || true)
+      fi
       return 0
     fi
     fail "JMETER_HOME ($explicit) does not look like an Apache JMeter installation (expected lib/ext and bin/ApacheJMeter.jar or bin/jmeter)."
@@ -285,6 +305,11 @@ detect_jmeter_home() {
     jbin=$(command -v jmeter)
     if found=$(candidate_from_jmeter_bin "$jbin"); then
       DETECTED_JMETER_HOME="$found"
+      jbin_resolved=$(resolve_path "$jbin")
+      if wjava=$(extract_wrapper_java_home "$jbin_resolved"); then
+        DETECTED_JMETER_LAUNCHER="$jbin"
+        LAUNCHER_JAVA_HOME="$wjava"
+      fi
       return 0
     fi
   fi
@@ -296,6 +321,11 @@ detect_jmeter_home() {
   do
     if is_valid_jmeter_home "$dir"; then
       DETECTED_JMETER_HOME=$(resolve_path "$dir")
+      brew_wrapper="$(dirname "$dir")/bin/jmeter"
+      if [ -x "$brew_wrapper" ]; then
+        DETECTED_JMETER_LAUNCHER="$brew_wrapper"
+        LAUNCHER_JAVA_HOME=$(extract_wrapper_java_home "$brew_wrapper" || true)
+      fi
       return 0
     fi
   done
@@ -440,8 +470,8 @@ main() {
   info "----------------------------------------"
 
   check_downloader
-  check_java
   detect_jmeter_home
+  check_java
 
   EXT_DIR="${DETECTED_JMETER_HOME}/lib/ext"
   info "✓ Apache JMeter detected (${DETECTED_JMETER_HOME})"
@@ -477,7 +507,9 @@ main() {
   info "✓ Installed Feather Wand ${TAG} -> ${EXT_DIR}/${JAR_NAME}"
   info ""
   info "Launch JMeter:"
-  if [ -x "${DETECTED_JMETER_HOME}/bin/jmeter" ]; then
+  if [ -n "$DETECTED_JMETER_LAUNCHER" ]; then
+    info "  \"${DETECTED_JMETER_LAUNCHER}\""
+  elif [ -x "${DETECTED_JMETER_HOME}/bin/jmeter" ]; then
     info "  \"${DETECTED_JMETER_HOME}/bin/jmeter\""
   else
     info "  java -jar \"${DETECTED_JMETER_HOME}/bin/ApacheJMeter.jar\""

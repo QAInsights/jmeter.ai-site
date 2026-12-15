@@ -60,6 +60,10 @@ describe("One-command installer scripts", () => {
       const fakeJavaHome = join(dir, "jdk");
       mkdirSync(join(fakeJavaHome, "bin"), { recursive: true });
       const fakeJava = join(fakeJavaHome, "bin", "java");
+      const fakeJMeter = join(dir, "apache-jmeter-5.6.3");
+      mkdirSync(join(fakeJMeter, "bin"), { recursive: true });
+      mkdirSync(join(fakeJMeter, "lib", "ext"), { recursive: true });
+      writeFileSync(join(fakeJMeter, "bin", "jmeter"), "#!/bin/sh\n");
 
       for (const ver of ['java version "1.8.0_391"', 'openjdk version "11.0.22"']) {
         writeFileSync(fakeJava, `#!/bin/sh\necho '${ver}' >&2\n`);
@@ -67,7 +71,7 @@ describe("One-command installer scripts", () => {
 
         const res = spawnSync("sh", [INSTALL_SH], {
           encoding: "utf-8",
-          env: { ...process.env, JAVA_HOME: fakeJavaHome },
+          env: { ...process.env, JAVA_HOME: fakeJavaHome, JMETER_HOME: fakeJMeter },
         });
         expect(res.status).toBe(1);
         expect(res.stderr).toContain("Java 17 or newer is required");
