@@ -129,7 +129,7 @@ import { featherWandFreeSummary, featherWandInstallUrl } from "../data/feather-w
     chart.setAttribute("aria-label", `Target users over ${time(t)}. ${text}`);
     const points = coords.map(([i, j]) => `${x(i)},${y((j * n) / scale)}`).join(" ");
     const label = (xPos: number, yPos: number, value: string | number, anchor = "start") =>
-      `<text x="${xPos}" y="${yPos}" text-anchor="${anchor}">${value}</text>`;
+      `<text x="${xPos}" y="${yPos}" text-anchor="${anchor}" fill="var(--muted)">${value}</text>`;
     let marks = label(46, 15, "Users");
     for (let j = 0; j <= 4; j++) marks += `<path d="M46 ${y(j)}H501" stroke="var(--rule)" stroke-width="1.4"/>${label(35, y(j) + 5, (scale * j) / 4, "end")}`;
     for (let i = 0; i <= 5; i++) marks += label(x(i), 186, i * unit, "middle");
