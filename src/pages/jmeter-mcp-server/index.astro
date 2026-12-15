@@ -1,0 +1,52 @@
+---
+import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+
+const faqs = [
+  { question: "What can an MCP client do with the built-in JMeter server?", answer: "A client such as Claude Code, Cursor, or Codex can use Feather Wand’s Agent Mode tools to inspect and edit the live plan, run tests, and review results." },
+  { question: "Do I need to configure an AI provider in Feather Wand?", answer: "No. The MCP client brings its own model and provider credentials. The built-in server requires its own local bearer token, not an AI provider API key." },
+  { question: "Can I connect to the Feather Wand MCP server from another machine?", answer: "The built-in server binds to loopback (127.0.0.1) and is intended for a client on the same machine. The MCP connection is local; what your client sends to its model depends on that client and its provider." },
+  { question: "Which JMeter MCP server works for headless execution?", answer: "Use the standalone QAInsights/jmeter-mcp-server to launch non-GUI JMeter runs and analyze JTL results. Use the built-in Feather Wand server when you want tools for the plan that is open in JMeter’s desktop GUI." },
+];
+const cursorConfig = JSON.stringify({
+  mcpServers: {
+    "feather-wand": {
+      url: "http://127.0.0.1:7397/mcp",
+      headers: { Authorization: "Bearer <token>" },
+    },
+  },
+}, null, 2);
+---
+
+<FeatherWandGuide
+  topic="JMeter MCP Server"
+  title="JMeter MCP Server: Edit Live Plans or Run Headless Tests"
+  description="Connect Claude Code, Cursor, or Codex to Apache JMeter. Compare Feather Wand’s built-in MCP server for live plans with standalone JMeter MCP for CLI runs."
+  intro="Connect an AI assistant to Apache JMeter through Model Context Protocol (MCP). Use Feather Wand’s built-in server for the plan already open in your desktop GUI, or the standalone JMeter MCP server to run JMX files and analyze results."
+  {faqs}
+>
+  <section class="glass-panel">
+    <h2>Built-in GUI MCP vs. standalone CLI MCP</h2>
+    <div class="overflow-x-auto">
+      <table aria-label="JMeter MCP server options">
+        <thead><tr><th scope="col">What to compare</th><th scope="col">Feather Wand built-in GUI MCP</th><th scope="col">Standalone JMeter CLI MCP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Use it when</th><td>You want to inspect and edit the plan open in JMeter</td><td>You want to run a JMX file headlessly or analyze JTL results</td></tr>
+          <tr><th scope="row">Tools</th><td>Feather Wand Agent Mode tools for the live tree, plan edits, and test runs</td><td>JMeter CLI execution, JTL analysis, and report generation</td></tr>
+          <tr><th scope="row">Setup</th><td>Start from JMeter’s Run menu, then connect to the loopback HTTP endpoint with a bearer token</td><td>Install <a href="https://github.com/QAInsights/jmeter-mcp-server">QAInsights/jmeter-mcp-server</a> and configure it to use your JMeter binary</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Connect Cursor, Claude Code, or Codex to JMeter</h2>
+    <ol>
+      <li>With Feather Wand installed, open <strong>Run → Feather Wand MCP Server</strong> in JMeter and click <strong>Start server</strong>.</li>
+      <li>Select your client in the server window and click <strong>Copy setup</strong>. The default endpoint is <code>http://127.0.0.1:7397/mcp</code>. You don’t need an AI provider key in Feather Wand; use the local MCP bearer token and keep it private.</li>
+      <li>Paste the configuration into your client and keep JMeter open. Start by asking it to list the thread groups in your open plan without making changes.</li>
+    </ol>
+    <p>For Cursor, the configuration goes in <code>~/.cursor/mcp.json</code> or <code>.cursor/mcp.json</code>. Replace <code>&lt;token&gt;</code> with the value from JMeter and do not commit it to your project.</p>
+    <pre><code>{cursorConfig}</code></pre>
+    <p>For Claude Code, see the <a href="/jmeter-claude-code/">Claude Code setup guide</a>. For Codex, copy the TOML setup from the server window.</p>
+  </section>
+</FeatherWandGuide>

@@ -1,0 +1,55 @@
+---
+import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+
+const faqs = [
+  { question: "Is Anthropic Claude in Feather Wand the same as Claude Code?", answer: "No. The Anthropic provider uses an API key for Chat and Agent Mode. Claude Code is a separate CLI that you can run in the embedded terminal, connect via MCP, or select as a CLI-backed provider using its own sign-in." },
+  { question: "Can Claude Code edit the test plan open in JMeter?", answer: "Yes. Connect Claude Code to the built-in Feather Wand MCP server at http://127.0.0.1:7397/mcp. It can inspect and edit the live plan through JMeter tools instead of changing only the JMX file on disk." },
+  { question: "Do I need an Anthropic API key in Feather Wand for MCP?", answer: "No. Claude Code supplies its own model and authentication. The local MCP endpoint requires the separate bearer token shown in the Feather Wand MCP Server window." },
+  { question: "Do I need perf-skills for MCP?", answer: "No. perf-skills adds performance engineering guidance to Claude Code. MCP supplies tools for acting on your JMeter plan. You can use either one independently or both together." },
+];
+const prompts = [
+  "@testplan Explain how the thread groups, timers, and assertions shape this workload.",
+  "With the Feather Wand tools, inspect the open plan for missing response assertions. Do not make changes yet.",
+  "Use perf-skills to outline a smoke test and steady-state load test for this checkout flow.",
+];
+const claudeMcpCommand = 'claude mcp add --transport http feather-wand http://127.0.0.1:7397/mcp --header "Authorization: Bearer <token>"';
+---
+
+<FeatherWandGuide
+  topic="JMeter with Claude Code"
+  title="Use Claude and Claude Code with Apache JMeter"
+  description="Connect Anthropic Claude to JMeter Chat and Agent Mode, open Claude Code inside JMeter, or connect the CLI to the live plan through Feather Wand MCP."
+  intro="Use Anthropic Claude for plan-aware Chat and Agent Mode, run Claude Code inside JMeter, or connect the CLI to the active test plan through MCP. Choose the setup that matches how you want to work."
+  {faqs}
+  {prompts}
+>
+  <section class="glass-panel">
+    <h2>Connect Anthropic Claude to Chat and Agent Mode</h2>
+    <ol>
+      <li>In JMeter, open <strong>Run → AI → Connect a provider</strong> (or open provider setup from the <strong>⋯</strong> menu).</li>
+      <li>Select <strong>Anthropic Claude</strong> and enter your <a href="https://console.anthropic.com/settings/keys">Anthropic API key</a>. Click <strong>Test connection → Save and connect</strong> and select your model.</li>
+      <li>Use Chat to ask questions, or choose Agent Mode when you want to propose changes to the open plan through Feather Wand’s tools.</li>
+    </ol>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Run Claude Code in JMeter’s embedded terminal</h2>
+    <p>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> on your PATH before starting JMeter. Open <strong>Run → AI CLI Terminal</strong>, select Claude Code in the dropdown, and complete Claude Code sign-in if prompted. The terminal receives context about the open JMX.</p>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Connect Claude Code to the live JMeter plan</h2>
+    <ol>
+      <li>In JMeter choose <strong>Run → Feather Wand MCP Server → Start server</strong>.</li>
+      <li>Use the Claude Code tab’s <strong>Copy setup</strong> command, or replace <code>&lt;token&gt;</code> below with the server token and run it in your terminal.</li>
+    </ol>
+    <pre><code>{claudeMcpCommand}</code></pre>
+    <p>Keep JMeter and the server open. Start Claude Code and check <code>/mcp</code> for the connection. See the <a href="/jmeter-mcp-server/">JMeter MCP guide</a> for other clients and the standalone server.</p>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Add performance testing guidance with perf-skills</h2>
+    <p>Install the <a href="/products/perf-skills/">perf-skills</a> Claude Code plugin to add JMeter scripting, workload design, and results analysis guidance. In Claude Code run:</p>
+    <pre><code>{"/plugin marketplace add QAInsights/perf-skills\n/plugin install perf@qainsights\n/reload-plugins"}</code></pre>
+  </section>
+</FeatherWandGuide>
