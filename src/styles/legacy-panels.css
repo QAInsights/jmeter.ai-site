@@ -112,7 +112,7 @@
   box-shadow: 0 0 20px rgba(0, 229, 255, 0.06);
 }
 .feature-card-title {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.9375rem;
   letter-spacing: 0.02em;
@@ -153,7 +153,7 @@
 
 /* Badge pill */
 .badge-pill {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -230,7 +230,7 @@
   border: none;
   outline: none;
   color: var(--color-jm-text);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   caret-color: #ffab00;
 }
@@ -238,7 +238,7 @@
   color: var(--color-jm-text-muted);
 }
 .sk-palette-count {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-jm-text-muted);
   padding: 2px 8px;
@@ -259,7 +259,7 @@
   padding: 8px 16px;
   cursor: pointer;
   transition: background 0.08s;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   color: var(--color-jm-text);
 }
@@ -281,7 +281,7 @@
 /* Super Key kbd styling */
 .sk-kbd {
   display: inline-block;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 4px;
@@ -308,7 +308,7 @@
 
 /* Simulation results log */
 .sk-log-entry {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   padding: 3px 0;
   display: flex;

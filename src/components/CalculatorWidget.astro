@@ -40,16 +40,16 @@ const js = formulas[calc.id];
   <h4 class="text-base font-bold text-jm-text mb-2 flex items-center gap-2" style="font-family: var(--font-sans);">
     <span>{calc.emoji}</span> {calc.name}
   </h4>
-  <p class="text-xs text-jm-text-dim mb-4" style="font-family: 'JetBrains Mono', monospace;">{calc.tagline}</p>
+  <p class="text-xs text-jm-text-dim mb-4" style="font-family: var(--font-mono);">{calc.tagline}</p>
   <div class="space-y-3">
     {calc.fields.map((f) => (
       <div>
-        <label class="block text-xs text-jm-text-muted mb-1" style="font-family: 'JetBrains Mono', monospace;" for={`calc-${calc.id}-${f.id}`}>{f.label}</label>
-        <input type="number" id={`calc-${calc.id}-${f.id}`} value={f.value} min={f.min} max={f.max} step={f.step} class={calcInputClass} style="font-family: 'JetBrains Mono', monospace;" />
+        <label class="block text-xs text-jm-text-muted mb-1" style="font-family: var(--font-mono);" for={`calc-${calc.id}-${f.id}`}>{f.label}</label>
+        <input type="number" id={`calc-${calc.id}-${f.id}`} value={f.value} min={f.min} max={f.max} step={f.step} class={calcInputClass} style="font-family: var(--font-mono);" />
       </div>
     ))}
     <div class="pt-3 border-t border-jm-border">
-      <p class="text-sm font-semibold" style="font-family: 'JetBrains Mono', monospace; color: #ff6b6b;">
+      <p class="text-sm font-semibold" style="font-family: var(--font-mono); color: #ff6b6b;">
         {calc.resultTemplate.split("{result}")[0]}
         <span id={`calc-${calc.id}-result`}></span>
         {calc.resultTemplate.split("{result}")[1]}

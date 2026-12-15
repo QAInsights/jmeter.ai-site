@@ -38,10 +38,13 @@ describe("Horizon web design", () => {
     const css = read("src/styles/global.css");
     const head = read("src/components/SEOHead.astro");
     const manifest = JSON.parse(read("public/site.webmanifest"));
-    expect(head).toContain("Plus+Jakarta+Sans:wght@400;500;600;700;800");
-    expect(head).toContain("JetBrains+Mono:wght@400;500;600");
+    expect(head).toContain("IBM+Plex+Sans:wght@400;500;600;700");
+    expect(head).toContain("IBM+Plex+Mono:wght@400;500;600");
     expect(head).not.toContain("family=Inter");
     expect(css).not.toContain('"Inter"');
+    expect(css).toContain('--font-sans: "IBM Plex Sans",');
+    expect(css).toContain('--font-mono: "IBM Plex Mono",');
+    expect(css).toContain("--font-display: var(--font-sans);");
     expect(css).toMatch(/::selection\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/);
     expect(head).toContain('content="light dark"');
     expect(head).toContain('content="#02102f" media="(prefers-color-scheme: dark)"');

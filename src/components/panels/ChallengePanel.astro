@@ -13,7 +13,7 @@ for (const d of challengeDays) {
   {/* ── Hero ── */}
   <div class="flex items-center gap-2 mb-1">
     <span class="text-xs">🏆</span>
-    <span class="text-xs tracking-[0.15em] uppercase font-bold" style="font-family: 'JetBrains Mono', monospace; color: #a78bfa;">30-DAY CHALLENGE</span>
+    <span class="text-xs tracking-[0.15em] uppercase font-bold" style="font-family: var(--font-mono); color: #a78bfa;">30-DAY CHALLENGE</span>
     <span class="flex-1 h-px ml-1" style="background: linear-gradient(to right, #a78bfa40, transparent);" />
   </div>
 
@@ -21,17 +21,17 @@ for (const d of challengeDays) {
     {challengeMeta.heading} <span style="color: #a78bfa;">{challengeMeta.highlight}</span>
   </h3>
 
-  <div class="mb-2 text-base text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+  <div class="mb-2 text-base text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
     {challengeMeta.description}
   </div>
-  <div class="mb-6 text-sm text-jm-text-muted leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+  <div class="mb-6 text-sm text-jm-text-muted leading-relaxed" style="font-family: var(--font-mono);">
     {challengeMeta.subdescription}
   </div>
 
   {/* ── Disclaimer ── */}
   <div class="mb-6 flex items-start gap-3 px-4 py-3 rounded-lg border" style="background: #f59e0b08; border-color: #f59e0b30;">
     <span class="text-base shrink-0 mt-0.5">⚠️</span>
-    <p class="text-xs leading-relaxed" style="font-family: 'JetBrains Mono', monospace; color: #f59e0b;">
+    <p class="text-xs leading-relaxed" style="font-family: var(--font-mono); color: #f59e0b;">
       {challengeMeta.disclaimer}
     </p>
   </div>
@@ -46,21 +46,21 @@ for (const d of challengeDays) {
         <span class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
           <span id="challenge-completed-count">0</span> / 30
         </span>
-        <span class="text-xs text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
+        <span class="text-xs text-jm-text-muted" style="font-family: var(--font-mono);">
           days complete
         </span>
       </div>
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-1.5">
           <span class="text-sm">🔥</span>
-          <span class="text-xs text-jm-text-dim" style="font-family: 'JetBrains Mono', monospace;">
+          <span class="text-xs text-jm-text-dim" style="font-family: var(--font-mono);">
             Streak: <strong id="challenge-streak" class="text-jm-text">0</strong>
           </span>
         </div>
         <button
           id="challenge-reset"
           class="text-[10px] text-jm-text-muted hover:text-jm-text transition-colors underline"
-          style="font-family: 'JetBrains Mono', monospace;"
+          style="font-family: var(--font-mono);"
         >
           reset
         </button>
@@ -73,7 +73,7 @@ for (const d of challengeDays) {
         style="width: 0%; background: linear-gradient(to right, #a78bfa, #7c3aed);"
       />
     </div>
-    <p id="challenge-milestone" class="mt-2 text-[10px] text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
+    <p id="challenge-milestone" class="mt-2 text-[10px] text-jm-text-muted" style="font-family: var(--font-mono);">
       &nbsp;
     </p>
   </div>
@@ -95,7 +95,7 @@ for (const d of challengeDays) {
                 <div class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
                   {phase.label}
                 </div>
-                <div class="text-[10px] text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
+                <div class="text-[10px] text-jm-text-muted" style="font-family: var(--font-mono);">
                   {phase.range}
                 </div>
               </div>
@@ -103,7 +103,7 @@ for (const d of challengeDays) {
             <div class="flex items-center gap-2">
               <span
                 class="phase-badge text-[10px] px-2 py-0.5 rounded-full border"
-                style="font-family: 'JetBrains Mono', monospace; color: #a78bfa; border-color: #a78bfa30; background: #a78bfa10;"
+                style="font-family: var(--font-mono); color: #a78bfa; border-color: #a78bfa30; background: #a78bfa10;"
               >
                 <span class="phase-done-count">0</span>/{days.length}
               </span>
@@ -148,14 +148,14 @@ for (const d of challengeDays) {
                         <h4 class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
                           <span class="mr-1">{day.emoji}</span>{day.title}
                         </h4>
-                        <p class="text-[10px] text-jm-text-muted mt-0.5" style="font-family: 'JetBrains Mono', monospace;">
+                        <p class="text-[10px] text-jm-text-muted mt-0.5" style="font-family: var(--font-mono);">
                           Day {day.day}  -  {phase.label}
                         </p>
                       </div>
                     </div>
                     <button
                       class="day-toggle shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all duration-200 border"
-                      style="font-family: 'JetBrains Mono', monospace; border-color: #a78bfa40; color: #a78bfa; background: transparent;"
+                      style="font-family: var(--font-mono); border-color: #a78bfa40; color: #a78bfa; background: transparent;"
                       data-day-toggle={day.day}
                     >
                       Mark done
@@ -164,31 +164,31 @@ for (const d of challengeDays) {
 
                   {/* Objective */}
                   <div class="mb-3">
-                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
                       <strong class="text-jm-text">Objective:</strong> {day.objective}
                     </p>
                   </div>
 
                   {/* Scenario */}
                   <div class="mb-3 p-3 rounded-lg bg-jm-bg/60 border border-jm-border/50">
-                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: 'JetBrains Mono', monospace;">
+                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                       Scenario
                     </p>
-                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
                       {day.scenario}
                     </p>
                   </div>
 
                   {/* Metrics */}
                   <div class="mb-3">
-                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1.5" style="font-family: 'JetBrains Mono', monospace;">
+                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1.5" style="font-family: var(--font-mono);">
                       Metrics to watch
                     </p>
                     <div class="flex flex-wrap gap-1.5">
                       {day.metrics.map((m) => (
                         <span
                           class="inline-block px-2 py-0.5 rounded text-[10px] text-jm-text-dim border border-jm-border"
-                          style="font-family: 'JetBrains Mono', monospace;"
+                          style="font-family: var(--font-mono);"
                         >
                           {m}
                         </span>
@@ -199,7 +199,7 @@ for (const d of challengeDays) {
                   {/* Aha moment */}
                   <div class="mb-3 flex items-start gap-2 p-3 rounded-lg" style="background: #a78bfa08; border: 1px solid #a78bfa15;">
                     <span class="text-sm shrink-0">💡</span>
-                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+                    <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
                       <strong class="text-jm-text">When it clicks:</strong> {day.aha}
                     </p>
                   </div>
@@ -207,18 +207,18 @@ for (const d of challengeDays) {
                   {/* Reflection + Deliverable */}
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                     <div class="p-3 rounded-lg bg-jm-bg/40 border border-jm-border/40">
-                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: 'JetBrains Mono', monospace;">
+                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                         📝 Reflection
                       </p>
-                      <p class="text-xs text-jm-text-dim italic leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+                      <p class="text-xs text-jm-text-dim italic leading-relaxed" style="font-family: var(--font-mono);">
                         {day.reflection}
                       </p>
                     </div>
                     <div class="p-3 rounded-lg bg-jm-bg/40 border border-jm-border/40">
-                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: 'JetBrains Mono', monospace;">
+                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                         📦 Deliverable
                       </p>
-                      <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+                      <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
                         {day.deliverable}
                       </p>
                     </div>
@@ -228,7 +228,7 @@ for (const d of challengeDays) {
                   <div class="solution-section">
                     <button
                       class="solution-toggle w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors text-left"
-                      style="font-family: 'JetBrains Mono', monospace; border-color: #a78bfa20; background: #a78bfa08; color: #a78bfa;"
+                      style="font-family: var(--font-mono); border-color: #a78bfa20; background: #a78bfa08; color: #a78bfa;"
                       data-solution-toggle={day.day}
                     >
                       <span class="text-[10px] font-semibold tracking-wider uppercase">Show solution</span>
@@ -245,10 +245,10 @@ for (const d of challengeDays) {
                       </svg>
                     </button>
                     <div class="solution-body hidden mt-2 p-3 rounded-lg border" style="border-color: #a78bfa20; background: #a78bfa06;">
-                      <p class="text-[10px] uppercase tracking-wider mb-2" style="font-family: 'JetBrains Mono', monospace; color: #a78bfa;">
+                      <p class="text-[10px] uppercase tracking-wider mb-2" style="font-family: var(--font-mono); color: #a78bfa;">
                         One way to approach it
                       </p>
-                      <p class="text-xs leading-relaxed" style="font-family: 'JetBrains Mono', monospace; color: var(--color-jm-text-dim, #9ca3af);">
+                      <p class="text-xs leading-relaxed" style="font-family: var(--font-mono); color: var(--color-jm-text-dim, #9ca3af);">
                         {day.solution}
                       </p>
                     </div>
@@ -264,7 +264,7 @@ for (const d of challengeDays) {
 
   {/* ── Footer ── */}
   <div class="mt-8 mb-4 text-center">
-    <p class="text-xs text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
+    <p class="text-xs text-jm-text-muted" style="font-family: var(--font-mono);">
       No grades. No judgement. Just one day at a time.
     </p>
   </div>
