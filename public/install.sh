@@ -125,11 +125,12 @@ http_get() {
   out="$2"
   if [ "$DOWNLOADER" = "curl" ]; then
     if [ -n "${GITHUB_TOKEN:-}" ] && [ "${url#https://api.github.com/}" != "$url" ]; then
-      curl -fsSL \
-        -H "Accept: application/vnd.github+json" \
-        -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-        -H "User-Agent: feather-wand-installer" \
-        -o "$out" "$url"
+      printf 'header = "Authorization: Bearer %s"\n' "${GITHUB_TOKEN}" \
+        | curl -fsSL \
+          -K - \
+          -H "Accept: application/vnd.github+json" \
+          -H "User-Agent: feather-wand-installer" \
+          -o "$out" "$url"
     else
       curl -fsSL \
         -H "User-Agent: feather-wand-installer" \
@@ -137,11 +138,19 @@ http_get() {
     fi
   else
     if [ -n "${GITHUB_TOKEN:-}" ] && [ "${url#https://api.github.com/}" != "$url" ]; then
+      wget_cfg="${TMP_DIR}/wgetrc"
+      (
+        umask 077
+        printf 'header = Authorization: Bearer %s\n' "${GITHUB_TOKEN}" > "$wget_cfg"
+      )
+      wget_rc=0
       wget -qO "$out" \
+        --config="$wget_cfg" \
         --header="Accept: application/vnd.github+json" \
-        --header="Authorization: Bearer ${GITHUB_TOKEN}" \
         --header="User-Agent: feather-wand-installer" \
-        "$url"
+        "$url" || wget_rc=$?
+      rm -f "$wget_cfg"
+      return "$wget_rc"
     else
       wget -qO "$out" \
         --header="User-Agent: feather-wand-installer" \
