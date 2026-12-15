@@ -18,8 +18,8 @@ ctx.fillStyle = '#64c5fc';
 ctx.fillRect(72, 208, 72, 4);
 ctx.fillStyle = '#f6f9ff';
 ctx.font = `bold 76px ${font}`;
-ctx.fillText('Plugins and tools', 64, 322);
-ctx.fillText('for Apache JMeter', 64, 418);
+ctx.fillText('JMeter AI Agent', 64, 322);
+ctx.fillText('Plugins & testing tools', 64, 418);
 
 ctx.fillStyle = '#d6e5fb';
 ctx.font = `30px ${font}`;

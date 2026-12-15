@@ -16,7 +16,7 @@ interface Props {
   jsonLdExtra?: Record<string, unknown>[];
 }
 
-const { title = siteConfig.title, titleSuffix = title === siteConfig.title ? "AI-Powered Tools for Apache JMeter" : siteConfig.title, description = siteConfig.description, image = "/og.png", product, includeProductFaqs = true, jsonLdExtra = [] } = Astro.props;
+const { title = siteConfig.headline, titleSuffix = siteConfig.title, description = siteConfig.description, image = "/og.png", product, includeProductFaqs = true, jsonLdExtra = [] } = Astro.props;
 const fullTitle = `${title} | ${titleSuffix}`;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://jmeter.ai";
 const _rawUrl = new URL(Astro.url?.pathname ?? "/", siteUrl + "/");
@@ -84,7 +84,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       name: "JMeter.AI",
-      alternateName: siteConfig.title,
+      alternateName: "JMeter AI",
       url: siteConfig.url,
       description: siteConfig.description,
       keywords: "Apache JMeter, Feather Wand, JMeter AI plugins, performance testing, load testing",
@@ -106,6 +106,7 @@ const jsonLd = {
       name: "JMeter.AI",
       alternateName: ["QAInsights", "JMeter AI"],
       url: siteConfig.url,
+      description: siteConfig.description,
       knowsAbout: [
         "Apache JMeter",
         "Feather Wand",
