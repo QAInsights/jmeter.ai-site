@@ -26,7 +26,7 @@ import { productEmoji } from "./panels/constants";
           <span class="text-lg">
             {productEmoji[product.id] ?? "🚀"}
           </span>
-          <h2 class="text-sm font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;" data-panel-title={product.id}>
+          <h2 class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);" data-panel-title={product.id}>
             {product.name} <span class="text-jm-text-muted font-normal">/</span> <span class="text-jm-text-dim font-normal" data-panel-section={product.id}>Overview</span>
           </h2>
         </div>

@@ -30,7 +30,7 @@ const { themes } = Astro.props;
 
         {/* Theme name */}
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold tracking-wide" style={`font-family: 'Orbitron', sans-serif; color: ${theme.colors.text};`}>{theme.name}</span>
+          <span class="text-xs font-bold tracking-wide" style={`font-family: var(--font-sans); color: ${theme.colors.text};`}>{theme.name}</span>
           {!theme.dark && <span class="text-[9px] px-1.5 py-0.5 rounded font-bold" style={`font-family: 'JetBrains Mono', monospace; background: ${theme.colors.accent}20; color: ${theme.colors.accent};`}>LIGHT</span>}
         </div>
 

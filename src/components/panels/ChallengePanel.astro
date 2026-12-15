@@ -17,7 +17,7 @@ for (const d of challengeDays) {
     <span class="flex-1 h-px ml-1" style="background: linear-gradient(to right, #a78bfa40, transparent);" />
   </div>
 
-  <h3 class="text-4xl font-bold text-jm-text mb-3" style="font-family: 'Orbitron', sans-serif;">
+  <h3 class="text-4xl font-bold text-jm-text mb-3" style="font-family: var(--font-sans);">
     {challengeMeta.heading} <span style="color: #a78bfa;">{challengeMeta.highlight}</span>
   </h3>
 
@@ -43,7 +43,7 @@ for (const d of challengeDays) {
   >
     <div class="flex items-center justify-between mb-2">
       <div class="flex items-center gap-3">
-        <span class="text-sm font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">
+        <span class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
           <span id="challenge-completed-count">0</span> / 30
         </span>
         <span class="text-xs text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
@@ -92,7 +92,7 @@ for (const d of challengeDays) {
             <div class="flex items-center gap-3">
               <span class="text-lg">{phase.emoji}</span>
               <div>
-                <div class="text-sm font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">
+                <div class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
                   {phase.label}
                 </div>
                 <div class="text-[10px] text-jm-text-muted" style="font-family: 'JetBrains Mono', monospace;">
@@ -140,12 +140,12 @@ for (const d of challengeDays) {
                     <div class="flex items-center gap-3">
                       <div
                         class="day-badge w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 transition-colors duration-300"
-                        style="background: #a78bfa15; color: #a78bfa; font-family: 'Orbitron', sans-serif;"
+                        style="background: #a78bfa15; color: #a78bfa; font-family: var(--font-sans);"
                       >
                         {day.day}
                       </div>
                       <div>
-                        <h4 class="text-sm font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">
+                        <h4 class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
                           <span class="mr-1">{day.emoji}</span>{day.title}
                         </h4>
                         <p class="text-[10px] text-jm-text-muted mt-0.5" style="font-family: 'JetBrains Mono', monospace;">

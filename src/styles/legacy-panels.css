@@ -82,7 +82,7 @@
 
 /* Product name gradient text */
 .product-name-gradient {
-  font-family: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-style: italic;
   background: linear-gradient(135deg, #ff00ff, #00e5ff, #00e676, #ffab00);

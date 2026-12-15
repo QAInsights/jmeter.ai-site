@@ -1,12 +1,12 @@
 {
-  "name": "JMeter.AI - Performance Intelligence Suite",
+  "name": "JMeter.AI — Apache JMeter plugins and tools",
   "short_name": "JMeter.AI",
-  "description": "AI-Powered Tools & Plugins for Apache JMeter - Supercharge your performance testing workflow.",
+  "description": "Find Apache JMeter plugins, performance testing calculators, and practical guides.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0e1a",
-  "theme_color": "#0a0e1a",
+  "background_color": "#02102f",
+  "theme_color": "#02102f",
   "orientation": "portrait-primary",
   "categories": ["developer", "productivity", "utilities"],
   "icons": [

@@ -1,9 +1,9 @@
 ---
 const providers = [
-  { name: "OpenAI GPT", sub: "cloud api", y: 40, dot: "#22d3ee" },
-  { name: "Anthropic Claude", sub: "cloud api", y: 120, dot: "#a5b4fc" },
-  { name: "Ollama · Llama 3", sub: "local · zero egress", y: 200, dot: "#34d399" },
-  { name: "Custom Endpoint", sub: "OpenAI-compatible", y: 280, dot: "#fbbf24" },
+  { name: "OpenAI GPT", sub: "cloud api", y: 40 },
+  { name: "Anthropic Claude", sub: "cloud api", y: 120 },
+  { name: "Ollama · Llama 3", sub: "local · zero egress", y: 200 },
+  { name: "Custom Endpoint", sub: "OpenAI-compatible", y: 280 },
 ];
 
 const jmeterTree = [
@@ -31,7 +31,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
   <div class="glass-panel rounded-2xl border border-white/10 p-4 md:p-8 overflow-x-auto">
     <svg
       viewBox="0 0 960 340"
-      class="w-full min-w-[640px] h-auto font-mono"
+      class="w-full min-w-[640px] h-auto"
       role="img"
       aria-label="Architecture graph: Feather Wand inside Apache JMeter sends natural-language prompts to cloud or local LLM providers and inserts the generated test elements into the JMeter test plan tree"
     >
@@ -44,7 +44,6 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
             stroke="var(--accent)"
             stroke-opacity="0.5"
             stroke-width="1.5"
-            class="graph-edge"
           />
         ))
       }
@@ -56,7 +55,6 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
         stroke="var(--accent)"
         stroke-opacity="0.6"
         stroke-width="1.5"
-        class="graph-edge"
       />
       <!-- JMeter tree connectors -->
       {
@@ -66,7 +64,6 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
             fill="none"
             stroke="var(--control)"
             stroke-width="1.5"
-            class="graph-edge"
           />
         ))
       }
@@ -84,7 +81,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
               fill="var(--page)"
               stroke="var(--rule)"
             />
-            <circle cx="60" cy={p.y + 24} r="4" fill={p.dot} />
+            <circle cx="60" cy={p.y + 24} r="4" fill="var(--accent)" />
             <text x="74" y={p.y + 21} fill="var(--text)" font-size="12" font-weight="600">
               {p.name}
             </text>
@@ -137,7 +134,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
   <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
     {
       badges.map((badge) => (
-        <span class="px-3 py-1.5 rounded-full glass-panel border-emerald-500/20 text-emerald-300 text-xs font-mono">
+        <span class="px-3 py-1.5 rounded-full glass-panel text-slate-400 text-xs">
           {badge}
         </span>
       ))

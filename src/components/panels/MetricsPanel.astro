@@ -92,7 +92,7 @@ const icons: Record<string, string> = {
     <div class="flex items-center gap-2">
       <span class="text-xs font-bold text-jm-accent uppercase tracking-widest" style="font-family: 'JetBrains Mono', monospace;">Reference Guide</span>
     </div>
-    <h3 class="text-2xl font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">LLM Performance Metrics</h3>
+    <h3 class="text-2xl font-bold text-jm-text" style="font-family: var(--font-sans);">LLM Performance Metrics</h3>
     <p class="text-base text-jm-text-dim max-w-2xl leading-relaxed">
       A comprehensive guide to the core metrics used to evaluate and benchmark Large Language Model performance. Understanding these is key to delivering high-quality AI experiences.
     </p>
@@ -116,7 +116,7 @@ const icons: Record<string, string> = {
         </div>
         <div class="flex flex-col gap-1.5">
           <div class="flex items-center gap-2">
-            <h4 class="text-base font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">{m.name}</h4>
+            <h4 class="text-base font-bold text-jm-text" style="font-family: var(--font-sans);">{m.name}</h4>
             <span class="text-[11px] text-jm-text-muted font-medium uppercase tracking-wider ml-1" style="font-family: 'JetBrains Mono', monospace;">{m.fullName}</span>
           </div>
           <p class="text-sm text-jm-text-dim leading-relaxed">
@@ -134,15 +134,15 @@ const icons: Record<string, string> = {
     </div>
     <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-accent uppercase" style="font-family: 'Orbitron', sans-serif;">Chatbots</h5>
+        <h5 class="text-sm font-bold text-jm-accent uppercase" style="font-family: var(--font-sans);">Chatbots</h5>
         <p class="text-sm text-jm-text-dim leading-relaxed">Prioritize <span class="text-jm-text font-semibold">TTFT</span> for perceived speed. Users care most about how quickly the first word appears.</p>
       </div>
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-purple uppercase" style="font-family: 'Orbitron', sans-serif;">Batch Jobs</h5>
+        <h5 class="text-sm font-bold text-jm-purple uppercase" style="font-family: var(--font-sans);">Batch Jobs</h5>
         <p class="text-sm text-jm-text-dim leading-relaxed">Focus on <span class="text-jm-text font-semibold">Throughput</span> and <span class="text-jm-text font-semibold">E2E Latency</span>. Cost per token is usually the primary constraint here.</p>
       </div>
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-green uppercase" style="font-family: 'Orbitron', sans-serif;">Code Gen</h5>
+        <h5 class="text-sm font-bold text-jm-green uppercase" style="font-family: var(--font-sans);">Code Gen</h5>
         <p class="text-sm text-jm-text-dim leading-relaxed">Prioritize <span class="text-jm-text font-semibold">ITL Consistency</span>. Stuttering generation is highly disruptive during active coding tasks.</p>
       </div>
     </div>

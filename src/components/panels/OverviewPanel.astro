@@ -54,7 +54,7 @@ const { product } = Astro.props;
     {product.infoCards.map((card) => (
       <div class="info-card" style={`--info-card-color: ${card.color};`}>
         <div class="text-[11px] tracking-[0.12em] text-jm-text-muted uppercase mb-2" style="font-family: 'JetBrains Mono', monospace;">{card.label}</div>
-        <div class="text-base font-bold" style={`font-family: 'Orbitron', sans-serif; color: ${card.color};`}>
+        <div class="text-base font-bold" style={`font-family: var(--font-sans); color: ${card.color};`}>
           {card.label === "STATUS" && <span class="inline-block w-2 h-2 rounded-full mr-1.5 align-middle" style={`background: ${card.color};`} />}
           {card.value}
         </div>

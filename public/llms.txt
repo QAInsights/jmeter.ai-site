@@ -158,7 +158,7 @@ JMeter.AI is maintained by NaveenKumar Namachivayam, a performance engineering e
 contributor, and content creator.
 
 - **About Page**: https://jmeter.ai/about/
-- **Design Language (H3)**: https://jmeter.ai/design/ (spec: https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md)
+- **Trace Design System**: https://jmeter.ai/design/ — Horizon colors and design rules for the website; see the [H3 spec](https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md) for the Feather Wand plugin.
 - **Contact Page**: https://jmeter.ai/contact/
 - **Privacy Policy**: https://jmeter.ai/privacy/
 - **Feather Wand Security & Enterprise Approval**: https://jmeter.ai/security/ — deployment
