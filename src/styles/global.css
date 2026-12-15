@@ -167,7 +167,7 @@ body {
 .hover\:text-white:hover { color: var(--ink) !important; }
 .bg-cyan-400, .bg-cyan-500 { background-color: var(--action) !important; }
 .hover\:bg-cyan-300:hover, .hover\:from-cyan-400:hover { background-color: var(--hover) !important; }
-.from-cyan-500, .to-blue-600 { --tw-gradient-from: var(--action) !important; --tw-gradient-to: var(--action) !important; background-image: none !important; }
+.from-cyan-500, .to-blue-600 { --tw-gradient-from: var(--action) !important; --tw-gradient-to: var(--action) !important; background-color: var(--action) !important; }
 .text-orange-300 { color: #fca3a4 !important; }
 .border-orange-400\/20 { border-color: #fca3a466 !important; }
 .bg-orange-400\/10 { background-color: #fca3a422 !important; }
