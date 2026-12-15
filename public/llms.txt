@@ -98,6 +98,17 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
 
 ## Learn
 
+- [JMeter Auto Correlation](https://jmeter.ai/jmeter-auto-correlation/): Use Extract this and
+  Correlation Studio offline as a free, MIT-licensed alternative to BlazeMeter AI Auto Correlation.
+- [JMeter with Ollama](https://jmeter.ai/jmeter-ollama/): Set up 100% local, private chat with
+  no API key; Ollama is chat-only in Feather Wand.
+- [JMeter with ChatGPT](https://jmeter.ai/jmeter-chatgpt/): Use OpenAI or ChatGPT/Codex for Chat
+  and Agent Mode, or open the embedded Codex terminal.
+- [JMeter with Claude Code](https://jmeter.ai/jmeter-claude-code/): Connect Anthropic Claude,
+  use the embedded Claude Code terminal, and set up MCP and perf-skills.
+- [JMeter MCP Server](https://jmeter.ai/jmeter-mcp-server/): Compare built-in MCP for the live
+  JMeter GUI with the standalone server for headless runs, and configure MCP clients.
+
 - [30-Day Performance Testing Challenge](https://jmeter.ai/challenge/): Tool-agnostic, hands-on
   challenge - one scenario per day with objectives, metrics, solutions, and deliverables.
   Each day has its own page: https://jmeter.ai/challenge/day-1/ through
@@ -150,6 +161,8 @@ contributor, and content creator.
 - **Design Language (H3)**: https://jmeter.ai/design/ (spec: https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md)
 - **Contact Page**: https://jmeter.ai/contact/
 - **Privacy Policy**: https://jmeter.ai/privacy/
+- **Feather Wand Security & Enterprise Approval**: https://jmeter.ai/security/ — deployment
+  and data residency options, admin controls, and a print-friendly InfoSec review checklist.
 - **Author**: NaveenKumar Namachivayam
 - **Website**: https://qainsights.com
 - **GitHub**: https://github.com/QAInsights

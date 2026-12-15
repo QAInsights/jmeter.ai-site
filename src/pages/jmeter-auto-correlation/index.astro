@@ -1,0 +1,49 @@
+---
+import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+
+const faqs = [
+  { question: "What is auto correlation in Apache JMeter?", answer: "Correlation extracts a value that changes between runs, such as a CSRF token or order ID, from an earlier response and substitutes it in later requests. Auto correlation helps find those values and build the extractors and variable references." },
+  { question: "Do I need an API key or a paid plan?", answer: "No. Extract this and the Correlation Studio probe and review workflow run locally without an AI provider. Feather Wand is free and MIT-licensed. If you ask a cloud AI provider to help through Chat or Agent Mode, that provider may charge for usage." },
+  { question: "Will Feather Wand change my test plan without review?", answer: "Extract this lets you choose the extractor and whether to replace later copies. In Correlation Studio, review the candidates and approve the rows you want before clicking Apply Approved." },
+];
+const prompts = [
+  "@testplan Explain which requests should share the CSRF token extracted from the login page.",
+  "@this Check whether this sampler references the extracted order ID rather than the recorded value.",
+  "@testplan After I review the correlation candidates, suggest assertions for a single-user checkout replay.",
+];
+---
+
+<FeatherWandGuide
+  topic="JMeter Auto Correlation"
+  title="JMeter Auto Correlation: Free, Offline and Open Source"
+  description="Correlate dynamic values in Apache JMeter with Feather Wand’s Extract this and Correlation Studio, a free alternative to BlazeMeter’s paid AI Auto Correlation."
+  intro="Fix recorded JMeter scripts that replay stale CSRF tokens, session IDs, or order IDs. Feather Wand offers a free, MIT-licensed alternative to BlazeMeter’s paid AI Auto Correlation: use Extract this for one value, or AI Correlation Studio for a whole plan, without sending response bodies to an AI provider."
+  {faqs}
+  {prompts}
+>
+  <section class="glass-panel">
+    <h2>Feather Wand vs. BlazeMeter AI Auto Correlation</h2>
+    <div class="overflow-x-auto">
+      <table aria-label="JMeter auto correlation options">
+        <thead><tr><th scope="col">What to compare</th><th scope="col">Feather Wand</th><th scope="col">BlazeMeter AI Auto Correlation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Access</th><td>Free, open-source JMeter plugin under the MIT license</td><td>Paid feature listed on BlazeMeter’s <a href="https://www.blazemeter.com/pricing#ai_auto_correlation">Unleashed plans</a></td></tr>
+          <tr><th scope="row">Where you work</th><td>Inside the Apache JMeter desktop GUI</td><td>Part of the BlazeMeter platform offering</td></tr>
+          <tr><th scope="row">Workflow</th><td>Pick one response value with Extract this or review plan-wide candidates in Correlation Studio</td><td>AI Auto Correlation on eligible BlazeMeter plans</td></tr>
+          <tr><th scope="row">Offline option</th><td>Local extraction, discovery, and review with no AI provider or API key</td><td>Not specified on the BlazeMeter pricing page</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Correlate one value or review the whole plan</h2>
+    <ol>
+      <li><strong>Find the source response.</strong> Run a single-user replay against your test environment and open the response in <strong>View Results Tree</strong>.</li>
+      <li><strong>Extract a known value.</strong> Highlight the value and choose <strong>Extract this (Feather Wand)</strong> from the context menu. Pick a verified extractor, name the variable, and optionally replace later hard-coded copies with a reference like <code>{'${csrfToken}'}</code>.</li>
+      <li><strong>Find other candidates.</strong> Open <strong>Run → Correlation Studio</strong> and choose <strong>Run &amp; Correlate</strong> to probe the plan. Check the source sampler and where each downstream value is used. Select <strong>Apply Approved</strong> after approving the rows you want.</li>
+      <li><strong>Replay before scaling up.</strong> Confirm the extractor produces a fresh value and later requests pass their assertions. Disable heavyweight listeners before running load.</li>
+    </ol>
+    <p>The example prompts below are for optional Feather Wand Chat. They are not required for the offline workflow.</p>
+  </section>
+</FeatherWandGuide>

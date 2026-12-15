@@ -24,6 +24,12 @@ export default defineConfig({
         if (item.url === 'https://jmeter.ai/') {
           return { ...item, changefreq: 'daily', priority: 1.0 };
         }
+        if (item.url === 'https://jmeter.ai/security/') {
+          return { ...item, priority: 0.8 };
+        }
+        if (/^https:\/\/jmeter\.ai\/jmeter-(auto-correlation|ollama|chatgpt|claude-code|mcp-server)\/$/.test(item.url)) {
+          return { ...item, priority: 0.85, fullPrecisionPriority: true };
+        }
         if (/\/(challenge|calculators|prompts)\/$/.test(item.url)) {
           return { ...item, changefreq: 'weekly', priority: 0.9 };
         }

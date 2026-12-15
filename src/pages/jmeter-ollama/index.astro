@@ -1,0 +1,48 @@
+---
+import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+
+const faqs = [
+  { question: "Does Ollama need an API key in JMeter?", answer: "No. Run Ollama on the same machine as JMeter and connect through the local endpoint. Install Ollama and pull a local model first; inference can then run offline." },
+  { question: "Can Ollama edit my JMeter test plan in Agent Mode?", answer: "No. Ollama is chat-only in Feather Wand. For Agent Mode, connect a supported tool-calling provider, or use Feather Wand’s built-in MCP server with an MCP client and its own model." },
+  { question: "Do my prompts go to jmeter.ai?", answer: "Not when you use the Ollama provider with a local endpoint and a local model. Feather Wand Free and other cloud providers are separate. Anonymous feature telemetry is also separate and can be disabled." },
+];
+const prompts = [
+  "@this Explain what this Response Assertion checks and how I can verify it on one replay.",
+  "@testplan Suggest which listeners I should disable before a load run. Do not change the plan.",
+  'Draft a JSON Extractor expression for the order ID in a response shaped like {"order":{"id":"demo"}}.',
+];
+---
+
+<FeatherWandGuide
+  topic="JMeter with Ollama"
+  title="Use Ollama in Apache JMeter: 100% Local AI Chat"
+  description="Connect Ollama to Apache JMeter with Feather Wand for private, offline AI chat with no API key. Get setup steps and local model recommendations."
+  intro="Ask questions about your JMeter test plan without sending prompts or plan context to a cloud model. With Ollama on the same machine and a downloaded local model, Feather Wand chat runs 100% locally, with no API key."
+  {faqs}
+  {prompts}
+>
+  <section class="glass-panel">
+    <h2>Connect Ollama to JMeter</h2>
+    <ol>
+      <li>Install <a href="https://ollama.com/">Ollama</a> and download a local model, for example <code>ollama pull llama3.2</code>.</li>
+      <li>Make sure Ollama is running at <code>http://localhost:11434</code>. If it is not already running, start it with <code>ollama serve</code>.</li>
+      <li>In JMeter, open <strong>Run → AI</strong> and choose <strong>Connect a provider</strong> (also available from the <strong>⋯</strong> menu). Select <strong>Ollama</strong> and use the local endpoint.</li>
+      <li>Click <strong>Test connection</strong>, select the downloaded model, and click <strong>Save and connect</strong>. Switch to Chat and ask about your plan.</li>
+    </ol>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Pick a local model that fits your machine</h2>
+    <ul>
+      <li><code>llama3.2</code>: Start here for a smaller model to explain JMeter settings and summarize context.</li>
+      <li><code>llama3.1</code>: Try this larger model if you have more memory and want to compare its answers on longer test-plan questions.</li>
+    </ul>
+    <p>Ollama is chat-only in Feather Wand. To let an assistant apply edits through tool calls, connect a supported Agent Mode provider or use the <a href="/jmeter-mcp-server/">JMeter MCP server</a> with a compatible client.</p>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Keep inference offline</h2>
+    <p>Pull the model while connected, then use a local model tag and keep the Ollama endpoint on loopback. A remote endpoint or cloud model is not the same privacy setup.</p>
+    <p>For an offline-only setup, disable the hosted Free provider and anonymous plugin telemetry by adding <code>jmeter.ai.starter.enabled=false</code> and <code>jmeter.ai.telemetry.enabled=false</code> to <code>bin/user.properties</code>, then restart JMeter. Your JMeter samplers still connect to whatever targets the plan defines.</p>
+  </section>
+</FeatherWandGuide>

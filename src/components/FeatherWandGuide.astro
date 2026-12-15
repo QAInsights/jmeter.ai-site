@@ -1,0 +1,127 @@
+---
+import JMeterLayout from "../layouts/JMeterLayout.astro";
+import FeatherWandInstall from "./FeatherWandInstall.astro";
+
+interface Props {
+  topic: string;
+  title: string;
+  description: string;
+  intro: string;
+  prompts?: string[];
+  faqs: { question: string; answer: string }[];
+}
+
+const { topic, title, description, intro, prompts, faqs } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const home = new URL("/", url).href;
+const product = new URL("/products/feather-wand/", url).href;
+const jsonLdExtra = [
+  {
+    "@type": "WebPage",
+    "@id": `${url.href}#webpage`,
+    name: title,
+    url: url.href,
+    description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${home}#website` },
+    about: { "@id": `${home}#feather-wand` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: home },
+      { "@type": "ListItem", position: 2, name: "Feather Wand", item: product },
+      { "@type": "ListItem", position: 3, name: topic, item: url.href },
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${url.href}#faq`,
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<JMeterLayout {title} {description} includeProductFaqs={false} {jsonLdExtra}>
+  <main class="px-6 pt-28 md:pt-36 pb-20">
+    <div class="max-w-5xl mx-auto space-y-12 md:space-y-16">
+      <header class="space-y-5">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-400">
+          <a href="/" class="hover:text-white">Home</a> /
+          <a href="/products/feather-wand/" class="hover:text-white">Feather Wand</a> /
+          <span aria-current="page" class="text-slate-200">{topic}</span>
+        </nav>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight">{title}</h1>
+        <p class="max-w-3xl text-lg leading-relaxed text-slate-300">{intro}</p>
+        <a href="#install" class="inline-flex rounded-lg bg-cyan-400 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-300">Install Feather Wand →</a>
+      </header>
+
+      <div class="guide-content space-y-8">
+        <slot />
+      </div>
+
+      {prompts && (
+        <section class="glass-panel rounded-2xl border border-white/10 p-6 space-y-4">
+          <h2 class="text-2xl font-bold text-white">Example prompts</h2>
+          <ul class="space-y-2 text-sm text-slate-300">
+            {prompts.map((prompt) => <li class="rounded-lg bg-black/40 p-3">{prompt}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <section class="space-y-3">
+        <h2 class="text-2xl font-bold text-white mb-4">Frequently asked questions</h2>
+        {faqs.map(({ question, answer }) => (
+          <details class="glass-panel rounded-xl border border-white/10 p-4">
+            <summary class="cursor-pointer font-semibold text-white">{question}</summary>
+            <p class="mt-3 text-slate-300 leading-relaxed">{answer}</p>
+          </details>
+        ))}
+      </section>
+
+      <div id="install" class="scroll-mt-24">
+        <FeatherWandInstall location="bottom" />
+      </div>
+    </div>
+  </main>
+</JMeterLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  .guide-content :global(section) {
+    @apply rounded-2xl border border-white/10 p-5 md:p-6 space-y-4 text-slate-300 leading-relaxed;
+  }
+  .guide-content :global(h2) {
+    @apply text-2xl font-bold text-white tracking-tight;
+  }
+  .guide-content :global(a) {
+    @apply text-cyan-300 underline underline-offset-4 hover:text-cyan-200;
+  }
+  .guide-content :global(ol) {
+    @apply list-decimal pl-6 space-y-2;
+  }
+  .guide-content :global(ul) {
+    @apply list-disc pl-6 space-y-2;
+  }
+  .guide-content :global(code) {
+    @apply text-sm text-cyan-300 break-words;
+  }
+  .guide-content :global(pre) {
+    @apply rounded-lg bg-black/40 p-4 overflow-x-auto;
+  }
+  .guide-content :global(table) {
+    @apply w-full min-w-[32rem] text-left text-sm;
+  }
+  .guide-content :global(th),
+  .guide-content :global(td) {
+    @apply border-b border-white/10 px-3 py-2 align-top;
+  }
+  .guide-content :global(th) {
+    @apply font-semibold text-white;
+  }
+</style>
