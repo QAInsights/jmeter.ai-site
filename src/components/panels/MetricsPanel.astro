@@ -5,72 +5,56 @@ const metrics = [
     name: "TTFT",
     fullName: "Time to First Token",
     definition: "The time between sending your prompt and receiving the very first token. This is the most critical metric for interactive user experience.",
-    icon: "clock",
-    color: "text-jm-accent",
-    bg: "bg-jm-accent/10"
+    icon: "clock"
   },
   {
     id: "ttst",
     name: "TTST",
     fullName: "Time to Second Token",
     definition: "The time gap between the first and second tokens. Measures how quickly the model transitions from processing input to active generation.",
-    icon: "step-forward",
-    color: "text-jm-purple",
-    bg: "bg-jm-purple/10"
+    icon: "step-forward"
   },
   {
     id: "tpot",
     name: "TPOT",
     fullName: "Time Per Output Token",
     definition: "The average time taken to generate each token after the first. This determines how smooth the streaming text appears to the user.",
-    icon: "zap",
-    color: "text-jm-green",
-    bg: "bg-jm-green/10"
+    icon: "zap"
   },
   {
     id: "itl",
     name: "ITL",
     fullName: "Inter-Token Latency",
     definition: "The average delay between consecutive tokens. Focuses on consistency; high variance here causes 'jittery' or stuttering text.",
-    icon: "activity",
-    color: "text-jm-cyan",
-    bg: "bg-jm-cyan/10"
+    icon: "activity"
   },
   {
     id: "e2e",
     name: "E2E",
     fullName: "End-to-End Latency",
     definition: "Total time from request start to final token. Useful for SLAs but hides the breakdown between prefill and decode phases.",
-    icon: "refresh-cw",
-    color: "text-jm-amber",
-    bg: "bg-jm-amber/10"
+    icon: "refresh-cw"
   },
   {
     id: "throughput",
     name: "Throughput",
     fullName: "Token & Request Throughput",
     definition: "The rate of tokens or requests processed per second. Essential for system capacity planning and cost estimation.",
-    icon: "bar-chart",
-    color: "text-jm-blue",
-    bg: "bg-jm-blue/10"
+    icon: "bar-chart"
   },
   {
     id: "goodput",
     name: "Goodput",
     fullName: "SLO-Meeting Throughput",
     definition: "The number of requests per second that actually meet your defined performance SLOs. The 'honest' measure of user experience.",
-    icon: "award",
-    color: "text-jm-red",
-    bg: "bg-jm-red/10"
+    icon: "award"
   },
   {
     id: "queue",
     name: "Queue Time",
     fullName: "Request Wait Time",
     definition: "Time spent waiting in the inference server's queue before processing begins. Spikes under high concurrency load.",
-    icon: "list",
-    color: "text-jm-text-muted",
-    bg: "bg-jm-surface-alt"
+    icon: "list"
   }
 ];
 
@@ -90,10 +74,10 @@ const icons: Record<string, string> = {
   <!-- Metrics Header -->
   <div class="flex flex-col gap-2">
     <div class="flex items-center gap-2">
-      <span class="text-xs font-bold text-jm-accent uppercase tracking-widest" style="font-family: var(--font-mono);">Reference Guide</span>
+      <span class="text-xs font-bold text-(--accent) uppercase tracking-widest">Reference Guide</span>
     </div>
-    <h3 class="text-2xl font-bold text-jm-text" style="font-family: var(--font-sans);">LLM Performance Metrics</h3>
-    <p class="text-base text-jm-text-dim max-w-2xl leading-relaxed">
+    <h3 class="text-2xl font-bold text-(--ink)">LLM Performance Metrics</h3>
+    <p class="text-base text-(--text) max-w-2xl leading-relaxed">
       A comprehensive guide to the core metrics used to evaluate and benchmark Large Language Model performance. Understanding these is key to delivering high-quality AI experiences.
     </p>
   </div>
@@ -101,10 +85,10 @@ const icons: Record<string, string> = {
   <!-- Metrics Grid -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="LLM Metrics Definitions">
     {metrics.map((m) => (
-      <article class="bg-jm-surface border border-jm-border p-5 rounded-lg hover:border-jm-border-light transition-all group flex gap-4">
-        <div class={`w-12 h-12 rounded-lg ${m.bg} flex items-center justify-center shrink-0`}>
+      <article class="bg-(--panel) border border-(--rule) p-5 rounded-lg hover:border-(--accent) transition-all group flex gap-4">
+        <div class="shrink-0">
           <svg
-            class={`w-6 h-6 ${m.color}`}
+            class="w-6 h-6 text-(--accent)" aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -116,10 +100,10 @@ const icons: Record<string, string> = {
         </div>
         <div class="flex flex-col gap-1.5">
           <div class="flex items-center gap-2">
-            <h4 class="text-base font-bold text-jm-text" style="font-family: var(--font-sans);">{m.name}</h4>
-            <span class="text-[11px] text-jm-text-muted font-medium uppercase tracking-wider ml-1" style="font-family: var(--font-mono);">{m.fullName}</span>
+            <h4 class="text-base font-bold text-(--ink)">{m.name}</h4>
+            <span class="text-[11px] text-(--muted) font-medium uppercase tracking-wider ml-1">{m.fullName}</span>
           </div>
-          <p class="text-sm text-jm-text-dim leading-relaxed">
+          <p class="text-sm text-(--text) leading-relaxed">
             {m.definition}
           </p>
         </div>
@@ -128,22 +112,22 @@ const icons: Record<string, string> = {
   </section>
 
   <!-- Quick Reference Table -->
-  <div class="bg-jm-surface border border-jm-border rounded-lg overflow-hidden mt-8">
-    <div class="px-6 py-4 border-b border-jm-border bg-jm-surface-alt">
-      <h4 class="text-xs font-bold text-jm-text tracking-widest uppercase" style="font-family: var(--font-mono);">Optimizing for Use Cases</h4>
+  <div class="bg-(--panel) border border-(--rule) rounded-lg overflow-hidden mt-8">
+    <div class="px-6 py-4 border-b border-(--rule) bg-(--panel)">
+      <h4 class="text-xs font-bold text-(--ink) tracking-widest uppercase">Optimizing for Use Cases</h4>
     </div>
     <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-accent uppercase" style="font-family: var(--font-sans);">Chatbots</h5>
-        <p class="text-sm text-jm-text-dim leading-relaxed">Prioritize <span class="text-jm-text font-semibold">TTFT</span> for perceived speed. Users care most about how quickly the first word appears.</p>
+        <h5 class="text-sm font-bold text-(--accent) uppercase">Chatbots</h5>
+        <p class="text-sm text-(--text) leading-relaxed">Prioritize <span class="text-(--ink) font-semibold">TTFT</span> for perceived speed. Users care most about how quickly the first word appears.</p>
       </div>
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-purple uppercase" style="font-family: var(--font-sans);">Batch Jobs</h5>
-        <p class="text-sm text-jm-text-dim leading-relaxed">Focus on <span class="text-jm-text font-semibold">Throughput</span> and <span class="text-jm-text font-semibold">E2E Latency</span>. Cost per token is usually the primary constraint here.</p>
+        <h5 class="text-sm font-bold text-(--accent) uppercase">Batch Jobs</h5>
+        <p class="text-sm text-(--text) leading-relaxed">Focus on <span class="text-(--ink) font-semibold">Throughput</span> and <span class="text-(--ink) font-semibold">E2E Latency</span>. Cost per token is usually the primary constraint here.</p>
       </div>
       <div class="space-y-3">
-        <h5 class="text-sm font-bold text-jm-green uppercase" style="font-family: var(--font-sans);">Code Gen</h5>
-        <p class="text-sm text-jm-text-dim leading-relaxed">Prioritize <span class="text-jm-text font-semibold">ITL Consistency</span>. Stuttering generation is highly disruptive during active coding tasks.</p>
+        <h5 class="text-sm font-bold text-(--accent) uppercase">Code Gen</h5>
+        <p class="text-sm text-(--text) leading-relaxed">Prioritize <span class="text-(--ink) font-semibold">ITL Consistency</span>. Stuttering generation is highly disruptive during active coding tasks.</p>
       </div>
     </div>
   </div>

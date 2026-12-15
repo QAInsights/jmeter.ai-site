@@ -92,18 +92,6 @@
   --font-display: var(--font-sans);
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--color-graph-bg);
-}
-
-body {
-  margin: 0;
-  background-color: var(--color-graph-bg);
-  color: #e2e8f0;
-  font-family: var(--font-sans);
-}
-
 /* ===== Graphify surfaces ===== */
 .glass-panel {
   background: rgba(18, 21, 30, 0.7);
@@ -171,8 +159,8 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--page) !important;
-  color: var(--text) !important;
+  background-color: var(--page);
+  color: var(--text);
   font-family: var(--font-sans);
 }
 
@@ -180,28 +168,6 @@ body {
   background: var(--action);
   color: var(--on-action);
 }
-
-/* Horizon theme adaptation for existing Tailwind utility classes. */
-.bg-graph-bg, .bg-\[\#090a0f\]\/25, .bg-\[\#090a0f\]\/95 { background-color: var(--page) !important; }
-.bg-black\/60, .bg-black\/50, .bg-black\/40, .bg-black\/30 { background-color: var(--panel) !important; }
-.bg-white\/5, .bg-white\/10 { background-color: var(--panel) !important; }
-.glass-panel { background: var(--panel); border-color: var(--rule) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.glass-panel-hover:hover { border-color: var(--accent) !important; }
-.text-white { color: var(--ink) !important; }
-.text-slate-950 { color: var(--on-action) !important; }
-.text-slate-200, .text-slate-300 { color: var(--text) !important; }
-.text-slate-400, .text-slate-500, .text-slate-600 { color: var(--muted) !important; }
-.text-cyan-200, .text-cyan-300, .text-cyan-400 { color: var(--accent) !important; }
-.border-white\/5, .border-white\/10, .border-white\/15, .border-cyan-400\/20, .border-cyan-500\/30 { border-color: var(--rule) !important; }
-.hover\:bg-white\/10:hover, .hover\:bg-white\/15:hover { background-color: var(--rule) !important; }
-.hover\:text-white:hover { color: var(--ink) !important; }
-.bg-cyan-400, .bg-cyan-500 { background-color: var(--action) !important; }
-.hover\:bg-cyan-300:hover, .hover\:from-cyan-400:hover { background-color: var(--hover) !important; }
-.from-cyan-500, .to-blue-600 { --tw-gradient-from: var(--action) !important; --tw-gradient-to: var(--action) !important; background-color: var(--action) !important; }
-.text-orange-300 { color: #fca3a4 !important; }
-.border-orange-400\/20 { border-color: #fca3a466 !important; }
-.bg-orange-400\/10 { background-color: #fca3a422 !important; }
-.gradient-text { background: none; -webkit-text-fill-color: currentColor; color: var(--accent) !important; }
 
 /* ===== Scrollbar ===== */
 html {

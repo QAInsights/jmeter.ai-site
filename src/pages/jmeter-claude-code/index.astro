@@ -23,7 +23,7 @@ const claudeMcpCommand = 'claude mcp add --transport http feather-wand http://12
   {faqs}
   {prompts}
 >
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Connect Anthropic Claude to Chat and Agent Mode</h2>
     <ol>
       <li>In JMeter, open <strong>Run → AI → Connect a provider</strong> (or open provider setup from the <strong>⋯</strong> menu).</li>
@@ -32,12 +32,12 @@ const claudeMcpCommand = 'claude mcp add --transport http feather-wand http://12
     </ol>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Run Claude Code in JMeter’s embedded terminal</h2>
     <p>Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> on your PATH before starting JMeter. Open <strong>Run → AI CLI Terminal</strong>, select Claude Code in the dropdown, and complete Claude Code sign-in if prompted. The terminal receives context about the open JMX.</p>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Connect Claude Code to the live JMeter plan</h2>
     <ol>
       <li>In JMeter choose <strong>Run → Feather Wand MCP Server → Start server</strong>.</li>
@@ -47,7 +47,7 @@ const claudeMcpCommand = 'claude mcp add --transport http feather-wand http://12
     <p>Keep JMeter and the server open. Start Claude Code and check <code>/mcp</code> for the connection. See the <a href="/jmeter-mcp-server/">JMeter MCP guide</a> for other clients and the standalone server.</p>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Add performance testing guidance with perf-skills</h2>
     <p>Install the <a href="/products/perf-skills/">perf-skills</a> Claude Code plugin to add JMeter scripting, workload design, and results analysis guidance. In Claude Code run:</p>
     <pre><code>{"/plugin marketplace add QAInsights/perf-skills\n/plugin install perf@qainsights\n/reload-plugins"}</code></pre>

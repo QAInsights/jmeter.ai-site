@@ -36,22 +36,22 @@ const formulas: Record<string, string> = {
 const js = formulas[calc.id];
 ---
 
-<div class="bg-jm-surface border border-jm-border rounded-lg p-5" data-calc={calc.id}>
-  <h4 class="text-base font-bold text-jm-text mb-2 flex items-center gap-2" style="font-family: var(--font-sans);">
+<div class="bg-(--panel) border border-(--rule) rounded-lg p-5" data-calc={calc.id}>
+  <h4 class="text-base font-bold text-(--ink) mb-2 flex items-center gap-2">
     <span>{calc.emoji}</span> {calc.name}
   </h4>
-  <p class="text-xs text-jm-text-dim mb-4" style="font-family: var(--font-mono);">{calc.tagline}</p>
+  <p class="text-xs text-(--text) mb-4">{calc.tagline}</p>
   <div class="space-y-3">
     {calc.fields.map((f) => (
       <div>
-        <label class="block text-xs text-jm-text-muted mb-1" style="font-family: var(--font-mono);" for={`calc-${calc.id}-${f.id}`}>{f.label}</label>
-        <input type="number" id={`calc-${calc.id}-${f.id}`} value={f.value} min={f.min} max={f.max} step={f.step} class={calcInputClass} style="font-family: var(--font-mono);" />
+        <label class="block text-xs text-(--muted) mb-1" for={`calc-${calc.id}-${f.id}`}>{f.label}</label>
+        <input type="number" id={`calc-${calc.id}-${f.id}`} value={f.value} min={f.min} max={f.max} step={f.step} class={calcInputClass} />
       </div>
     ))}
-    <div class="pt-3 border-t border-jm-border">
-      <p class="text-sm font-semibold" style="font-family: var(--font-mono); color: #ff6b6b;">
+    <div class="pt-3 border-t border-(--rule)">
+      <p class="text-sm font-semibold" style="color: var(--accent);">
         {calc.resultTemplate.split("{result}")[0]}
-        <span id={`calc-${calc.id}-result`}></span>
+        <code id={`calc-${calc.id}-result`}></code>
         {calc.resultTemplate.split("{result}")[1]}
       </p>
     </div>

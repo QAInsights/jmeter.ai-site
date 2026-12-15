@@ -22,7 +22,7 @@ const prompts = [
   {faqs}
   {prompts}
 >
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Connect OpenAI or ChatGPT</h2>
     <ol>
       <li>Open <strong>Run → AI</strong> in JMeter and select <strong>Connect a provider</strong> (also available from the <strong>⋯</strong> menu).</li>
@@ -32,7 +32,7 @@ const prompts = [
     </ol>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Open the Codex terminal inside JMeter</h2>
     <p>Install <a href="https://github.com/openai/codex">Codex CLI</a> on your PATH, then enable it with <code>jmeter.ai.terminal.codex.enabled=true</code> in <code>bin/user.properties</code> and restart JMeter. Open <strong>Run → AI CLI Terminal</strong> and choose Codex in the dropdown.</p>
     <p>The terminal receives context about the open JMX. It is separate from Feather Wand Chat. To give Codex tools for the live GUI plan, connect it to <a href="/jmeter-mcp-server/">Feather Wand’s MCP server</a>.</p>

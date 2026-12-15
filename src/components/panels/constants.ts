@@ -30,4 +30,4 @@ export const disclaimerText: Record<string, string> = {
 
 // Shared Tailwind class for all calculator number inputs
 export const calcInputClass =
-  "w-full bg-jm-bg border border-jm-border rounded px-3 py-2 text-sm text-jm-text focus:outline-none focus:border-jm-border-light";
+  "w-full bg-(--page) border border-(--rule) rounded px-3 py-2 text-sm text-(--ink) focus:outline-none focus:border-(--accent)";

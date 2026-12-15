@@ -21,7 +21,7 @@ const prompts = [
   {faqs}
   {prompts}
 >
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Connect Ollama to JMeter</h2>
     <ol>
       <li>Install <a href="https://ollama.com/">Ollama</a> and download a local model, for example <code>ollama pull llama3.2</code>.</li>
@@ -31,7 +31,7 @@ const prompts = [
     </ol>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Pick a local model that fits your machine</h2>
     <ul>
       <li><code>llama3.2</code>: Start here for a smaller model to explain JMeter settings and summarize context.</li>
@@ -40,7 +40,7 @@ const prompts = [
     <p>Ollama is chat-only in Feather Wand. To let an assistant apply edits through tool calls, connect a supported Agent Mode provider or use the <a href="/jmeter-mcp-server/">JMeter MCP server</a> with a compatible client.</p>
   </section>
 
-  <section class="glass-panel">
+  <section class="bg-(--panel) border border-(--rule)">
     <h2>Keep inference offline</h2>
     <p>Pull the model while connected, then use a local model tag and keep the Ollama endpoint on loopback. A remote endpoint or cloud model is not the same privacy setup.</p>
     <p>For an offline-only setup, disable the hosted Free provider and anonymous plugin telemetry by adding <code>jmeter.ai.starter.enabled=false</code> and <code>jmeter.ai.telemetry.enabled=false</code> to <code>bin/user.properties</code>, then restart JMeter. Your JMeter samplers still connect to whatever targets the plan defines.</p>

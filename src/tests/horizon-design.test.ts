@@ -85,4 +85,43 @@ describe("Horizon web design", () => {
     expect(hero).toContain("Spike");
     expect(hero).not.toContain("CreationHeroAnimation");
   });
+
+  it.each([
+    "src/pages/products/[id].astro",
+    "src/pages/feather-wand-free/index.astro",
+    "src/pages/products/feather-wand/changelog.astro",
+    "src/components/panels/FeaturesPanel.astro",
+    "src/components/panels/CalculatorsPanel.astro",
+    "src/components/panels/PlaylistPanel.astro",
+    "src/styles/legacy-panels.css",
+  ])("does not reintroduce gradient banners or dividers in %s", (path) => {
+    expect(read(path)).not.toMatch(/gradient-to-|(?:linear|radial)-gradient\(|product-name-gradient|gradientShift/);
+  });
+
+  it("uses readable semantic colors for product taglines, FAQs, and calculator widgets", () => {
+    const product = read("src/pages/products/[id].astro");
+    const free = read("src/pages/feather-wand-free/index.astro");
+    const widget = read("src/components/CalculatorWidget.astro");
+    expect(product).not.toMatch(/product\.color(?:Rgb)?|#00e5ff/i);
+    expect(product).toMatch(/<p [^>]*var\(--accent\)[^>]*>\{product\.tagline\}/);
+    for (const page of [product, free]) {
+      expect(page).toMatch(/<details class="[^"]*bg-\(--panel\)[^"]*border-\(--rule\)[^"]*">\s*<summary class="[^"]*text-\(--ink\)[^"]*">\s*\{faq\.question\}/);
+    }
+    expect(widget).toMatch(/<div class="[^"]*bg-\(--panel\)[^"]*border-\(--rule\)[^"]*" data-calc=/);
+    expect(widget).not.toMatch(/#111827|#ff6b6b|bg-jm-/i);
+
+    const css = read("src/styles/global.css");
+    const luminance = (hex: string) => [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+      const srgb = parseInt(hex.slice(i * 2, i * 2 + 2), 16) / 255;
+      return sum + weight * (srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4);
+    }, 0);
+    for (const theme of ["light", "dark"]) {
+      const color = (role: string) => luminance(css.match(new RegExp(`--horizon-${role}-${theme}: #([a-f0-9]{6});`))![1]);
+      for (const [foreground, background] of [["accent", "page"], ["ink", "panel"], ["text", "panel"], ["muted", "panel"], ["accent", "panel"]]) {
+        const fg = color(foreground);
+        const bg = color(background);
+        expect((Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05), `${theme} ${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
 });

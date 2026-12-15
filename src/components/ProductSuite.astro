@@ -9,10 +9,10 @@ const typeFor = (id: string) => {
 };
 ---
 
-<section id="products" class="border-b border-white/10 py-16 md:py-20">
+<section id="products" class="border-b border-(--rule) py-16 md:py-20">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[29%_1fr] lg:gap-16">
     <div>
-      <h2 class="text-3xl font-bold tracking-tight text-white md:text-5xl">Plugins and tools</h2>
+      <h2 class="text-3xl font-bold tracking-tight text-(--ink) md:text-5xl">Plugins and tools</h2>
       <div class="mt-6 flex flex-wrap gap-5 lg:flex-col lg:gap-0" role="group" aria-label="Product type">
         {categories.map((category, index) => (
           <button type="button" data-product-filter={category} aria-pressed={index === 0 ? "true" : "false"} class="product-filter">
@@ -32,12 +32,12 @@ const typeFor = (id: string) => {
             data-product-card={product.id}
             data-product-type={type}
             data-external={String(isExternal)}
-            class="product-row group grid gap-2 border-b border-white/10 py-5 first:pt-1 last:border-0 last:pb-0 md:grid-cols-[26%_1fr_20px] md:gap-6"
+            class="product-row group grid gap-2 border-b border-(--rule) py-5 first:pt-1 last:border-0 last:pb-0 md:grid-cols-[26%_1fr_20px] md:gap-6"
             {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            <strong class="text-lg tracking-tight text-white group-hover:underline group-hover:underline-offset-4">{product.name}</strong>
-            <span class="text-slate-300">{product.tagline}</span>
-            <span aria-hidden="true" class="hidden text-white md:block">→</span>
+            <strong class="text-lg tracking-tight text-(--ink) group-hover:underline group-hover:underline-offset-4">{product.name}</strong>
+            <span class="text-(--text)">{product.tagline}</span>
+            <span aria-hidden="true" class="hidden text-(--ink) md:block">→</span>
           </a>
         );
       })}
