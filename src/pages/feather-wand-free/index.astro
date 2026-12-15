@@ -1,6 +1,8 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
 
+const oneCmdNix = "curl -fsSL https://jmeter.ai/install.sh | sh";
+const oneCmdWin = "irm https://jmeter.ai/install.ps1 | iex";
 const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
 const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 
@@ -185,14 +187,32 @@ const jsonLdExtra = [
 
         <div class="glass-panel rounded-2xl border border-white/10 p-5 md:p-6 space-y-4">
           <div class="flex items-center justify-between gap-4">
-            <h3 class="text-lg font-bold text-white">CLI install</h3>
+            <h3 class="text-lg font-bold text-white">One-command install</h3>
+            <span class="text-[10px] font-mono tracking-widest text-cyan-400 uppercase">No Plugins Manager</span>
+          </div>
+          <p class="text-xs text-slate-400">Detects JMETER_HOME, checks Java 17+, and downloads the latest verified JAR into <code class="text-slate-300">lib/ext/</code>.</p>
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
+              <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">macOS / Linux</span>
+              <code class="text-xs sm:text-sm text-cyan-300 break-all flex-1">{oneCmdNix}</code>
+              <button type="button" data-fw-copy={oneCmdNix} data-copy-method="one_command_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono">Copy</button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+              <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">PowerShell</span>
+              <code class="text-xs sm:text-sm text-slate-200 break-all flex-1">{oneCmdWin}</code>
+              <button type="button" data-fw-copy={oneCmdWin} data-copy-method="one_command_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono">Copy</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pt-2 border-t border-white/10">
+            <h4 class="text-sm font-semibold text-slate-200">Plugins Manager CLI</h4>
             <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">CI friendly</span>
           </div>
           <div class="space-y-2">
-            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-cyan-500/25 px-3.5 py-2.5">
-              <span class="text-[11px] font-mono text-cyan-400 shrink-0 uppercase">Windows</span>
-              <code class="text-xs sm:text-sm text-cyan-300 break-all flex-1">{commandWin}</code>
-              <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 text-xs font-mono">Copy</button>
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+              <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">Windows</span>
+              <code class="text-xs sm:text-sm text-slate-200 break-all flex-1">{commandWin}</code>
+              <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 text-xs font-mono">Copy</button>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
               <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase">macOS / Linux</span>

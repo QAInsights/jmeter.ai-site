@@ -46,6 +46,7 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   Antigravity, Grok CLI), context-aware @commands (@this, @testplan, @optimize, @lint, @wrap,
   @code, @usage), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
+  One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
   Latest release: v4.0.6 (December 13, 2026) adds a Sessions sidebar, a guided first run, smoke run
   cards in chat, agent plan review before apply, a message queue, a pop-out panel, and a command
   palette.
