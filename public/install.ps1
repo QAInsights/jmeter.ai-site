@@ -44,7 +44,18 @@ function Install-FeatherWand {
         throw "Java 17 or newer is required, but 'java' was not found on PATH or in JAVA_HOME. Install Java 17+ from https://adoptium.net/ and re-run."
     }
 
-    $javaOutput = (& $javaBin -version 2>&1) -join "`n"
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $javaLines = & $javaBin -version 2>&1
+        $javaExitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    if ($javaExitCode -ne 0) {
+        throw "Failed to run '$javaBin -version' (exit code $javaExitCode)."
+    }
+    $javaOutput = ($javaLines | ForEach-Object { $_.ToString() }) -join "`n"
     if ($javaOutput -notmatch 'version\s+"([^"]+)"') {
         throw "Could not parse Java version from '$javaBin -version':`n$javaOutput"
     }
