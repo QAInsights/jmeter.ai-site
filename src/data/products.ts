@@ -241,6 +241,11 @@ export const products: Product[] = [
         code: "# JMeter → Options → Plugins Manager → Available Plugins\n# Search \"Feather Wand\" → Apply Changes and Restart JMeter",
       },
       {
+        title: "One-Command Installer (No Plugins Manager)",
+        description: "Detects JMETER_HOME, checks Java 17+, downloads the latest verified JAR into lib/ext/, and prints the launch command.",
+        code: "# macOS / Linux\ncurl -fsSL https://jmeter.ai/install.sh | sh\n\n# Windows PowerShell\nirm https://jmeter.ai/install.ps1 | iex",
+      },
+      {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
         code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent\n\n# Windows\nbin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent",
@@ -1618,6 +1623,22 @@ export const installMethods: InstallMethod[] = [
       {
         title: "Search & install",
         code: '# Search "Feather Wand" → Apply Changes and Restart JMeter',
+      },
+      openFeatherWand,
+    ],
+  },
+  {
+    id: "one-command",
+    label: "One-Command",
+    description: "No Plugins Manager? Detect JMETER_HOME, check Java 17+, and install the latest verified JAR in one command.",
+    blocks: [
+      {
+        title: "macOS / Linux",
+        code: "curl -fsSL https://jmeter.ai/install.sh | sh",
+      },
+      {
+        title: "Windows PowerShell",
+        code: "irm https://jmeter.ai/install.ps1 | iex",
       },
       openFeatherWand,
     ],
