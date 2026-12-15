@@ -41,7 +41,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
           <path
             d={`M 210 ${p.y + 24} C 300 ${p.y + 24} 310 220 395 220`}
             fill="none"
-            stroke={p.dot}
+            stroke="var(--accent)"
             stroke-opacity="0.5"
             stroke-width="1.5"
             class="graph-edge"
@@ -53,7 +53,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
       <path
         d="M 565 220 C 650 220 660 64 750 64"
         fill="none"
-        stroke="#34d399"
+        stroke="var(--accent)"
         stroke-opacity="0.6"
         stroke-width="1.5"
         class="graph-edge"
@@ -64,7 +64,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
           <path
             d={`M 840 ${node.y + 48} V ${jmeterTree[i + 1].y}`}
             fill="none"
-            stroke="#475569"
+            stroke="var(--control)"
             stroke-width="1.5"
             class="graph-edge"
           />
@@ -81,14 +81,14 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
               width="170"
               height="48"
               rx="10"
-              fill="#12151e"
-              stroke="rgba(255,255,255,0.12)"
+              fill="var(--page)"
+              stroke="var(--rule)"
             />
             <circle cx="60" cy={p.y + 24} r="4" fill={p.dot} />
-            <text x="74" y={p.y + 21} fill="#e2e8f0" font-size="12" font-weight="600">
+            <text x="74" y={p.y + 21} fill="var(--text)" font-size="12" font-weight="600">
               {p.name}
             </text>
-            <text x="74" y={p.y + 37} fill="#64748b" font-size="10">
+            <text x="74" y={p.y + 37} fill="var(--muted)" font-size="10">
               {p.sub}
             </text>
           </g>
@@ -96,15 +96,15 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
       }
 
       <!-- Feather Wand router node -->
-      <g style="filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.35))">
-        <rect x="395" y="170" width="170" height="100" rx="14" fill="#12151e" stroke="#10b981" stroke-opacity="0.6" />
-        <text x="480" y="210" fill="#34d399" font-size="15" font-weight="700" text-anchor="middle">
+      <g style="">
+        <rect x="395" y="170" width="170" height="100" rx="14" fill="var(--page)" stroke="var(--action)" stroke-opacity="0.6" />
+        <text x="480" y="210" fill="var(--ink)" font-size="15" font-weight="700" text-anchor="middle">
           Feather Wand
         </text>
-        <text x="480" y="230" fill="#94a3b8" font-size="11" text-anchor="middle">
+        <text x="480" y="230" fill="var(--muted)" font-size="11" text-anchor="middle">
           AI Agent · 21 Tools
         </text>
-        <text x="480" y="250" fill="#64748b" font-size="10" text-anchor="middle">
+        <text x="480" y="250" fill="var(--muted)" font-size="10" text-anchor="middle">
           inside Apache JMeter
         </text>
       </g>
@@ -119,13 +119,13 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
               width="180"
               height="48"
               rx="10"
-              fill="#12151e"
+              fill="var(--page)"
               stroke={i === 0 ? "rgba(0,242,254,0.5)" : "rgba(255,255,255,0.12)"}
             />
             <text x="766" y={node.y + 21} fill={i === 0 ? "#00f2fe" : "#e2e8f0"} font-size="12" font-weight="600">
               {node.name}
             </text>
-            <text x="766" y={node.y + 37} fill="#64748b" font-size="10">
+            <text x="766" y={node.y + 37} fill="var(--muted)" font-size="10">
               {node.sub}
             </text>
           </g>

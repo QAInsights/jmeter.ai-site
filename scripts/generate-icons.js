@@ -7,112 +7,41 @@ const outputDirectory = path.join(process.cwd(), 'public');
 function drawIcon(size, { maskable = false } = {}) {
   const canvas = createCanvas(size, size);
   const ctx = canvas.getContext('2d');
-  const background = '#0a0e1a';
-  const accentStart = '#00e5ff';
-  const accentEnd = '#3d8bfd';
-  const magenta = '#d500f9';
-  const safeAreaInset = maskable ? size * 0.08 : size * 0.04;
-  const contentSize = size - safeAreaInset * 2;
-  const radius = size * 0.2;
+  const inset = maskable ? size * 0.1 : 0;
+  const radius = size * 0.22;
 
-  const bgGradient = ctx.createLinearGradient(0, 0, size, size);
-  bgGradient.addColorStop(0, '#0a0e1a');
-  bgGradient.addColorStop(0.65, '#111827');
-  bgGradient.addColorStop(1, '#0c4a6e');
-
-  ctx.fillStyle = background;
+  ctx.fillStyle = '#02102f';
   ctx.fillRect(0, 0, size, size);
-
   ctx.beginPath();
-  ctx.roundRect(safeAreaInset, safeAreaInset, contentSize, contentSize, radius);
-  ctx.fillStyle = bgGradient;
+  ctx.roundRect(inset, inset, size - inset * 2, size - inset * 2, radius);
+  ctx.fillStyle = '#0a1845';
   ctx.fill();
 
+  const scale = (size * (maskable ? 0.64 : 0.78)) / 32;
+  const x = size * (maskable ? 0.18 : 0.11);
+  const y = size * (maskable ? 0.18 : 0.11);
   ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#fdd2c7';
   ctx.beginPath();
-  ctx.roundRect(safeAreaInset, safeAreaInset, contentSize, contentSize, radius);
-  ctx.clip();
-
-  const glow = ctx.createRadialGradient(size * 0.78, size * 0.2, 0, size * 0.78, size * 0.2, size * 0.5);
-  glow.addColorStop(0, 'rgba(0, 229, 255, 0.24)');
-  glow.addColorStop(1, 'rgba(0, 229, 255, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, size, size);
-
-  ctx.strokeStyle = 'rgba(61, 139, 253, 0.14)';
-  ctx.lineWidth = Math.max(1, size * 0.006);
-  const gridStep = size * 0.125;
-  for (let x = safeAreaInset; x <= safeAreaInset + contentSize; x += gridStep) {
-    ctx.beginPath();
-    ctx.moveTo(x, safeAreaInset);
-    ctx.lineTo(x, safeAreaInset + contentSize);
-    ctx.stroke();
-  }
-  for (let y = safeAreaInset; y <= safeAreaInset + contentSize; y += gridStep) {
-    ctx.beginPath();
-    ctx.moveTo(safeAreaInset, y);
-    ctx.lineTo(safeAreaInset + contentSize, y);
-    ctx.stroke();
-  }
-
-  const barWidth = size * 0.08;
-  const barRadius = barWidth / 2;
-  const barPositions = [
-    { x: size * 0.25, y: size * 0.55, height: size * 0.19, alpha: 0.24 },
-    { x: size * 0.4, y: size * 0.46, height: size * 0.28, alpha: 0.18 },
-    { x: size * 0.55, y: size * 0.32, height: size * 0.42, alpha: 0.14 }
-  ];
-
-  barPositions.forEach((bar) => {
-    ctx.fillStyle = `rgba(0, 229, 255, ${bar.alpha})`;
-    ctx.beginPath();
-    ctx.roundRect(bar.x, bar.y, barWidth, bar.height, barRadius);
-    ctx.fill();
-  });
-
-  const lineGradient = ctx.createLinearGradient(size * 0.18, size * 0.68, size * 0.82, size * 0.36);
-  lineGradient.addColorStop(0, accentStart);
-  lineGradient.addColorStop(1, accentEnd);
-
-  ctx.strokeStyle = lineGradient;
-  ctx.lineWidth = Math.max(2, size * 0.06);
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(size * 0.18, size * 0.66);
-  ctx.lineTo(size * 0.34, size * 0.53);
-  ctx.lineTo(size * 0.47, size * 0.58);
-  ctx.lineTo(size * 0.64, size * 0.37);
-  ctx.lineTo(size * 0.81, size * 0.45);
-  ctx.stroke();
-
-  const nodes = [
-    { x: size * 0.34, y: size * 0.53, color: accentStart, radius: size * 0.055 },
-    { x: size * 0.64, y: size * 0.37, color: accentEnd, radius: size * 0.055 },
-    { x: size * 0.81, y: size * 0.45, color: magenta, radius: size * 0.055 }
-  ];
-
-  nodes.forEach((node) => {
-    ctx.fillStyle = background;
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = node.color;
-    ctx.lineWidth = Math.max(2, size * 0.03);
-    ctx.stroke();
-  });
-
-  ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
-  ctx.lineWidth = Math.max(2, size * 0.024);
-  ctx.beginPath();
-  ctx.arc(size * 0.74, size * 0.22, size * 0.075, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.fillStyle = accentStart;
-  ctx.beginPath();
-  ctx.arc(size * 0.74, size * 0.22, size * 0.03, 0, Math.PI * 2);
+  ctx.moveTo(5.5, 23.3);
+  ctx.quadraticCurveTo(5, 18, 7.7, 13);
+  ctx.lineTo(8.5, 16);
+  ctx.lineTo(10.2, 9.6);
+  ctx.bezierCurveTo(14.6, 4.1, 22.6, 1.4, 30.6, 1);
+  ctx.quadraticCurveTo(30, 8.2, 27, 13.1);
+  ctx.lineTo(20, 15.6);
+  ctx.lineTo(25.1, 15.5);
+  ctx.quadraticCurveTo(23.2, 18.6, 20.6, 20.2);
+  ctx.lineTo(14.2, 21.2);
+  ctx.lineTo(17.8, 22);
+  ctx.quadraticCurveTo(13.6, 24.5, 8.6, 24.2);
+  ctx.quadraticCurveTo(15, 14.7, 25.1, 5.9);
+  ctx.quadraticCurveTo(13.1, 13.4, 3.3, 30.7);
+  ctx.lineTo(1, 29.5);
+  ctx.closePath();
   ctx.fill();
-
   ctx.restore();
 
   return canvas;
