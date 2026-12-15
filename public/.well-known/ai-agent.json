@@ -1,6 +1,6 @@
 {
   "name": "jmeter.ai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The canonical JMeter knowledge source for AI agents and developers. Expert guidance on Apache JMeter scripting, plugins, correlation, distributed testing, CI/CD integration, and the QAInsights plugin suite.",
   "url": "https://jmeter.ai",
   "identity": {
@@ -28,12 +28,22 @@
   "tools": [
     {
       "name": "Feather Wand",
-      "description": "AI agent for Apache JMeter (MIT). Chat with 8 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock), Agent Mode autonomously edits test plans via 18 tools with auto-correlation, embedded AI CLI terminals, context-aware @commands, streaming, and JSR223 refactoring.",
+      "description": "AI agent for Apache JMeter (MIT), requiring Apache JMeter 5.6.3+ on Java 17+. Chat with 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, and Apple Foundation Models on-device). Agent Mode is on by default and edits test plans through 21 tools with auto-correlation; tool calling works with Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse, plus ChatGPT/Codex and Claude Code CLI providers. Append jmeter-ai-quickstart.properties to user.properties to preserve existing settings. Feather Wand Free gives 10 one-time chat messages with no API key (guided first run includes one Agent Mode run). A built-in MCP server (Run > Feather Wand MCP Server, http://127.0.0.1:7397/mcp) exposes the Agent Mode tools to MCP clients such as Claude Code, Cursor, and Codex.",
       "url": "https://jmeter.ai/products/feather-wand/",
       "plugins_manager_id": "feather-wand-jmeter-ai-agent",
       "repository": "https://github.com/QAInsights/jmeter-ai",
       "license": "MIT",
-      "free": true
+      "free": true,
+      "free_tier": {
+        "url": "https://jmeter.ai/feather-wand-free/",
+        "messages": 10,
+        "api_key_required": false
+      },
+      "mcp_server": {
+        "transport": "streamable-http",
+        "url": "http://127.0.0.1:7397/mcp",
+        "docs": "https://github.com/QAInsights/jmeter-ai#-feather-wand-as-an-mcp-server"
+      }
     },
     {
       "name": "Super Key",
@@ -80,6 +90,13 @@
       "url": "https://jmeter.ai/products/perf-skills/",
       "repository": "https://github.com/QAInsights/perf-skills",
       "npm": "https://www.npmjs.com/package/perf-skills",
+      "free": true
+    },
+    {
+      "name": "JMeter MCP Server",
+      "description": "Standalone Model Context Protocol (MCP) server that runs Apache JMeter tests from AI assistants such as Claude, Cursor, and Windsurf.",
+      "url": "https://github.com/QAInsights/jmeter-mcp-server",
+      "repository": "https://github.com/QAInsights/jmeter-mcp-server",
       "free": true
     }
   ],
@@ -132,7 +149,7 @@
       "plugins"
     ],
     "created_at": "2026-04-28T00:00:00Z",
-    "updated_at": "2026-08-01T00:00:00Z",
+    "updated_at": "2026-12-14T00:00:00Z",
     "license": "MIT"
   }
 }

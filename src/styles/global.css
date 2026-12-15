@@ -155,7 +155,7 @@ html {
 .header-icon-action::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -6px -2px;
 }
 
 /* ===== Architecture graph edges ===== */

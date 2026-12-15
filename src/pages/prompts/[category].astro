@@ -1,5 +1,6 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import FeatherWandCallout from "../../components/FeatherWandCallout.astro";
 import { promptCategories } from "../../data/prompts";
 import type { PromptCategory } from "../../data/prompts";
 import { siteConfig } from "../../data/products";
@@ -25,6 +26,16 @@ const description = isJMeterScripts
   ? `${category.prompts.length} copy-ready prompts for Apache JMeter test plans and JMX scripts. Try Feather Wand Free inside JMeter with 10 messages and no API key.`
   : `${category.prompts.length} copy-ready AI prompts for ${category.label.toLowerCase()} in JMeter, k6, and Gatling. Part of the JMeter.AI LLM Hub.`;
 const pageUrl = `${siteConfig.url}/prompts/${category.id}/`;
+const calloutTitle = isJMeterScripts ? "Try an AI prompt inside JMeter" : "Run these prompts inside JMeter";
+const calloutBody = isJMeterScripts
+  ? `Use Feather Wand Free for questions about a test plan or JMX script. ${featherWandFreeSummary} Free chat does not edit your test plan.`
+  : `Paste any ${category.label} prompt into Feather Wand Free and ask about the test plan you have open. ${featherWandFreeSummary}${category.id === "workload-design" ? " Feather Wand's built-in Workload Designer applies a workload to your Thread Group without an AI call." : ""}`;
+const calloutPrimary = isJMeterScripts
+  ? { href: featherWandInstallUrl, label: "Install Feather Wand with Plugins Manager →" }
+  : { href: "/feather-wand-free/", label: "Install Feather Wand Free →" };
+const calloutSecondary = isJMeterScripts
+  ? { href: "/feather-wand-free/", label: "About Feather Wand Free →" }
+  : { href: featherWandInstallUrl, label: "Plugins Manager install steps →" };
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -58,13 +69,14 @@ const collectionSchema = {
         <p class="text-slate-400 leading-relaxed">{description}</p>
       </header>
 
-      {isJMeterScripts && (
-        <aside class="glass-panel rounded-xl border border-cyan-500/30 px-5 py-4 space-y-2 text-sm">
-          <h2 class="font-semibold text-white">Try an AI prompt inside JMeter</h2>
-          <p class="text-slate-300">Use Feather Wand Free for questions about a test plan or JMX script. {featherWandFreeSummary} Free chat does not edit your test plan.</p>
-          <a href={featherWandInstallUrl} class="inline-block font-semibold text-cyan-300 hover:underline">Install Feather Wand with Plugins Manager →</a>
-        </aside>
-      )}
+      <FeatherWandCallout
+        location="prompts"
+        context={category.id}
+        title={calloutTitle}
+        body={calloutBody}
+        primary={calloutPrimary}
+        secondary={calloutSecondary}
+      />
 
       <div class="space-y-6">
         {category.prompts.map((prompt) => (
