@@ -299,29 +299,40 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
             Write-Warning "No SHA-256 digest published for $jarName; verified JAR archive header only."
         }
 
-        # 5. Stage new JAR in lib\ext (verifying disk space on the target volume)
-        # before removing older versions and publishing into place, so neither a
-        # disk-full error nor a locked JAR in a running JMeter leaves duplicates
-        # or removes the working plugin.
+        # 5. Stage new JAR in lib\ext, back up older versions via same-dir rename
+        # (which also detects Windows file locks if JMeter is running), publish the
+        # new JAR, and delete backups only after publishing succeeds.
         $destPath = Join-Path $extDir $jarName
         $stagedPath = Join-Path $extDir (".$jarName.tmp." + [System.Guid]::NewGuid().ToString('N'))
+        $backups = @()
         try {
             Copy-Item -LiteralPath $tmpFile -Destination $stagedPath -Force
 
             $oldJars = @(Get-ChildItem -Path $extDir -Filter 'jmeter-agent-*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne $jarName })
             foreach ($old in $oldJars) {
+                $backupPath = Join-Path $extDir (".$($old.Name).bak." + [System.Guid]::NewGuid().ToString('N'))
                 try {
-                    Write-Host "Removing previous version: $($old.Name)"
-                    Remove-Item -LiteralPath $old.FullName -Force
+                    Move-Item -LiteralPath $old.FullName -Destination $backupPath -Force
+                    $backups += [PSCustomObject]@{ Original = $old.FullName; Backup = $backupPath; Name = $old.Name }
                 } catch {
-                    throw "Could not remove previous plugin $($old.Name) (is Apache JMeter currently running?). Close JMeter and re-run the installer."
+                    throw "Could not replace previous plugin $($old.Name) (is Apache JMeter currently running?). Close JMeter and re-run the installer."
                 }
             }
 
             Move-Item -LiteralPath $stagedPath -Destination $destPath -Force
+
+            foreach ($b in $backups) {
+                Write-Host "Removing previous version: $($b.Name)"
+                Remove-Item -LiteralPath $b.Backup -Force -ErrorAction SilentlyContinue
+            }
         } catch {
             if (Test-Path -LiteralPath $stagedPath) {
                 Remove-Item -LiteralPath $stagedPath -Force -ErrorAction SilentlyContinue
+            }
+            foreach ($b in $backups) {
+                if (Test-Path -LiteralPath $b.Backup) {
+                    Move-Item -LiteralPath $b.Backup -Destination $b.Original -Force -ErrorAction SilentlyContinue
+                }
             }
             throw
         }
