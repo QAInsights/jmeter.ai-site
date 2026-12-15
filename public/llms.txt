@@ -160,6 +160,8 @@ contributor, and content creator.
 - **Design Language (H3)**: https://jmeter.ai/design/ (spec: https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md)
 - **Contact Page**: https://jmeter.ai/contact/
 - **Privacy Policy**: https://jmeter.ai/privacy/
+- **Feather Wand Security & Enterprise Approval**: https://jmeter.ai/security/ — deployment
+  and data residency options, admin controls, and a print-friendly InfoSec review checklist.
 - **Author**: NaveenKumar Namachivayam
 - **Website**: https://qainsights.com
 - **GitHub**: https://github.com/QAInsights
