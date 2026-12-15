@@ -195,6 +195,8 @@ check_java() {
     JAVA_BIN="${LAUNCHER_JAVA_HOME}/bin/java"
   elif [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
     JAVA_BIN="${JAVA_HOME}/bin/java"
+  elif [ -n "${JRE_HOME:-}" ] && [ -x "${JRE_HOME}/bin/java" ]; then
+    JAVA_BIN="${JRE_HOME}/bin/java"
   elif command -v java >/dev/null 2>&1; then
     JAVA_BIN=$(command -v java)
   fi
@@ -522,7 +524,7 @@ main() {
   elif [ -x "${DETECTED_JMETER_HOME}/bin/jmeter" ]; then
     info "  \"${DETECTED_JMETER_HOME}/bin/jmeter\""
   else
-    info "  java -jar \"${DETECTED_JMETER_HOME}/bin/ApacheJMeter.jar\""
+    info "  \"${JAVA_BIN}\" -jar \"${DETECTED_JMETER_HOME}/bin/ApacheJMeter.jar\""
   fi
   info ""
   info "Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A (Cmd+Shift+A on macOS), or Run -> AI."

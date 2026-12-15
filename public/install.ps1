@@ -26,52 +26,73 @@ function Install-FeatherWand {
     Write-Host 'Feather Wand (JMeter AI Agent) Installer'
     Write-Host '----------------------------------------'
 
-    # 1. Check Java >= 17
-    $javaBin = $null
-    if ($env:JAVA_HOME) {
-        $candidate = Join-Path $env:JAVA_HOME 'bin\java.exe'
-        if (Test-Path -LiteralPath $candidate) {
-            $javaBin = $candidate
+    # 1. Check Java >= 17 (matching JMeter's jmeter.bat resolution: JM_LAUNCH, PATH, then JAVA_HOME)
+    function Get-JavaVersionInfo {
+        param([string]$Executable)
+        $prevEap = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $lines = & $Executable -version 2>&1
+            $exitCode = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $prevEap
+        }
+        if ($exitCode -ne 0) { return $null }
+        $out = ($lines | ForEach-Object { $_.ToString() }) -join "`n"
+        if ($out -notmatch 'version\s+"([^"]+)"') { return $null }
+        $raw = $Matches[1]
+        if ($raw -match '^1\.(\d+)') {
+            $major = [int]$Matches[1]
+        } elseif ($raw -match '^(\d+)') {
+            $major = [int]$Matches[1]
+        } else {
+            return $null
+        }
+        return [PSCustomObject]@{ Bin = $Executable; Raw = $raw; Major = $major }
+    }
+
+    $javaInfo = $null
+    $needsJmLaunch = $false
+    $fallbackFound = $null
+
+    $candidates = @()
+    if ($env:JM_LAUNCH -and (Test-Path -LiteralPath $env:JM_LAUNCH)) {
+        $candidates += [PSCustomObject]@{ Path = $env:JM_LAUNCH; NeedsLaunchVar = $false }
+    } else {
+        $pathCmd = Get-Command java -ErrorAction SilentlyContinue
+        if ($pathCmd -and $pathCmd.Source) {
+            $candidates += [PSCustomObject]@{ Path = $pathCmd.Source; NeedsLaunchVar = $false }
+        }
+        if ($env:JAVA_HOME) {
+            $homeJava = Join-Path $env:JAVA_HOME 'bin\java.exe'
+            if (Test-Path -LiteralPath $homeJava) {
+                $candidates += [PSCustomObject]@{ Path = $homeJava; NeedsLaunchVar = $true }
+            }
         }
     }
-    if (-not $javaBin) {
-        $cmd = Get-Command java -ErrorAction SilentlyContinue
-        if ($cmd) {
-            $javaBin = $cmd.Source
+
+    foreach ($cand in $candidates) {
+        $parsed = Get-JavaVersionInfo $cand.Path
+        if (-not $parsed) { continue }
+        if ($parsed.Major -ge 17) {
+            $javaInfo = $parsed
+            $needsJmLaunch = $cand.NeedsLaunchVar
+            break
+        }
+        if (-not $fallbackFound) {
+            $fallbackFound = $parsed
         }
     }
-    if (-not $javaBin) {
+
+    if (-not $javaInfo) {
+        if ($fallbackFound) {
+            throw "Java 17 or newer is required (found Java $($fallbackFound.Raw) at $($fallbackFound.Bin)). Feather Wand is compiled for Java 17 (class version 61) and will not load on Java $($fallbackFound.Major). Install Java 17+ from https://adoptium.net/ and re-run."
+        }
         throw "Java 17 or newer is required, but 'java' was not found on PATH or in JAVA_HOME. Install Java 17+ from https://adoptium.net/ and re-run."
     }
 
-    $prevEap = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    try {
-        $javaLines = & $javaBin -version 2>&1
-        $javaExitCode = $LASTEXITCODE
-    } finally {
-        $ErrorActionPreference = $prevEap
-    }
-    if ($javaExitCode -ne 0) {
-        throw "Failed to run '$javaBin -version' (exit code $javaExitCode)."
-    }
-    $javaOutput = ($javaLines | ForEach-Object { $_.ToString() }) -join "`n"
-    if ($javaOutput -notmatch 'version\s+"([^"]+)"') {
-        throw "Could not parse Java version from '$javaBin -version':`n$javaOutput"
-    }
-    $javaRaw = $Matches[1]
-    if ($javaRaw -match '^1\.(\d+)') {
-        $javaMajor = [int]$Matches[1]
-    } elseif ($javaRaw -match '^(\d+)') {
-        $javaMajor = [int]$Matches[1]
-    } else {
-        throw "Could not determine major Java version from '$javaRaw'."
-    }
-
-    if ($javaMajor -lt 17) {
-        throw "Java 17 or newer is required (found Java $javaRaw at $javaBin). Feather Wand is compiled for Java 17 (class version 61) and will not load on Java $javaMajor. Install Java 17+ from https://adoptium.net/ and re-run."
-    }
-    Write-Host "✓ Java $javaRaw detected ($javaBin)"
+    $javaBin = $javaInfo.Bin
+    Write-Host "✓ Java $($javaInfo.Raw) detected ($javaBin)"
 
     # 2. Detect JMETER_HOME
     function Test-ValidJMeterHome {
@@ -305,9 +326,13 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
         Write-Host 'Launch JMeter:'
         $jmeterBat = Join-Path $detectedHome 'bin\jmeter.bat'
         if (Test-Path -LiteralPath $jmeterBat) {
-            Write-Host "  & `"$jmeterBat`""
+            if ($needsJmLaunch) {
+                Write-Host "  `$env:JM_LAUNCH = `"$javaBin`"; & `"$jmeterBat`""
+            } else {
+                Write-Host "  & `"$jmeterBat`""
+            }
         } else {
-            Write-Host "  java -jar `"$(Join-Path $detectedHome 'bin\ApacheJMeter.jar')`""
+            Write-Host "  & `"$javaBin`" -jar `"$(Join-Path $detectedHome 'bin\ApacheJMeter.jar')`""
         }
         Write-Host ''
         Write-Host 'Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A, or Run -> AI.'
