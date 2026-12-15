@@ -1,125 +1,149 @@
 ---
-import CreationHeroAnimation from "./CreationHeroAnimation.astro";
 import { featherWandFreeSummary, featherWandInstallUrl } from "../data/feather-wand-install";
-
-const installNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
-const installWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
 ---
 
-<section class="relative pt-16 pb-20 px-4 sm:px-6 overflow-hidden">
-  <div class="max-w-5xl mx-auto text-center space-y-8">
-    <div
-      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-cyan-500/30 text-cyan-400 text-xs font-mono"
-    >
-      <span class="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse" aria-hidden="true"></span>
-      AI-NATIVE PERFORMANCE ENGINEERING PLATFORM
-    </div>
-
-    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-white">
-      AI Plugins for <span class="gradient-text">Apache JMeter</span>
-    </h1>
-
-    <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
-      Meet Feather Wand, the open-source AI plugin for Apache JMeter. Chat inside JMeter with Feather Wand Free:
-      <strong class="text-slate-200">{featherWandFreeSummary}</strong>
-    </p>
-
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-      <a
-        href={featherWandInstallUrl}
-        data-cta="installation"
-        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/25 transition transform hover:-translate-y-0.5"
-      >
-        Install Feather Wand with Plugins Manager →
-      </a>
-      <a
-        href="#architecture"
-        data-cta="architecture"
-        class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel hover:bg-white/10 text-white font-medium text-base transition border border-white/15"
-      >
-        Explore Architecture
-      </a>
-    </div>
-
-    <!-- Creation of Adam Inspired Hero Animation: Robot Hand & Feather Touch -->
-    <CreationHeroAnimation />
-
-    <!-- Quick Install Box -->
-    <div class="max-w-2xl mx-auto pt-6 space-y-2">
-      <div
-        class="glass-panel rounded-xl p-3 sm:p-4 text-left font-mono text-[11px] sm:text-xs flex items-center justify-between gap-3 sm:gap-4 border border-cyan-500/30 bg-black/40"
-      >
-        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap min-w-0">
-          <span class="text-cyan-400 select-none shrink-0">WIN</span>
-          <span class="text-slate-300">{installWin}</span>
-        </div>
-        <button
-          type="button"
-          data-copy={installWin}
-          data-copy-method="cli_windows"
-          class="copy-btn shrink-0 px-2.5 sm:px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition text-xs"
+<section class="horizon-hero border-b border-white/10">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[44fr_52fr] lg:items-center lg:gap-14">
+    <div>
+      <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl xl:text-7xl">
+        Feather Wand<br />for Apache JMeter
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 md:text-xl">
+        Review test plans, design workloads, and fix failing requests with an open-source AI assistant inside JMeter.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <a
+          href={featherWandInstallUrl}
+          data-cta="installation"
+          class="inline-flex min-h-12 items-center justify-center rounded-md px-6 text-base font-bold transition"
+          style="background:var(--action);color:var(--on-action)"
         >
-          Copy
-        </button>
+          Install Feather Wand
+        </a>
+        <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="font-semibold text-white underline decoration-1 underline-offset-4 hover:text-cyan-400">
+          View on GitHub
+        </a>
       </div>
-      <div
-        class="glass-panel rounded-xl p-3 sm:p-4 text-left font-mono text-[11px] sm:text-xs flex items-center justify-between gap-3 sm:gap-4 border border-white/10 bg-black/40"
-      >
-        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap min-w-0">
-          <span class="text-slate-400 select-none shrink-0">MAC / LINUX</span>
-          <span class="text-slate-300">{installNix}</span>
-        </div>
-        <button
-          type="button"
-          data-copy={installNix}
-          data-copy-method="cli_unix"
-          class="copy-btn shrink-0 px-2.5 sm:px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition text-xs"
-        >
-          Copy
-        </button>
-      </div>
+      <p class="mt-3 text-sm text-slate-400">{featherWandFreeSummary}</p>
     </div>
 
-    <p class="text-xs text-slate-400 pt-2">
-      Free &amp; open source (MIT) · Runs inside Apache JMeter 5.6.3+ on Java 17+.
-      <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Get JMeter first</a> if you don't have it.
-    </p>
+    <div class="workload-preview rounded-md p-5 sm:p-7" style="background:var(--panel)">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2">
+        <h2 class="text-lg font-bold tracking-tight text-white">Workload preview</h2>
+        <div class="flex gap-4 text-sm font-semibold" role="group" aria-label="Load shape">
+          <button type="button" data-shape="0" aria-pressed="true">Ramp</button>
+          <button type="button" data-shape="1" aria-pressed="false">Steps</button>
+          <button type="button" data-shape="2" aria-pressed="false">Spike</button>
+        </div>
+      </div>
+      <figure class="mt-5">
+        <svg id="workload-chart" class="h-auto w-full overflow-visible" role="img" viewBox="0 0 520 220"></svg>
+        <div class="mt-2 grid gap-5 sm:grid-cols-2">
+          <label class="text-sm font-semibold text-slate-300">
+            Peak users <output for="peak-users" id="peak-output" class="float-right font-bold text-white">200</output>
+            <input id="peak-users" type="range" min="20" max="500" step="20" value="200" class="workload-range" />
+          </label>
+          <label class="text-sm font-semibold text-slate-300">
+            Duration <output for="workload-minutes" id="duration-output" class="float-right font-bold text-white">20 min</output>
+            <input id="workload-minutes" type="range" min="5" max="60" step="5" value="20" class="workload-range" />
+          </label>
+        </div>
+        <figcaption id="workload-summary" class="mt-3 min-h-10 text-sm leading-relaxed text-slate-300" aria-live="polite"></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
+
+<style>
+  .workload-preview [data-shape] {
+    color: var(--muted);
+    min-height: 40px;
+    position: relative;
+  }
+  .workload-preview [data-shape]:hover,
+  .workload-preview [data-shape][aria-pressed="true"] {
+    color: var(--ink);
+  }
+  .workload-preview [data-shape][aria-pressed="true"]::after {
+    background: var(--accent);
+    bottom: 0;
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
+  .workload-range {
+    accent-color: var(--accent);
+    appearance: none;
+    background: none;
+    cursor: pointer;
+    display: block;
+    height: 36px;
+    margin: 0;
+    width: 100%;
+  }
+  .workload-range::-webkit-slider-runnable-track { background: var(--control); height: 2px; }
+  .workload-range::-webkit-slider-thumb { appearance: none; background: var(--accent); border-radius: 50%; height: 16px; margin-top: -7px; width: 16px; }
+  .workload-range::-moz-range-track { background: var(--control); height: 2px; }
+  .workload-range::-moz-range-thumb { background: var(--accent); border: 0; border-radius: 50%; height: 16px; width: 16px; }
+  #workload-chart text { fill: var(--muted); font: 500 13px var(--font-sans); }
+</style>
 
 <script>
   import { trackEvent } from "../utils/analytics";
 
-  // CTA clicks
   document.querySelectorAll<HTMLElement>("[data-cta]").forEach((el) => {
-    el.addEventListener("click", () => {
-      trackEvent("cta_click", { target: el.dataset.cta });
-    });
+    el.addEventListener("click", () => trackEvent("cta_click", { target: el.dataset.cta }));
   });
 
-  document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((btn) => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy ?? "";
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      trackEvent("install_command_copy", { method: btn.dataset.copyMethod, location: "hero" });
-      const original = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => {
-        btn.textContent = original;
-      }, 2000);
+  const users = document.querySelector<HTMLInputElement>("#peak-users");
+  const minutes = document.querySelector<HTMLInputElement>("#workload-minutes");
+  const chart = document.querySelector<SVGSVGElement>("#workload-chart");
+  const summary = document.querySelector<HTMLElement>("#workload-summary");
+  let shape = 0;
+
+  function plot() {
+    if (!users || !minutes || !chart || !summary) return;
+    const n = Number(users.value);
+    const t = Number(minutes.value);
+    const unit = t / 5;
+    const time = (m: number) => `${m} ${m === 1 ? "minute" : "minutes"}`;
+    const scale = Math.ceil(n / 100) * 100;
+    const x = (i: number) => 46 + i * 91;
+    const y = (i: number) => 160 - i * 30;
+    const coords = [
+      [[0,0],[1,4],[4,4],[5,0]],
+      [[0,0],[0,1],[1,1],[1,2],[2,2],[2,3],[3,3],[3,4],[4,4],[5,0]],
+      [[0,0],[0.5,1],[2,1],[2.25,4],[2.75,4],[3,1],[4.5,1],[5,0]],
+    ][shape];
+    const text = [
+      `Ramp to ${n} users in ${time(unit)}, hold for ${time(unit * 3)}, then ramp down over ${time(unit)}.`,
+      `Start at ${n / 4} users. Add ${n / 4} every ${unit === 1 ? "minute" : time(unit)} up to ${n}, then ramp down over ${time(unit)}.`,
+      `Increase from ${n / 4} to ${n} users, stay at the peak for ${time(unit / 2)}, then return to ${n / 4} before ramping down.`,
+    ][shape];
+    document.querySelector<HTMLOutputElement>("#peak-output")!.value = String(n);
+    document.querySelector<HTMLOutputElement>("#duration-output")!.value = `${t} min`;
+    minutes.setAttribute("aria-valuetext", time(t));
+    summary.textContent = text;
+    chart.setAttribute("aria-label", `Target users over ${time(t)}. ${text}`);
+    const points = coords.map(([i, j]) => `${x(i)},${y((j * n) / scale)}`).join(" ");
+    const label = (xPos: number, yPos: number, value: string | number, anchor = "start") =>
+      `<text x="${xPos}" y="${yPos}" text-anchor="${anchor}" style="fill:var(--muted)">${value}</text>`;
+    let marks = label(46, 15, "Users");
+    for (let j = 0; j <= 4; j++) marks += `<path d="M46 ${y(j)}H501" stroke="var(--rule)" stroke-width="1.4"/>${label(35, y(j) + 5, (scale * j) / 4, "end")}`;
+    for (let i = 0; i <= 5; i++) marks += label(x(i), 186, i * unit, "middle");
+    chart.innerHTML = `${marks}${label(274, 213, "Minutes", "middle")}<polygon points="${points}" fill="var(--accent)" fill-opacity=".055"/><polyline points="${points}" fill="none" stroke="var(--accent)" stroke-linejoin="round" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-shape]").forEach((button) => {
+    button.addEventListener("click", () => {
+      shape = Number(button.dataset.shape);
+      document.querySelectorAll("[data-shape]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      plot();
     });
   });
+  users?.addEventListener("input", plot);
+  minutes?.addEventListener("input", plot);
+  plot();
 </script>

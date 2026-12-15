@@ -30,18 +30,17 @@ const components = [
 ---
 
 <JMeterLayout
-  title="H3 design language for Feather Wand"
+  title="Trace design system for JMeter.AI"
   titleSuffix="JMeter.AI"
-  description="H3 is the open design language behind Feather Wand: tokens, components and accessibility rules for a calm, native-feeling JMeter UI."
+  description="Trace is the JMeter.AI web design system: Horizon colors, a feather mark, workload-first components and accessibility rules that complement Feather Wand's H3 interface language."
 >
   <main class="px-6 py-12 md:py-16">
     <div class="max-w-4xl mx-auto space-y-12">
       <section class="space-y-4">
         <p class="text-sm font-mono text-cyan-400">Design</p>
-        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">H3 design language</h1>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Trace design system</h1>
         <p class="text-slate-400 leading-relaxed max-w-2xl">
-          One design system for every Feather Wand surface. H3 defines the tokens, components and rules
-          that keep the plugin consistent in Darcula and Light. It is open source, and contributors and AI agents follow it.
+          Trace defines the web identity for JMeter.AI. It uses the Horizon palette, a feather mark, literal copy and functional workload previews. It complements Feather Wand's H3 interface language inside the plugin.
         </p>
         <a href={specUrl} class="inline-block text-sm text-cyan-300 underline underline-offset-4">Read the full H3 spec on GitHub</a>
       </section>
@@ -58,8 +57,39 @@ const components = [
         </div>
       </section>
 
+
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Tokens</h2>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Horizon color roles</h2>
+        <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
+          {[
+            ["Page", "#02102f dark, #fffcf9 light", "The reading surface."],
+            ["Panel", "#0a1845 dark, #eaf4fc light", "Interactive examples and install controls."],
+            ["Accent", "#64c5fc dark, #21569e light", "Selected states, workload lines and links."],
+            ["Action", "#fdd2c7", "The primary install action in both themes."],
+            ["Text", "#f6f9ff dark, #051333 light", "Headings and primary labels."],
+          ].map(([name, value, use]) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
+              <span class="font-semibold text-white w-28">{name}</span>
+              <code class="font-mono text-xs text-slate-400">{value}</code>
+              <span class="text-slate-400 flex-1 md:text-right">{use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Web rules</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-400">
+          <li>Use the feather mark with the JMeter.ai wordmark; do not redraw it or pair it with unrelated symbols.</li>
+          <li>Use one workload line, labeled axes and a sentence that describes the current shape.</li>
+          <li>Prefer rows and flat panels to nested cards. Use color only for selection, measurement and primary action.</li>
+          <li>Start with the visitor's system theme. Preserve an explicit light or dark choice in local storage.</li>
+          <li>Write literal, task-focused copy. Remove decoration that does not help someone use Apache JMeter.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-white tracking-tight">H3 tokens</h2>
         <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
           {tokens.map((t) => (
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">
@@ -72,7 +102,7 @@ const components = [
       </section>
 
       <section class="space-y-4">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Components</h2>
+        <h2 class="text-2xl font-bold text-white tracking-tight">H3 components</h2>
         <div class="rounded-2xl border border-white/10 divide-y divide-white/10">
           {components.map((c) => (
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 text-sm">

@@ -3,7 +3,6 @@ import "../styles/global.css";
 import SEOHead from "../components/SEOHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import BedsheetBackground from "../components/BedsheetBackground.astro";
 
 import type { Product } from "../data/products";
 
@@ -20,16 +19,23 @@ const { title, titleSuffix, description, product, includeProductFaqs, jsonLdExtr
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <SEOHead title={title} titleSuffix={titleSuffix} description={description} product={product} includeProductFaqs={includeProductFaqs} jsonLdExtra={jsonLdExtra} />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("jmeter-ai-theme");
+        const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = stored || system;
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (event) => {
+          if (!localStorage.getItem("jmeter-ai-theme")) document.documentElement.dataset.theme = event.matches ? "light" : "dark";
+        });
+      })();
+    </script>
   </head>
   <body
     class="bg-graph-bg text-slate-200 antialiased relative min-h-screen selection:bg-cyan-500 selection:text-black overflow-x-hidden"
   >
-    <!-- Site Pattern Bedsheet Settling Background -->
-    <BedsheetBackground />
-
     <div class="relative z-10">
       <Header />
       <slot />
