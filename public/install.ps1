@@ -278,16 +278,26 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
             Write-Warning "No SHA-256 digest published for $jarName; verified JAR archive header only."
         }
 
-        # 5. Remove previous Feather Wand JARs and install new JAR
+        # 5. Stage new JAR in lib\ext before removing older versions so a failed
+        # copy (e.g. disk full) never deletes the working plugin.
+        $destPath = Join-Path $extDir $jarName
+        $stagedPath = Join-Path $extDir (".$jarName.tmp." + [System.Guid]::NewGuid().ToString('N'))
+        try {
+            Copy-Item -LiteralPath $tmpFile -Destination $stagedPath -Force
+            Move-Item -LiteralPath $stagedPath -Destination $destPath -Force
+        } catch {
+            if (Test-Path -LiteralPath $stagedPath) {
+                Remove-Item -LiteralPath $stagedPath -Force -ErrorAction SilentlyContinue
+            }
+            throw
+        }
+
         Get-ChildItem -Path $extDir -Filter 'jmeter-agent-*.jar' -ErrorAction SilentlyContinue | ForEach-Object {
             if ($_.Name -ne $jarName) {
                 Write-Host "Removing previous version: $($_.Name)"
+                Remove-Item -LiteralPath $_.FullName -Force
             }
-            Remove-Item -LiteralPath $_.FullName -Force
         }
-
-        $destPath = Join-Path $extDir $jarName
-        Move-Item -LiteralPath $tmpFile -Destination $destPath -Force
 
         Write-Host ''
         Write-Host "✓ Installed Feather Wand $tag -> $destPath"

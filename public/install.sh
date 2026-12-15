@@ -489,19 +489,29 @@ main() {
 
   verify_jar "$TMP_JAR"
 
+  # Stage new JAR on the destination filesystem before removing older versions
+  # so a failed copy (e.g. disk full) never leaves the existing plugin deleted.
+  STAGED_JAR="${EXT_DIR}/.${JAR_NAME}.tmp.$$"
+  cp "$TMP_JAR" "$STAGED_JAR" || {
+    rm -f "$STAGED_JAR"
+    fail "Failed to copy ${JAR_NAME} into ${EXT_DIR}."
+  }
+  chmod 0644 "$STAGED_JAR" 2>/dev/null || true
+  mv -f "$STAGED_JAR" "${EXT_DIR}/${JAR_NAME}" || {
+    rm -f "$STAGED_JAR"
+    fail "Failed to install ${JAR_NAME} into ${EXT_DIR}."
+  }
+
   # Remove older Feather Wand JARs so JMeter does not load duplicate plugin versions
   for old_jar in "${EXT_DIR}"/jmeter-agent-*.jar; do
     if [ -e "$old_jar" ]; then
       old_base=$(basename "$old_jar")
       if [ "$old_base" != "$JAR_NAME" ]; then
         info "Removing previous version: ${old_base}"
+        rm -f "$old_jar"
       fi
-      rm -f "$old_jar"
     fi
   done
-
-  mv "$TMP_JAR" "${EXT_DIR}/${JAR_NAME}"
-  chmod 0644 "${EXT_DIR}/${JAR_NAME}" 2>/dev/null || true
 
   info ""
   info "✓ Installed Feather Wand ${TAG} -> ${EXT_DIR}/${JAR_NAME}"
