@@ -39,11 +39,11 @@ describe("Horizon web design", () => {
     const head = read("src/components/SEOHead.astro");
     const manifest = JSON.parse(read("public/site.webmanifest"));
     expect(head).toContain("IBM+Plex+Sans:wght@400;500;600;700");
-    expect(head).toContain("IBM+Plex+Mono:wght@400;500;600");
+    expect(head).not.toContain("IBM+Plex+Mono");
     expect(head).not.toContain("family=Inter");
     expect(css).not.toContain('"Inter"');
     expect(css).toContain('--font-sans: "IBM Plex Sans",');
-    expect(css).toContain('--font-mono: "IBM Plex Mono",');
+    expect(css).toContain('--font-mono: "Open Mono",');
     expect(css).toContain("--font-display: var(--font-sans);");
     expect(css).toMatch(/::selection\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/);
     expect(head).toContain('content="light dark"');
@@ -51,6 +51,16 @@ describe("Horizon web design", () => {
     expect(head).toContain('content="#fffcf9" media="(prefers-color-scheme: light)"');
     expect(manifest.theme_color).toBe("#02102f");
     expect(manifest.background_color).toBe("#02102f");
+  });
+
+  it("self-hosts Open Mono in the site’s monospace weights", () => {
+    const css = read("src/styles/global.css");
+    for (const [style, weight] of [["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700]]) {
+      const path = `/fonts/open-mono/OpenMono-${style}-latin.woff2`;
+      expect(css).toContain(`src: url("${path}") format("woff2");\n  font-weight: ${weight};`);
+      expect(readFileSync(resolve(root, `public${path}`)).toString("ascii", 0, 4)).toBe("wOF2");
+    }
+    expect(read("public/fonts/open-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
   });
 
   it("replaces the decorative hero animation with an accessible workload preview", () => {

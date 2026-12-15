@@ -1,6 +1,34 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Medium-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-SemiBold-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Bold-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
   /* Graphify palette: dark-mode-only onyx canvas */
   --color-graph-bg: #090a0f;
@@ -60,7 +88,7 @@
   --color-jm-status-bg: #0b1120;
 
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Open Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-sans);
 }
 
