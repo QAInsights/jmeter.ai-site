@@ -299,25 +299,31 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
             Write-Warning "No SHA-256 digest published for $jarName; verified JAR archive header only."
         }
 
-        # 5. Stage new JAR in lib\ext before removing older versions so a failed
-        # copy (e.g. disk full) never deletes the working plugin.
+        # 5. Stage new JAR in lib\ext (verifying disk space on the target volume)
+        # before removing older versions and publishing into place, so neither a
+        # disk-full error nor a locked JAR in a running JMeter leaves duplicates
+        # or removes the working plugin.
         $destPath = Join-Path $extDir $jarName
         $stagedPath = Join-Path $extDir (".$jarName.tmp." + [System.Guid]::NewGuid().ToString('N'))
         try {
             Copy-Item -LiteralPath $tmpFile -Destination $stagedPath -Force
+
+            $oldJars = @(Get-ChildItem -Path $extDir -Filter 'jmeter-agent-*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne $jarName })
+            foreach ($old in $oldJars) {
+                try {
+                    Write-Host "Removing previous version: $($old.Name)"
+                    Remove-Item -LiteralPath $old.FullName -Force
+                } catch {
+                    throw "Could not remove previous plugin $($old.Name) (is Apache JMeter currently running?). Close JMeter and re-run the installer."
+                }
+            }
+
             Move-Item -LiteralPath $stagedPath -Destination $destPath -Force
         } catch {
             if (Test-Path -LiteralPath $stagedPath) {
                 Remove-Item -LiteralPath $stagedPath -Force -ErrorAction SilentlyContinue
             }
             throw
-        }
-
-        Get-ChildItem -Path $extDir -Filter 'jmeter-agent-*.jar' -ErrorAction SilentlyContinue | ForEach-Object {
-            if ($_.Name -ne $jarName) {
-                Write-Host "Removing previous version: $($_.Name)"
-                Remove-Item -LiteralPath $_.FullName -Force
-            }
         }
 
         Write-Host ''
