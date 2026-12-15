@@ -24,6 +24,9 @@ export default defineConfig({
         if (item.url === 'https://jmeter.ai/') {
           return { ...item, changefreq: 'daily', priority: 1.0 };
         }
+        if (item.url === 'https://jmeter.ai/security/') {
+          return { ...item, priority: 0.8 };
+        }
         if (/\/(challenge|calculators|prompts)\/$/.test(item.url)) {
           return { ...item, changefreq: 'weekly', priority: 0.9 };
         }

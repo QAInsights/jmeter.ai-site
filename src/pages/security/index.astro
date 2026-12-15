@@ -1,0 +1,254 @@
+---
+import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import { siteConfig } from "../../data/products";
+
+const title = "Feather Wand Security & Enterprise Approval";
+const description = "InfoSec approval brief for Feather Wand in Apache JMeter: deployment options, data residency, admin controls, and prompt retention.";
+const url = `${siteConfig.url}/security/`;
+const sourceUrl = "https://github.com/QAInsights/jmeter-ai";
+const hardening = "jmeter.ai.starter.enabled=false\njmeter.ai.telemetry.enabled=false";
+
+const faqs = [
+  {
+    question: "Can Feather Wand run without internet access?",
+    answer: "Yes. Stage the plugin and a downloaded Ollama model in advance, run Ollama on loopback, and disable Free chat and telemetry. Local Ollama chat needs no API key or cloud egress. JMeter samplers still need access to the systems they test.",
+  },
+  {
+    question: "Is Bedrock private by default?",
+    answer: "Feather Wand sends requests directly to Amazon Bedrock under your AWS credentials. To keep traffic off the public internet, configure AWS PrivateLink interface endpoints and private DNS. Verify the AWS Region and inference profile separately; cross-region profiles may route outside the source Region.",
+  },
+  {
+    question: "Does zero prompt retention mean nothing is saved anywhere?",
+    answer: "No. JMeter.AI does not retain prompts. The optional Free worker processes prompts in transit and stores quota counts, not prompt content. Confirm your configured provider’s retention policy, and treat local session history and exported transcripts as sensitive.",
+  },
+];
+
+const jsonLdExtra = [
+  {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    name: title,
+    url,
+    description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#feather-wand` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.url}/` },
+      { "@type": "ListItem", position: 2, name: "Feather Wand", item: `${siteConfig.url}/products/feather-wand/` },
+      { "@type": "ListItem", position: 3, name: "Security & Enterprise Approval", item: url },
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<JMeterLayout {title} {description} includeProductFaqs={false} {jsonLdExtra}>
+  <main class="security-brief max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-20 space-y-6">
+    <header class="space-y-3">
+      <p class="text-xs font-mono uppercase tracking-widest text-cyan-400">InfoSec approval one-pager</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">{title}</h1>
+      <p class="text-lg text-slate-300">Choose where Feather Wand processes Apache JMeter data, then document the settings your QA organization will deploy.</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <button id="print-security-brief" type="button" class="print-action rounded-lg bg-cyan-400 px-4 py-2 font-bold text-slate-950 hover:bg-cyan-300">Print / save as PDF</button>
+        <a href={sourceUrl}>Audit the source on GitHub</a>
+        <a href="/privacy/">Read the JMeter.AI privacy policy</a>
+      </div>
+      <p class="print-url hidden font-mono">{url}</p>
+    </header>
+
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-white">Deployment &amp; data residency</h2>
+      <div class="table-wrap overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr class="text-white"><th scope="col">Option</th><th scope="col">Where data goes</th><th scope="col">What to configure</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ollama</th>
+              <td>100% offline chat with a local model; no API key or cloud egress for inference.</td>
+              <td>Stage the model for air-gapped use. Set <code>ollama.host</code> to loopback and use <code>ollama.port</code> and <code>ollama.default.model</code> to select the local service and model.</td>
+            </tr>
+            <tr>
+              <th scope="row">Apple Foundation Models</th>
+              <td>On-device, chat-only, with no API key.</td>
+              <td>macOS 26+ on Apple silicon with Apple Intelligence enabled.</td>
+            </tr>
+            <tr>
+              <th scope="row">AWS Bedrock</th>
+              <td>Chat requests go to Bedrock under your AWS account, not through JMeter.AI. Traffic can stay on the private AWS network via your VPC.</td>
+              <td>Use approved AWS credentials, Region, and model. Configure <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">PrivateLink interface endpoints</a> and private DNS for private routing.</td>
+            </tr>
+            <tr>
+              <th scope="row">Corporate LLM gateway</th>
+              <td>Requests go to your approved gateway. It controls upstream routing and retention.</td>
+              <td>Set <code>openai.base.url</code> or <code>anthropic.base.url</code> in <code>bin/user.properties</code> for an OpenAI- or Anthropic-compatible endpoint.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-white">Admin hardening controls</h2>
+      <p>Add these lines to <code>bin/user.properties</code> in the managed JMeter installation, then restart JMeter:</p>
+      <pre class="rounded-lg bg-black/40 p-3 overflow-x-auto"><code>{hardening}</code></pre>
+      <p>The first line disables Feather Wand Free’s 10-message allowance and its external starter worker calls. The second disables anonymous plugin usage telemetry. They are independent controls.</p>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-white">Licensing, retention &amp; credentials</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>MIT open source:</strong> Audit the <a href={sourceUrl}>full source</a> and <a href={`${sourceUrl}/blob/main/LICENSE`}>MIT license</a> on GitHub. Switch providers without replacing JMeter or migrating test plans.</li>
+        <li><strong>Zero prompt retention by JMeter.AI:</strong> Configured provider requests go directly from JMeter to that provider or gateway. Optional Free chat is the exception: the worker relays prompts for inference but stores quota counts, not prompt content.</li>
+        <li><strong>No provider credentials in JMX:</strong> Feather Wand does not write its provider credentials to <code>.jmx</code> plans. Protect local <code>bin/user.properties</code> and credential stores; never add secrets manually to shared plans.</li>
+      </ul>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-white">InfoSec review checklist</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Record the approved provider, model, endpoint, and Region if applicable. Confirm that provider’s retention and logging policies.</li>
+        <li>Deploy both hardening flags and verify the expected network traffic in a pilot. For air-gapped use, stage dependencies and enforce your network policy.</li>
+        <li>Decide what test-plan content may be sent to the model and who can access local chat history, exports, and credentials.</li>
+      </ul>
+    </section>
+
+    <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-xl font-bold text-white">Frequently asked questions</h2>
+      <dl class="space-y-3">
+        {faqs.map(({ question, answer }) => (
+          <div class="faq-item">
+            <dt class="font-semibold text-white">{question}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </main>
+</JMeterLayout>
+
+<style>
+  .security-brief a {
+    color: var(--color-cyan-300);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.75rem 0.55rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-graph-border);
+  }
+
+  code {
+    color: var(--color-cyan-300);
+  }
+
+  @page {
+    margin: 10mm;
+  }
+
+  @media print {
+    :global(body:has(.security-brief)) {
+      background: #fff;
+      color: #000;
+      overflow: visible;
+    }
+
+    :global(body:has(.security-brief) > div:not(:has(.security-brief))),
+    :global(body:has(.security-brief) > div:has(.security-brief) > :not(.security-brief)),
+    .print-action {
+      display: none;
+    }
+
+    .security-brief {
+      max-width: none;
+      padding: 0;
+      font-size: 9pt;
+      line-height: 1.25;
+    }
+
+    .security-brief :is(h1, h2, p, tr, dt, a, code, table, header > div) {
+      color: #000;
+    }
+
+    .security-brief :is(header, section) {
+      margin: 0 0 0.5rem;
+    }
+
+    .security-brief :is(header, section, dl) > :not(:last-child) {
+      margin-block: 0 0.2rem;
+    }
+
+    .security-brief h1 {
+      font-size: 19pt;
+    }
+
+    .security-brief h2 {
+      font-size: 12pt;
+    }
+
+    .security-brief :is(header p, header > div, table) {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .security-brief .glass-panel {
+      background: none;
+      backdrop-filter: none;
+      border: 0;
+      padding: 0;
+    }
+
+    .print-url {
+      display: block;
+    }
+
+    .table-wrap,
+    pre {
+      overflow: visible;
+    }
+
+    table {
+      min-width: 0;
+    }
+
+    th,
+    td {
+      border-color: #bbb;
+      padding: 0.2rem 0.5rem 0.2rem 0;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      padding: 0 0.5rem;
+      border-left: 1px solid #bbb;
+    }
+
+    h2 {
+      break-after: avoid;
+    }
+
+    :is(tr, pre, .faq-item) {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById("print-security-brief")?.addEventListener("click", () => window.print());
+</script>
