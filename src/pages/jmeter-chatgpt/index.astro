@@ -1,0 +1,40 @@
+---
+import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+
+const faqs = [
+  { question: "Can I use ChatGPT with Apache JMeter?", answer: "Yes. Connect OpenAI with an API key, or use the ChatGPT / Codex provider with an eligible ChatGPT account authenticated through the local Codex CLI. Both bring chat into the Feather Wand panel." },
+  { question: "Is a ChatGPT subscription the same as an OpenAI API key?", answer: "No. OpenAI API access has its own credentials and billing. The ChatGPT / Codex provider uses the local Codex CLI’s account sign-in instead. Feather Wand is MIT-licensed and free to install; provider costs are separate." },
+  { question: "What is the difference between Agent Mode and the Codex terminal?", answer: "Agent Mode works on the open JMeter plan through Feather Wand’s 21 tools. The embedded Codex terminal is a separate interactive CLI for working with files and commands. Use MCP if you want the CLI to call tools against the live JMeter GUI." },
+  { question: "Do OpenAI models run offline?", answer: "No. The OpenAI API and ChatGPT / Codex send model requests to OpenAI. Use a local Ollama model instead for offline chat." },
+];
+const prompts = [
+  "@testplan Review the assertions in this checkout plan and list what a successful response should prove.",
+  "@this Explain why this sampler gets a 403 after login. Suggest checks for cookies and dynamic tokens.",
+  "Propose an HTTP 200 response assertion for the selected sampler. Show me the change before applying it.",
+];
+---
+
+<FeatherWandGuide
+  topic="JMeter with ChatGPT"
+  title="Use ChatGPT, OpenAI Models and Codex in Apache JMeter"
+  description="Connect ChatGPT or OpenAI to Apache JMeter with Feather Wand for plan-aware chat, Agent Mode with 21 JMeter tools, and an embedded Codex CLI terminal."
+  intro="Review assertions, diagnose failed requests, and edit your open JMeter plan without leaving the desktop. Feather Wand connects to OpenAI models for Chat and Agent Mode, and can also run the OpenAI Codex CLI in an embedded terminal."
+  {faqs}
+  {prompts}
+>
+  <section class="glass-panel">
+    <h2>Connect OpenAI or ChatGPT</h2>
+    <ol>
+      <li>Open <strong>Run → AI</strong> in JMeter and select <strong>Connect a provider</strong> (also available from the <strong>⋯</strong> menu).</li>
+      <li>For the API, select <strong>OpenAI</strong>, enter your <a href="https://platform.openai.com/api-keys">OpenAI API key</a>, then click <strong>Test connection → Save and connect</strong>.</li>
+      <li>To use an eligible ChatGPT account instead, <a href="/quickstart/#chatgpt">install the Codex CLI and sign in</a>, then select a model under <strong>ChatGPT / Codex</strong>.</li>
+      <li>Use Chat for explanations and suggestions. Switch to Agent Mode when you want Feather Wand to act through its 21 JMeter tools, including inspecting the plan, configuring elements, and running a smoke test.</li>
+    </ol>
+  </section>
+
+  <section class="glass-panel">
+    <h2>Open the Codex terminal inside JMeter</h2>
+    <p>Install <a href="https://github.com/openai/codex">Codex CLI</a> on your PATH, then enable it with <code>jmeter.ai.terminal.codex.enabled=true</code> in <code>bin/user.properties</code> and restart JMeter. Open <strong>Run → AI CLI Terminal</strong> and choose Codex in the dropdown.</p>
+    <p>The terminal receives context about the open JMX. It is separate from Feather Wand Chat. To give Codex tools for the live GUI plan, connect it to <a href="/jmeter-mcp-server/">Feather Wand’s MCP server</a>.</p>
+  </section>
+</FeatherWandGuide>
