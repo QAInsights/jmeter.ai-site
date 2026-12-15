@@ -94,13 +94,17 @@ const jsonLdExtra = [
   @reference "../styles/global.css";
 
   .guide-content :global(section) {
-    @apply rounded-2xl border border-white/10 p-5 md:p-6 space-y-4 text-slate-300 leading-relaxed;
+    @apply rounded-2xl border border-white/10 p-5 md:p-6 space-y-4 leading-relaxed;
+    border-color: var(--rule);
+    color: var(--text);
   }
   .guide-content :global(h2) {
-    @apply text-2xl font-bold text-white tracking-tight;
+    @apply text-2xl font-bold tracking-tight;
+    color: var(--ink);
   }
   .guide-content :global(a) {
-    @apply text-cyan-300 underline underline-offset-4 hover:text-cyan-200;
+    @apply underline underline-offset-4;
+    color: var(--accent);
   }
   .guide-content :global(ol) {
     @apply list-decimal pl-6 space-y-2;
@@ -109,19 +113,23 @@ const jsonLdExtra = [
     @apply list-disc pl-6 space-y-2;
   }
   .guide-content :global(code) {
-    @apply text-sm text-cyan-300 break-words;
+    @apply text-sm break-words;
+    color: var(--accent);
   }
   .guide-content :global(pre) {
-    @apply rounded-lg bg-black/40 p-4 overflow-x-auto;
+    @apply rounded-lg p-4 overflow-x-auto;
+    background: var(--panel);
   }
   .guide-content :global(table) {
     @apply w-full min-w-[32rem] text-left text-sm;
   }
   .guide-content :global(th),
   .guide-content :global(td) {
-    @apply border-b border-white/10 px-3 py-2 align-top;
+    @apply border-b px-3 py-2 align-top;
+    border-color: var(--rule);
   }
   .guide-content :global(th) {
-    @apply font-semibold text-white;
+    @apply font-semibold;
+    color: var(--ink);
   }
 </style>
