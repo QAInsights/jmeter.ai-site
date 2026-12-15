@@ -44,10 +44,10 @@ const breadcrumbSchema = {
 
       <nav class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {calculators.map((c) => (
-          <a href={`/calculators/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group">
+          <a href={`/calculators/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 group">
             <div class="flex items-center gap-2">
               <span aria-hidden="true">{c.emoji}</span>
-              <span class="font-semibold text-(--ink) group-hover:text-(--ink) text-sm">{c.name}</span>
+              <span class="font-semibold text-(--ink) group-hover:underline text-sm">{c.name}</span>
             </div>
             <p class="mt-1.5 text-xs text-(--muted)">{c.tagline}</p>
           </a>

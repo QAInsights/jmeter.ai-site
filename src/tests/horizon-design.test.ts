@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -22,17 +23,34 @@ describe("Horizon web design", () => {
     expect(css).not.toContain("--color-brand-purple: #7928ca");
   });
 
-  it("uses a feather-only home link and follows the system theme until a visitor chooses one", () => {
+  it("uses a feather-only home link and defaults to light before scripts run", () => {
     const header = read("src/components/Header.astro");
     const layout = read("src/layouts/JMeterLayout.astro");
     expect(header).toMatch(/<a href="\/" aria-label="JMeter\.ai home"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/a>/);
     expect(header).not.toContain("font-mono");
     expect(header).toContain("theme-toggle");
     expect(header).not.toContain("⚡");
-    expect(layout).toContain("prefers-color-scheme: light");
+    expect(layout).toContain('<html lang="en" data-theme="light">');
     expect(layout).toContain("jmeter-ai-theme");
     expect(layout).toContain('meta.dataset.themeColor === root.dataset.theme');
   });
+
+  it.each([[null, "light"], ["light", "light"], ["dark", "dark"], ["invalid", "light"]])(
+    "initializes a saved preference of %s as %s and updates browser chrome",
+    (saved, expected) => {
+      const layout = read("src/layouts/JMeterLayout.astro");
+      const script = layout.match(/<script is:inline>([\s\S]*?)<\/script>/)![1];
+      const root = { dataset: { theme: "light" } };
+      const metas = ["light", "dark"].map((themeColor) => ({ dataset: { themeColor }, media: "" }));
+      runInNewContext(script, {
+        document: { documentElement: root, querySelectorAll: () => metas },
+        localStorage: { getItem: (key: string) => key === "jmeter-ai-theme" ? saved : null },
+        MutationObserver: class { observe() {} },
+      });
+      expect(root.dataset.theme).toBe(expected);
+      expect(metas.filter((meta) => meta.media === "all").map((meta) => meta.dataset.themeColor)).toEqual([expected]);
+    },
+  );
 
   it("uses Trace typography, selection and browser chrome colors", () => {
     const css = read("src/styles/global.css");
@@ -47,10 +65,19 @@ describe("Horizon web design", () => {
     expect(css).toContain("--font-display: var(--font-sans);");
     expect(css).toMatch(/::selection\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/);
     expect(head).toContain('content="light dark"');
-    expect(head).toContain('content="#02102f" media="(prefers-color-scheme: dark)"');
-    expect(head).toContain('content="#fffcf9" media="(prefers-color-scheme: light)"');
-    expect(manifest.theme_color).toBe("#02102f");
-    expect(manifest.background_color).toBe("#02102f");
+    expect(head).toContain('content="#02102f" media="not all" data-theme-color="dark"');
+    expect(head).toContain('content="#fffcf9" media="all" data-theme-color="light"');
+    expect(manifest.theme_color).toBe("#fffcf9");
+    expect(manifest.background_color).toBe("#fffcf9");
+  });
+
+  it("keeps card surfaces static on hover without removing keyboard focus", () => {
+    const css = read("src/styles/global.css");
+    expect(css).not.toMatch(/\.glass-panel-hover|\.vf-focus:hover/);
+    expect(css).toContain(".vf-focus:focus-visible");
+    expect(read("src/components/Testimonials.astro").match(/<figure[^>]+>/)?.[0]).not.toMatch(/hover:|transition/);
+    expect(read("src/components/ProductSuite.astro")).toContain("group-hover:underline");
+    expect(read("src/pages/products/[id].astro")).not.toMatch(/<tr[^>]*hover:/);
   });
 
   it("self-hosts Open Mono in the site’s monospace weights", () => {

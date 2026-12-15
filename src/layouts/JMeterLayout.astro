@@ -19,24 +19,20 @@ const { title, titleSuffix, description, product, includeProductFaqs, jsonLdExtr
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <SEOHead title={title} titleSuffix={titleSuffix} description={description} product={product} includeProductFaqs={includeProductFaqs} jsonLdExtra={jsonLdExtra} />
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const system = window.matchMedia("(prefers-color-scheme: light)");
         const syncThemeColor = () => {
           document.querySelectorAll("[data-theme-color]").forEach((meta) => {
             meta.media = meta.dataset.themeColor === root.dataset.theme ? "all" : "not all";
           });
         };
-        root.dataset.theme = localStorage.getItem("jmeter-ai-theme") || (system.matches ? "light" : "dark");
+        root.dataset.theme = localStorage.getItem("jmeter-ai-theme") === "dark" ? "dark" : "light";
         syncThemeColor();
         new MutationObserver(syncThemeColor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-        system.addEventListener("change", (event) => {
-          if (!localStorage.getItem("jmeter-ai-theme")) root.dataset.theme = event.matches ? "light" : "dark";
-        });
       })();
     </script>
   </head>
