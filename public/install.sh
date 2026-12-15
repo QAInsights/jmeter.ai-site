@@ -114,10 +114,14 @@ resolve_path() {
 }
 
 check_downloader() {
+  IS_GNU_WGET=0
   if command -v curl >/dev/null 2>&1; then
     DOWNLOADER="curl"
   elif command -v wget >/dev/null 2>&1; then
     DOWNLOADER="wget"
+    if wget --version 2>&1 | grep -qi 'GNU Wget'; then
+      IS_GNU_WGET=1
+    fi
   else
     fail "Neither curl nor wget is installed. Install curl and re-run."
   fi
@@ -140,7 +144,7 @@ http_get() {
         -o "$out" "$url"
     fi
   else
-    if [ -n "${GITHUB_TOKEN:-}" ] && [ "${url#https://api.github.com/}" != "$url" ]; then
+    if [ -n "${GITHUB_TOKEN:-}" ] && [ "$IS_GNU_WGET" = "1" ] && [ "${url#https://api.github.com/}" != "$url" ]; then
       wget_cfg="${TMP_DIR}/wgetrc"
       (
         umask 077
@@ -180,8 +184,11 @@ resolve_latest_tag_redirect() {
   url="https://github.com/${REPO}/releases/latest"
   if [ "$DOWNLOADER" = "curl" ]; then
     final_url=$(curl -fsSLI -o /dev/null -w '%{url_effective}' -H "User-Agent: feather-wand-installer" "$url" 2>/dev/null) || return 1
-  else
+  elif [ "$IS_GNU_WGET" = "1" ]; then
     final_url=$(wget --max-redirect=5 --spider --server-response "$url" 2>&1 \
+      | sed -n 's/^[[:space:]]*[Ll]ocation:[[:space:]]*\([^[:space:]]*\).*/\1/p' | tail -n 1) || return 1
+  else
+    final_url=$(wget -S --spider "$url" 2>&1 \
       | sed -n 's/^[[:space:]]*[Ll]ocation:[[:space:]]*\([^[:space:]]*\).*/\1/p' | tail -n 1) || return 1
   fi
   tag=$(printf '%s\n' "$final_url" | sed -n 's:.*/releases/tag/\([^/?#]*\).*:\1:p')
