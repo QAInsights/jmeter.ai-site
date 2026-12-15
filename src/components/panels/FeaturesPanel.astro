@@ -14,12 +14,12 @@ const { product } = Astro.props;
   {/* Section label */}
   <div class="flex items-center gap-2 mb-1">
     <span class="text-xs">{productEmoji[product.id] ?? "🚀"}</span>
-    <span class="text-xs tracking-[0.15em] uppercase font-bold" style={`font-family: 'JetBrains Mono', monospace; color: ${product.color};`}>{product.name}</span>
+    <span class="text-xs tracking-[0.15em] uppercase font-bold" style={`font-family: var(--font-mono); color: ${product.color};`}>{product.name}</span>
     <span class="flex-1 h-px ml-1" style={`background: linear-gradient(to right, ${product.color}40, transparent);`} />
   </div>
 
   {/* Heading */}
-  <h3 class="text-4xl font-bold text-jm-text mb-2" style="font-family: 'Orbitron', sans-serif;">
+  <h3 class="text-4xl font-bold text-jm-text mb-2" style="font-family: var(--font-sans);">
     {product.featuresHeadingPrefix}{" "}
     <span class="product-name-gradient">{product.featuresHeadingHighlight}</span>
   </h3>

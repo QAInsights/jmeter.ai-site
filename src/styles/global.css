@@ -1,6 +1,34 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Medium-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-SemiBold-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Mono";
+  src: url("/fonts/open-mono/OpenMono-Bold-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
   /* Graphify palette: dark-mode-only onyx canvas */
   --color-graph-bg: #090a0f;
@@ -59,9 +87,9 @@
   --color-jm-red: #ff5252;
   --color-jm-status-bg: #0b1120;
 
-  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Open Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-sans);
 }
 
 html {
@@ -84,11 +112,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .glass-panel-hover {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.glass-panel-hover:hover {
-  border-color: rgba(0, 242, 254, 0.3);
-  box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+  transition: border-color 150ms ease;
 }
 .gradient-text {
   background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #00f2fe 100%);
@@ -152,11 +176,17 @@ body {
   font-family: var(--font-sans);
 }
 
+::selection {
+  background: var(--action);
+  color: var(--on-action);
+}
+
 /* Horizon theme adaptation for existing Tailwind utility classes. */
 .bg-graph-bg, .bg-\[\#090a0f\]\/25, .bg-\[\#090a0f\]\/95 { background-color: var(--page) !important; }
 .bg-black\/60, .bg-black\/50, .bg-black\/40, .bg-black\/30 { background-color: var(--panel) !important; }
 .bg-white\/5, .bg-white\/10 { background-color: var(--panel) !important; }
 .glass-panel { background: var(--panel); border-color: var(--rule) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.glass-panel-hover:hover { border-color: var(--accent) !important; }
 .text-white { color: var(--ink) !important; }
 .text-slate-950 { color: var(--on-action) !important; }
 .text-slate-200, .text-slate-300 { color: var(--text) !important; }
@@ -245,20 +275,7 @@ html {
   inset: -6px -2px;
 }
 
-/* ===== Architecture graph edges ===== */
-@keyframes edgeFlow {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-.graph-edge {
-  stroke-dasharray: 6 6;
-  animation: edgeFlow 1.2s linear infinite;
-}
 @media (prefers-reduced-motion: reduce) {
-  .graph-edge {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }

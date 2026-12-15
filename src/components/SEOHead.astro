@@ -152,7 +152,9 @@ const jsonLd = {
 
 <!-- RSS, API catalog & Markdown autodiscovery -->
 <link rel="alternate" type="application/rss+xml" title="JMeter.AI" href={`${siteUrl}/rss.xml`} />
-<link rel="alternate" type="text/markdown" title="JMeter.AI (Markdown)" href={`${siteUrl}/index.md`} />
+{Astro.url.pathname === "/" && (
+  <link rel="alternate" type="text/markdown" title="JMeter.AI (Markdown)" href={`${siteUrl}/index.md`} />
+)}
 <link rel="api-catalog" type="application/linkset+json" href={`${siteUrl}/.well-known/api-catalog`} />
 
 <!-- Open Graph -->
@@ -164,6 +166,7 @@ const jsonLd = {
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+{image === "/og.png" && <meta property="og:image:alt" content="JMeter.AI — Plugins and tools for Apache JMeter" />}
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
@@ -171,6 +174,7 @@ const jsonLd = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:site" content="@QAInsights" />
 <meta name="twitter:image" content={ogImageUrl} />
+{image === "/og.png" && <meta name="twitter:image:alt" content="JMeter.AI — Plugins and tools for Apache JMeter" />}
 
 <!-- Favicon -->
 <link rel="manifest" href="/site.webmanifest" />
@@ -185,9 +189,9 @@ const jsonLd = {
 <!-- Fonts: non-render-blocking load -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" /></noscript>
 <!-- Preconnect for YouTube embeds -->
 <link rel="preconnect" href="https://www.youtube-nocookie.com" />
 <link rel="dns-prefetch" href="https://www.youtube.com" />
@@ -209,9 +213,10 @@ const jsonLd = {
 )}
 
 <!-- Theme color -->
-<meta name="theme-color" content="#090a0f" />
-<meta name="msapplication-TileColor" content="#090a0f" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#02102f" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
+<meta name="theme-color" content="#fffcf9" media="(prefers-color-scheme: light)" data-theme-color="light" />
+<meta name="msapplication-TileColor" content="#02102f" />
+<meta name="color-scheme" content="light dark" />
 
 <!-- Canonical -->
 <link rel="canonical" href={pageUrl} />

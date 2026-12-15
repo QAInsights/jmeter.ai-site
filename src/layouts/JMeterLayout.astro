@@ -24,17 +24,24 @@ const { title, titleSuffix, description, product, includeProductFaqs, jsonLdExtr
     <SEOHead title={title} titleSuffix={titleSuffix} description={description} product={product} includeProductFaqs={includeProductFaqs} jsonLdExtra={jsonLdExtra} />
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem("jmeter-ai-theme");
-        const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.dataset.theme = stored || system;
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (event) => {
-          if (!localStorage.getItem("jmeter-ai-theme")) document.documentElement.dataset.theme = event.matches ? "light" : "dark";
+        const root = document.documentElement;
+        const system = window.matchMedia("(prefers-color-scheme: light)");
+        const syncThemeColor = () => {
+          document.querySelectorAll("[data-theme-color]").forEach((meta) => {
+            meta.media = meta.dataset.themeColor === root.dataset.theme ? "all" : "not all";
+          });
+        };
+        root.dataset.theme = localStorage.getItem("jmeter-ai-theme") || (system.matches ? "light" : "dark");
+        syncThemeColor();
+        new MutationObserver(syncThemeColor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        system.addEventListener("change", (event) => {
+          if (!localStorage.getItem("jmeter-ai-theme")) root.dataset.theme = event.matches ? "light" : "dark";
         });
       })();
     </script>
   </head>
   <body
-    class="bg-graph-bg text-slate-200 antialiased relative min-h-screen selection:bg-cyan-500 selection:text-black overflow-x-hidden"
+    class="bg-graph-bg text-slate-200 antialiased relative min-h-screen overflow-x-hidden"
   >
     <div class="relative z-10">
       <Header />

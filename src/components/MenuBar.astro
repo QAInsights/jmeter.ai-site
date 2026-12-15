@@ -7,7 +7,7 @@ import { siteConfig } from "../data/products";
   <button
     id="menubar-toggle"
     class="md:hidden flex items-center gap-1.5 px-2 py-1.5 text-jm-text-dim hover:text-jm-text rounded transition-colors"
-    style="font-family: 'JetBrains Mono', monospace; font-size: 11px;"
+    style="font-family: var(--font-mono); font-size: 11px;"
     aria-label="Toggle menu"
     aria-expanded="false"
     aria-controls="menubar-items"
@@ -23,7 +23,7 @@ import { siteConfig } from "../data/products";
     {siteConfig.menuItems.map((item) => (
       <button
         class="px-3 py-1.5 text-jm-text-dim hover:text-jm-text hover:bg-jm-surface-alt rounded transition-colors cursor-default"
-        style="font-family: 'JetBrains Mono', monospace; font-size: 11px;"
+        style="font-family: var(--font-mono); font-size: 11px;"
         role="menuitem"
       >
         {item}
@@ -40,7 +40,7 @@ import { siteConfig } from "../data/products";
       {siteConfig.menuItems.map((item) => (
         <button
           class="text-left px-3 py-2 text-jm-text-dim hover:text-jm-text hover:bg-jm-surface-alt rounded transition-colors"
-          style="font-family: 'JetBrains Mono', monospace; font-size: 12px;"
+          style="font-family: var(--font-mono); font-size: 12px;"
           role="menuitem"
         >
           {item}
@@ -55,7 +55,7 @@ import { siteConfig } from "../data/products";
     target="_blank"
     rel="noopener noreferrer"
     class="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded transition-all hover:opacity-100 opacity-80 shrink-0"
-    style="background: #ff6b4a15; border: 1px solid #ff6b4a30; color: #ff6b4a; font-family: 'JetBrains Mono', monospace; font-size: 10px;"
+    style="background: #ff6b4a15; border: 1px solid #ff6b4a30; color: #ff6b4a; font-family: var(--font-mono); font-size: 10px;"
     title="Support QAInsights on Buy Me a Coffee"
     aria-label="Donate"
   >

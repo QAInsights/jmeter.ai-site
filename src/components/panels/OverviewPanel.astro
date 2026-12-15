@@ -20,7 +20,7 @@ const { product } = Astro.props;
   {/* Hero card */}
   <div class="overview-hero mb-6" style={`border-color: ${product.color}25;`}>
     <h3 class="product-name-gradient text-3xl sm:text-5xl leading-tight mb-3">{product.name}</h3>
-    <p class="text-sm tracking-[0.15em] text-jm-text-muted uppercase mb-5" style="font-family: 'JetBrains Mono', monospace;">
+    <p class="text-sm tracking-[0.15em] text-jm-text-muted uppercase mb-5" style="font-family: var(--font-mono);">
       {product.subtitlePrefix}{" "}
       <span class="font-bold" style={`color: ${product.color}`}>{product.subtitleHighlight}</span>{" "}
       {product.subtitleSuffix}
@@ -42,7 +42,7 @@ const { product } = Astro.props;
     </div>
 
     {/* Description */}
-    <p class="text-base text-jm-text-dim leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">{product.description}</p>
+    <p class="text-base text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">{product.description}</p>
   </div>
 
   {product.upcomingRelease && (
@@ -53,8 +53,8 @@ const { product } = Astro.props;
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
     {product.infoCards.map((card) => (
       <div class="info-card" style={`--info-card-color: ${card.color};`}>
-        <div class="text-[11px] tracking-[0.12em] text-jm-text-muted uppercase mb-2" style="font-family: 'JetBrains Mono', monospace;">{card.label}</div>
-        <div class="text-base font-bold" style={`font-family: 'Orbitron', sans-serif; color: ${card.color};`}>
+        <div class="text-[11px] tracking-[0.12em] text-jm-text-muted uppercase mb-2" style="font-family: var(--font-mono);">{card.label}</div>
+        <div class="text-base font-bold" style={`font-family: var(--font-sans); color: ${card.color};`}>
           {card.label === "STATUS" && <span class="inline-block w-2 h-2 rounded-full mr-1.5 align-middle" style={`background: ${card.color};`} />}
           {card.value}
         </div>

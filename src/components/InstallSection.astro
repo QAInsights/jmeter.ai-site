@@ -28,12 +28,7 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
             aria-selected={i === 0 ? "true" : "false"}
             aria-controls={`install-panel-${method.id}`}
             data-install-tab={method.id}
-            class:list={[
-              "install-tab flex-1 px-2 py-2.5 sm:px-4 sm:py-3 text-[11px] sm:text-xs md:text-sm font-mono transition border-b-2 -mb-px text-center",
-              i === 0
-                ? "text-cyan-400 border-cyan-400 bg-black/30"
-                : "text-slate-400 border-transparent hover:text-white",
-            ]}
+            class="install-tab flex-1 px-2 py-2.5 sm:px-4 sm:py-3 text-[11px] sm:text-xs md:text-sm transition border-b-2 -mb-px text-center"
           >
             {method.label}
           </button>
@@ -54,8 +49,8 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
           <p class="text-slate-400 text-sm">{method.description}</p>
           {method.blocks.map((block) => (
             <div class="space-y-2">
-              <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">{block.title}</div>
-              <div class="bg-black/50 rounded-xl p-4 font-mono text-xs text-slate-300 border border-white/5 flex items-start justify-between gap-4">
+              <div class="text-xs text-slate-500 uppercase tracking-wider">{block.title}</div>
+              <div class="bg-black/50 rounded-xl p-4 text-xs text-slate-300 border border-white/5 flex items-start justify-between gap-4">
                 <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
                 <button
                   type="button"
@@ -74,15 +69,27 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
   </div>
 </section>
 
+<style>
+  .install-tab {
+    color: var(--muted);
+    border-color: transparent;
+  }
+  .install-tab:hover {
+    color: var(--ink);
+  }
+  .install-tab[aria-selected="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--panel);
+  }
+</style>
+
 <script>
   import { trackEvent } from "../utils/analytics";
 
   // Tab switching
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-install-tab]");
   const panels = document.querySelectorAll<HTMLElement>("[data-install-panel]");
-
-  const activeClasses = ["text-cyan-400", "border-cyan-400", "bg-black/30"];
-  const inactiveClasses = ["text-slate-400", "border-transparent", "hover:text-white"];
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -91,8 +98,6 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
       tabs.forEach((t) => {
         const isActive = t === tab;
         t.setAttribute("aria-selected", String(isActive));
-        t.classList.remove(...(isActive ? inactiveClasses : activeClasses));
-        t.classList.add(...(isActive ? activeClasses : inactiveClasses));
       });
       panels.forEach((panel) => {
         panel.classList.toggle("hidden", panel.dataset.installPanel !== target);

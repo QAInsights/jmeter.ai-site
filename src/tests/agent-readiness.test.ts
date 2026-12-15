@@ -54,6 +54,12 @@ describe("Homepage Markdown middleware", () => {
     expect(body).toContain("# JMeter.AI");
     expect(body).toContain("https://jmeter.ai/openapi.json");
     expect(body).toContain("https://jmeter.ai/llms.txt");
+    for (const path of [
+      "design", "security", "jmeter-auto-correlation", "jmeter-ollama",
+      "jmeter-chatgpt", "jmeter-claude-code", "jmeter-mcp-server",
+    ]) {
+      expect(body).toContain(`https://jmeter.ai/${path}/`);
+    }
   });
 
   it("passes through to static HTML for Accept: text/html", () => {

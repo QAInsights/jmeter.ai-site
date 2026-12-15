@@ -39,7 +39,7 @@ const categoryIcons: Record<string, string> = {
     aria-label="Prompt categories"
   >
     <div class="px-3 py-3 border-b border-jm-border">
-      <p class="text-[10px] uppercase tracking-widest text-jm-text-muted font-semibold" style="font-family: 'JetBrains Mono', monospace;">
+      <p class="text-[10px] uppercase tracking-widest text-jm-text-muted font-semibold" style="font-family: var(--font-mono);">
         Categories
       </p>
     </div>
@@ -96,7 +96,7 @@ const categoryIcons: Record<string, string> = {
             stroke-linejoin="round"
             set:html={categoryIcons[cat.icon] ?? ""}
           />
-          <h3 class="text-base font-bold text-jm-text" style="font-family: 'Orbitron', sans-serif;">
+          <h3 class="text-base font-bold text-jm-text" style="font-family: var(--font-sans);">
             {cat.label}
           </h3>
           <span class="ml-auto text-xs text-jm-text-muted bg-jm-surface px-2 py-0.5 rounded-full border border-jm-border">

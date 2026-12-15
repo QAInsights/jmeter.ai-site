@@ -22,15 +22,45 @@ describe("Horizon web design", () => {
     expect(css).not.toContain("--color-brand-purple: #7928ca");
   });
 
-  it("uses a feather wordmark and follows the system theme until a visitor chooses one", () => {
+  it("uses a feather-only home link and follows the system theme until a visitor chooses one", () => {
     const header = read("src/components/Header.astro");
     const layout = read("src/layouts/JMeterLayout.astro");
-    expect(header).toContain("JMeter<span");
-    expect(header).toContain(".ai</span>");
+    expect(header).toMatch(/<a href="\/" aria-label="JMeter\.ai home"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/a>/);
+    expect(header).not.toContain("font-mono");
     expect(header).toContain("theme-toggle");
     expect(header).not.toContain("⚡");
     expect(layout).toContain("prefers-color-scheme: light");
     expect(layout).toContain("jmeter-ai-theme");
+    expect(layout).toContain('meta.dataset.themeColor === root.dataset.theme');
+  });
+
+  it("uses Trace typography, selection and browser chrome colors", () => {
+    const css = read("src/styles/global.css");
+    const head = read("src/components/SEOHead.astro");
+    const manifest = JSON.parse(read("public/site.webmanifest"));
+    expect(head).toContain("IBM+Plex+Sans:wght@400;500;600;700");
+    expect(head).not.toContain("IBM+Plex+Mono");
+    expect(head).not.toContain("family=Inter");
+    expect(css).not.toContain('"Inter"');
+    expect(css).toContain('--font-sans: "IBM Plex Sans",');
+    expect(css).toContain('--font-mono: "Open Mono",');
+    expect(css).toContain("--font-display: var(--font-sans);");
+    expect(css).toMatch(/::selection\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/);
+    expect(head).toContain('content="light dark"');
+    expect(head).toContain('content="#02102f" media="(prefers-color-scheme: dark)"');
+    expect(head).toContain('content="#fffcf9" media="(prefers-color-scheme: light)"');
+    expect(manifest.theme_color).toBe("#02102f");
+    expect(manifest.background_color).toBe("#02102f");
+  });
+
+  it("self-hosts Open Mono in the site’s monospace weights", () => {
+    const css = read("src/styles/global.css");
+    for (const [style, weight] of [["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700]]) {
+      const path = `/fonts/open-mono/OpenMono-${style}-latin.woff2`;
+      expect(css).toContain(`src: url("${path}") format("woff2");\n  font-weight: ${weight};`);
+      expect(readFileSync(resolve(root, `public${path}`)).toString("ascii", 0, 4)).toBe("wOF2");
+    }
+    expect(read("public/fonts/open-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
   });
 
   it("replaces the decorative hero animation with an accessible workload preview", () => {
