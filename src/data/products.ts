@@ -144,7 +144,7 @@ export const products: Product[] = [
     subtitleHighlight: "APACHE JMETER",
     subtitleSuffix: "",
     description:
-      "Go from workload targets to a tested plan inside Apache JMeter. Feather Wand 4.0 ships Workload Designer to model your load, Make it pass to repair failures with real JMeter checks, and Agent Mode to read and edit your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
+      "Feather Wand is the JMeter AI Agent. Go from workload targets to a tested plan inside Apache JMeter. Feather Wand 4.0 ships Workload Designer to model your load, Make it pass to repair failures with real JMeter checks, and Agent Mode to read and edit your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
     icon: "wand-sparkles",
     color: "#00e5ff",
     colorRgb: "0, 229, 255",
@@ -1583,8 +1583,9 @@ export const playlistConfig = {
 };
 
 export const siteConfig = {
-  title: "JMeter.AI - Performance Intelligence Suite",
-  description: "AI-powered plugins and learning resources for Apache JMeter. Feather Wand, Super Key, README Config, JMeter Studio, Prism, Perftractor, a 30-Day Performance Testing Challenge, LLM benchmarks, and a free Academy. Supercharge your performance testing workflow.",
+  title: "JMeter.AI",
+  headline: "JMeter AI Agent, Plugins & Performance Testing Tools",
+  description: "Explore Feather Wand, the JMeter AI Agent, plus open-source Apache JMeter plugins, performance testing calculators, and practical guides.",
   url: "https://jmeter.ai",
   author: "NaveenKumar Namachivayam",
   authorUrl: "https://qainsights.com",

@@ -71,12 +71,12 @@ const breadcrumbSchema = {
               {phase.days.map((day) => (
                 <a
                   href={`/challenge/day-${day.day}/`}
-                  class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group"
+                  class="bg-(--panel) border border-(--rule) rounded-xl p-4 group"
                 >
                   <div class="flex items-center gap-3">
                     <span class="text-xs text-(--accent) w-8 shrink-0">D{day.day}</span>
                     <span aria-hidden="true">{day.emoji}</span>
-                    <span class="font-semibold text-(--ink) group-hover:text-(--ink)">{day.title}</span>
+                    <span class="font-semibold text-(--ink) group-hover:underline">{day.title}</span>
                   </div>
                   <p class="mt-2 text-xs text-(--muted) leading-relaxed">{day.objective}</p>
                 </a>

@@ -44,9 +44,9 @@ const breadcrumbSchema = {
 
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {promptCategories.map((c) => (
-          <a href={`/prompts/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 hover:border-(--accent) transition group">
+          <a href={`/prompts/${c.id}/`} class="bg-(--panel) border border-(--rule) rounded-xl p-4 group">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-(--ink) group-hover:text-(--ink) text-sm">{c.label}</span>
+              <span class="font-semibold text-(--ink) group-hover:underline text-sm">{c.label}</span>
               <span class="text-[10px] text-(--accent) shrink-0">{c.prompts.length} prompts</span>
             </div>
             <p class="mt-1.5 text-xs text-(--muted)">{c.prompts[0]?.title}</p>

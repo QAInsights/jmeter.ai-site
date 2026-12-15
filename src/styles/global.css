@@ -99,9 +99,6 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.glass-panel-hover {
-  transition: border-color 150ms ease;
-}
 .gradient-text {
   background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #00f2fe 100%);
   -webkit-background-clip: text;
@@ -122,7 +119,7 @@
 }
 
 
-:root {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --page: var(--horizon-page-dark);
   --panel: var(--horizon-panel-dark);
@@ -137,7 +134,7 @@
   --hover: var(--horizon-hover-dark);
 }
 
-:root[data-theme="light"] {
+:root {
   color-scheme: light;
   --page: var(--horizon-page-light);
   --panel: var(--horizon-panel-light);
@@ -188,7 +185,7 @@ html {
   background: var(--accent);
 }
 
-/* ===== Viewfinder focus: four corner brackets on hover ===== */
+/* ===== Viewfinder focus: four corner brackets on keyboard focus ===== */
 .vf-focus {
   position: relative;
   isolation: isolate;
@@ -223,8 +220,6 @@ html {
   transform: scale(1.15);
   transition: opacity 0.18s ease 0.04s, transform 0.18s ease 0.04s;
 }
-.vf-focus:hover::before,
-.vf-focus:hover::after,
 .vf-focus:focus-visible::before,
 .vf-focus:focus-visible::after {
   opacity: 1;

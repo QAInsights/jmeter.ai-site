@@ -11,7 +11,7 @@ export function buildOpenApiSpec() {
       title: "JMeter.AI Public Catalog API",
       version: "1.0.0",
       description:
-        "Read-only JSON API for JMeter.AI products, Apache JMeter AI plugins, performance testing calculators, AI prompt templates, and the 30-Day Performance Testing Challenge. Rate limit: 60 requests per 60-second window per client, advertised via RFC RateLimit headers (RateLimit-Policy, RateLimit, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset) and Retry-After on HTTP 429.",
+        "Read-only JSON catalog for Feather Wand (the JMeter AI Agent), other Apache JMeter plugins, performance testing calculators, AI prompt templates, and the 30-Day Performance Testing Challenge. Rate limit: 60 requests per 60-second window per client, advertised via RFC RateLimit headers (RateLimit-Policy, RateLimit, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset) and Retry-After on HTTP 429.",
       contact: {
         name: "JMeter.AI (QAInsights)",
         url: SITE_URL,

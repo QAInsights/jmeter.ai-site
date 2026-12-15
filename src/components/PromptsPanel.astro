@@ -104,7 +104,7 @@ const categoryIcons: Record<string, string> = {
           {cat.prompts.map((prompt) => (
             <a
               href={`/prompts/${cat.id}/#prompt-${prompt.id}`}
-              class="prompt-card group flex items-center justify-between gap-4 rounded-lg border border-(--rule) bg-(--panel) px-4 py-3 hover:border-(--accent) transition-colors"
+              class="prompt-card group flex items-center justify-between gap-4 rounded-lg border border-(--rule) bg-(--panel) px-4 py-3"
             >
               <div class="min-w-0">
                 <h4 class="text-sm font-semibold text-(--ink) group-hover:text-(--accent) transition-colors">{prompt.title}</h4>
@@ -130,7 +130,7 @@ const categoryIcons: Record<string, string> = {
     <div class="border-t border-(--rule) px-6 py-5">
       <a
         href="/prompts/"
-        class="flex items-center justify-between gap-4 rounded-lg border border-(--rule) bg-(--panel) px-4 py-3 text-sm text-(--ink) hover:border-(--accent) transition-colors"
+        class="flex items-center justify-between gap-4 rounded-lg border border-(--rule) bg-(--panel) px-4 py-3 text-sm text-(--ink)"
       >
         <span><strong class="text-(--accent)">Browse all {totalPrompts} prompts</strong> by category in the LLM Hub.</span>
         <span class="shrink-0 text-(--accent)" aria-hidden="true">→</span>

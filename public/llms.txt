@@ -1,6 +1,6 @@
-# JMeter.AI - Performance Intelligence Suite
+# JMeter.AI
 
-> AI-Powered Tools and Plugins for Apache JMeter. Supercharge your performance testing workflow.
+> Explore Feather Wand, the JMeter AI Agent, plus open-source Apache JMeter plugins, performance testing calculators, and practical guides.
 
 JMeter.AI is a platform built by NaveenKumar Namachivayam (QAInsights) providing AI-powered plugins,
 tools, and learning resources for Apache JMeter - one of the world's most popular open-source
@@ -26,7 +26,7 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
 
 ## Products
 
-- [Feather Wand](https://jmeter.ai/products/feather-wand/): A full AI agent living inside Apache
+- [Feather Wand](https://jmeter.ai/products/feather-wand/): The JMeter AI Agent, running inside Apache
   JMeter (MIT license), requiring Apache JMeter 5.6.3+ on Java 17+. After installing, open the
   toolbar wand button, Ctrl+Shift+A (⌘⇧A on macOS), or Run → AI. Click Connect a provider
   on the welcome screen (or ⋯ → Connect a provider…), pick a provider, and for API-key providers paste an API key

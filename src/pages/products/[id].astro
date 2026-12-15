@@ -359,7 +359,7 @@ const jsonLdExtra =
                   </thead>
                   <tbody class="divide-y divide-(--rule)">
                     {product.toolComparison.rows.map((row) => (
-                      <tr class="transition-colors hover:bg-(--rule)">
+                      <tr>
                         <td class="px-5 py-3.5 text-(--text) font-medium align-top">{row.feature}</td>
                         {row.values.map((value, ci) => {
                           const startsYes = value === "Yes" || value.startsWith("Yes,");

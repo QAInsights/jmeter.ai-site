@@ -1,6 +1,6 @@
-# JMeter.AI — Performance Intelligence Suite
+# JMeter.AI
 
-Source code for [jmeter.ai](https://jmeter.ai) — the one place for people working with Apache JMeter and related performance testing tools.
+Source code for [jmeter.ai](https://jmeter.ai), home of Feather Wand (the JMeter AI Agent), Apache JMeter plugins, and performance testing tools.
 
 ## What's here
 
