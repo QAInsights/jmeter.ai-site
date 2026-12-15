@@ -63,6 +63,19 @@ describe("Horizon web design", () => {
     expect(read("public/fonts/open-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
   });
 
+  it("points the manifest and browser icon links at existing, versioned Horizon assets", () => {
+    const head = read("src/components/SEOHead.astro");
+    const { icons } = JSON.parse(read("public/site.webmanifest"));
+    expect(icons.length).toBeGreaterThan(0);
+    const browserLinks = [...head.matchAll(/<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)];
+    expect(browserLinks.length).toBeGreaterThan(0);
+    for (const src of [...icons.map(({ src }: { src: string }) => src), ...browserLinks.map(([, href]) => href)]) {
+      const url = new URL(src, "https://jmeter.ai");
+      expect(url.searchParams.get("v")).toBe("horizon");
+      expect(readFileSync(resolve(root, `public${url.pathname}`)).length).toBeGreaterThan(0);
+    }
+  });
+
   it("replaces the decorative hero animation with an accessible workload preview", () => {
     const hero = read("src/components/Hero.astro");
     expect(hero).toContain("Workload preview");
