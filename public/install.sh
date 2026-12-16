@@ -196,6 +196,19 @@ resolve_latest_tag_redirect() {
   printf '%s\n' "$tag"
 }
 
+java_install_hint() {
+  cat >&2 <<'EOF'
+How to install Java 21 LTS (or 17+):
+  macOS (Homebrew):  brew install --cask temurin@21
+  Debian / Ubuntu:   sudo apt-get update && sudo apt-get install -y openjdk-21-jdk
+  RHEL / Fedora:     sudo dnf install -y java-21-openjdk
+  Other platforms:   https://adoptium.net/
+
+If Java 17+ is already installed elsewhere, set JAVA_HOME and re-run:
+  export JAVA_HOME=/path/to/jdk-21
+EOF
+}
+
 check_java() {
   JAVA_BIN=""
   if [ -n "$LAUNCHER_JAVA_HOME" ] && [ -x "${LAUNCHER_JAVA_HOME}/bin/java" ]; then
@@ -209,6 +222,7 @@ check_java() {
   fi
 
   if [ -z "$JAVA_BIN" ]; then
+    java_install_hint
     fail "Java 17 or newer is required, but 'java' was not found on PATH or in JAVA_HOME. Install Java 17+ from https://adoptium.net/ and re-run."
   fi
 
@@ -233,6 +247,7 @@ $java_output"
   fi
 
   if [ "$java_major" -lt 17 ]; then
+    java_install_hint
     fail "Java 17 or newer is required (found Java $java_raw at $JAVA_BIN). Feather Wand is compiled for Java 17 (class version 61) and will not load on Java $java_major. Install Java 17+ from https://adoptium.net/ and re-run."
   fi
 
@@ -535,7 +550,7 @@ main() {
   fi
   info ""
   info "Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A (Cmd+Shift+A on macOS), or Run -> AI."
-  info "Includes 10 free messages with Feather Wand Free — no API key required."
+  info "Includes 25 free messages/month with Feather Wand Free — no API key required."
 }
 
 main "$@"

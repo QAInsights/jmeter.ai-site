@@ -23,7 +23,7 @@ const others = promptCategories.filter((c) => c.id !== category.id);
 
 const title = isJMeterScripts ? "JMeter Script Generation: AI Prompts" : `${category.label} | AI Prompts for Performance Engineers`;
 const description = isJMeterScripts
-  ? `${category.prompts.length} copy-ready prompts for Apache JMeter test plans and JMX scripts. Try Feather Wand Free inside JMeter with 10 messages and no API key.`
+  ? `${category.prompts.length} copy-ready prompts for Apache JMeter test plans and JMX scripts. Try Feather Wand Free inside JMeter with 25 free messages/month and no API key.`
   : `${category.prompts.length} copy-ready AI prompts for ${category.label.toLowerCase()} in JMeter, k6, and Gatling. Part of the JMeter.AI LLM Hub.`;
 const pageUrl = `${siteConfig.url}/prompts/${category.id}/`;
 const calloutTitle = isJMeterScripts ? "Try an AI prompt inside JMeter" : "Run these prompts inside JMeter";

@@ -2,7 +2,14 @@
 import JMeterLayout from "../layouts/JMeterLayout.astro";
 import { installMethods } from "../data/products";
 import {
-  featherWandFreeDetails, featherWandFreeSummary, featherWandInstallAnchor, featherWandInstallHowTo, featherWandInstallSteps,
+  featherWandFreeDetails,
+  featherWandFreeSummary,
+  featherWandInstallAnchor,
+  featherWandInstallHowTo,
+  featherWandInstallSteps,
+  featherWandLatestVersion,
+  featherWandOneCommandUnix,
+  featherWandOneCommandWin,
 } from "../data/feather-wand-install";
 
 const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual users with a 30-second ramp-up. What should I check before running it?";
@@ -11,7 +18,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
 <JMeterLayout
   title="Install the Feather Wand AI Plugin for JMeter"
   titleSuffix="JMeter.AI"
-  description="Follow the JMeter Plugins Manager steps to install Feather Wand, then send 10 free chat messages without an API key. ChatGPT/Codex setup is optional."
+  description="Install Feather Wand for Apache JMeter in one command or via Plugins Manager, then get 25 free chat messages/month without an API key. ChatGPT/Codex setup is optional."
   jsonLdExtra={[featherWandInstallHowTo]}
 >
   <main class="px-6 py-12 md:py-16">
@@ -26,10 +33,52 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         </p>
 
         <nav aria-label="Quickstart sections" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-(--accent)">
-          <a class="underline underline-offset-4" href={`#${featherWandInstallAnchor}`}>Plugins Manager steps</a>
+          <a class="underline underline-offset-4" href="#one-command">One-command install</a>
+          <a class="underline underline-offset-4" href={`#${featherWandInstallAnchor}`}>Plugins Manager</a>
+          <a class="underline underline-offset-4" href="#upgrade">Upgrade to v{featherWandLatestVersion}</a>
           <a class="underline underline-offset-4" href="#chatgpt">Use ChatGPT/Codex</a>
-          <a class="underline underline-offset-4" href="#install-alternatives">CLI or JAR installation</a>
+          <a class="underline underline-offset-4" href="#install-alternatives">CLI or JAR</a>
         </nav>
+      </section>
+
+      <section id="one-command" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Install in one command (fastest)</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Windows · macOS · Linux</span>
+        </div>
+        <p class="text-sm text-(--muted)">
+          Automatically detects <code class="text-(--text)">JMETER_HOME</code>, verifies Java 17+ (and prints copy-paste install steps if Java is older), checks the JAR SHA-256 digest, and removes older <code class="text-(--text)">jmeter-agent-*.jar</code> releases in <code class="text-(--text)">lib/ext/</code>.
+        </p>
+        <div class="space-y-3">
+          <div class="space-y-1.5">
+            <div class="text-xs text-(--accent) font-semibold uppercase tracking-wider">Windows PowerShell</div>
+            <div class="rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
+              <pre class="whitespace-pre-wrap break-all leading-relaxed font-mono">{featherWandOneCommandWin}</pre>
+              <button
+                type="button"
+                data-qs-copy={featherWandOneCommandWin}
+                data-copy-method="one_command_windows"
+                class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--ink) transition"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-xs text-(--muted) uppercase tracking-wider">macOS / Linux</div>
+            <div class="rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
+              <pre class="whitespace-pre-wrap break-all leading-relaxed font-mono">{featherWandOneCommandUnix}</pre>
+              <button
+                type="button"
+                data-qs-copy={featherWandOneCommandUnix}
+                data-copy-method="one_command_unix"
+                class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--ink) transition"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id={featherWandInstallAnchor} class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
@@ -46,6 +95,24 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         <p class="text-sm text-(--muted)">{featherWandFreeDetails}</p>
       </section>
 
+      <section id="upgrade" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Upgrade to Feather Wand v{featherWandLatestVersion}</h2>
+        <p class="text-sm text-(--muted) leading-relaxed">
+          Upgrading from an earlier release unlocks the <strong class="text-(--text)">10-turn Guided First Run</strong>,{" "}
+          <strong class="text-(--text)">Agent Plan Review</strong> before edits apply, <strong class="text-(--text)">Smoke Run Cards</strong>, the{" "}
+          <strong class="text-(--text)">Sessions sidebar</strong>, the built-in live-GUI <strong class="text-(--text)">MCP server</strong>, and{" "}
+          <strong class="text-(--text)">25 free chat messages/month</strong>.
+        </p>
+        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--text)">
+          <li>
+            <strong class="text-(--ink)">Via JMeter Plugins Manager:</strong> Open <strong class="text-(--ink)">Options → Plugins Manager → Upgrades</strong>, select <strong class="text-(--ink)">Feather Wand: JMeter AI Agent</strong>, then click <strong class="text-(--ink)">Apply Changes and Restart JMeter</strong>.
+          </li>
+          <li>
+            <strong class="text-(--ink)">Via one-command installer:</strong> Re-run the Windows PowerShell or macOS/Linux command in <a class="text-(--accent) underline" href="#one-command">Install in one command</a> above — it automatically removes older <code class="text-(--accent)">jmeter-agent-*.jar</code> files and installs v{featherWandLatestVersion}.
+          </li>
+        </ol>
+      </section>
+
       <section class="space-y-4">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Your first prompt in Feather Wand Free</h2>
         <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-3">
@@ -53,7 +120,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
             <blockquote class="text-(--accent) text-sm max-w-xl">{firstPrompt}</blockquote>
             <button type="button" data-qs-copy={firstPrompt} data-copy-method="first_prompt" class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--accent) text-xs transition">Copy prompt</button>
           </div>
-          <p class="text-sm text-(--muted)">Free chat explains the steps without changing your test plan. Don’t include secrets in prompts.</p>
+          <p class="text-sm text-(--muted)">Monthly Free chat explains the steps without changing your test plan; the separate Guided First Run Agent Mode allowance builds and runs a starter plan. Don’t include secrets in prompts.</p>
         </div>
       </section>
 
@@ -72,7 +139,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
       <section id="install-alternatives" class="space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Other install methods: CLI or JAR</h2>
         {
-          installMethods.filter((method) => method.id !== "plugins-manager").map((method) => (
+          installMethods.filter((method) => method.id !== "plugins-manager" && method.id !== "one-command").map((method) => (
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-4">
               <div>
                 <h3 class="text-lg font-bold text-(--ink)">{method.label}</h3>
@@ -148,7 +215,18 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         try {
           await navigator.clipboard.writeText(text);
         } catch {
-          return;
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          } catch {
+            return;
+          }
         }
         trackEvent("install_command_copy", { method: btn.dataset.copyMethod, location: "quickstart" });
         const original = btn.textContent;
