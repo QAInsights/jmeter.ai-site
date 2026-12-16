@@ -51,19 +51,21 @@ const navLinks = [
         <div
           id="header-testimonial-tooltip"
           role="tooltip"
-          class="pointer-events-none group-data-[open=true]:pointer-events-auto fixed inset-x-4 top-[65px] md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:mt-2 md:w-64 rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-xs font-normal leading-snug text-(--ink) shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible group-data-[open=true]:opacity-100 group-data-[open=true]:visible"
+          class="pointer-events-none fixed inset-x-4 top-[65px] md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:pt-2 md:w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:visible group-data-[open=true]:pointer-events-auto group-data-[dismissed=true]:!opacity-0 group-data-[dismissed=true]:!invisible group-data-[dismissed=true]:!pointer-events-none"
         >
-          <p class="font-semibold text-(--ink)">Share a testimonial</p>
-          <p class="mt-0.5 text-(--text)">Submit a testimonial to enter a raffle for a free 1-year JetBrains license.</p>
-          <a
-            href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
-            data-nav-event="testimonial"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-1.5 hidden group-data-[open=true]:inline-flex items-center gap-1 font-semibold text-(--accent) underline underline-offset-2"
-          >
-            Open form <span aria-hidden="true">↗</span>
-          </a>
+          <div class="rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-xs font-normal leading-snug text-(--ink) shadow-lg">
+            <p class="font-semibold text-(--ink)">Share a testimonial</p>
+            <p class="mt-0.5 text-(--text)">Submit a testimonial to enter a raffle for a free 1-year JetBrains license.</p>
+            <a
+              href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
+              data-nav-event="testimonial"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1.5 hidden group-data-[open=true]:inline-flex items-center gap-1 font-semibold text-(--accent) underline underline-offset-2"
+            >
+              Open form <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -262,7 +264,16 @@ const navLinks = [
     testimonialTrigger.addEventListener("click", (event) => {
       if (window.matchMedia("(hover: none)").matches && testimonialWrap.dataset.open !== "true") {
         event.preventDefault();
+        delete testimonialWrap.dataset.dismissed;
         testimonialWrap.dataset.open = "true";
+      }
+    });
+    testimonialWrap.addEventListener("pointerleave", () => {
+      delete testimonialWrap.dataset.dismissed;
+    });
+    testimonialWrap.addEventListener("focusout", (event) => {
+      if (!testimonialWrap.contains(event.relatedTarget as Node | null)) {
+        delete testimonialWrap.dataset.dismissed;
       }
     });
     document.addEventListener("click", (event) => {
@@ -271,8 +282,12 @@ const navLinks = [
       }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (
+        event.key === "Escape" &&
+        (testimonialWrap.dataset.open === "true" || testimonialWrap.matches(":hover, :focus-within"))
+      ) {
         closeTestimonialTooltip();
+        testimonialWrap.dataset.dismissed = "true";
       }
     });
   }
