@@ -33,19 +33,39 @@ const navLinks = [
     </nav>
 
     <div class="flex items-center gap-1 sm:gap-3">
-      <a
-        href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
-        data-nav-event="testimonial"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share a testimonial (enter a raffle to win a free 1-year JetBrains license)"
-        title="Share a testimonial (enter a raffle to win a free 1-year JetBrains license)"
-        class="vf-focus hidden md:flex items-center justify-center gap-1.5 min-h-8 min-w-8 px-2 lg:px-3 py-1.5 text-xs font-medium rounded-lg border border-(--rule) bg-(--panel) text-(--accent) hover:bg-(--rule) transition"
-      >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-      </a>
+      <div class="relative group flex items-center" data-testimonial-tooltip-wrap>
+        <a
+          href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
+          data-nav-event="testimonial"
+          data-testimonial-trigger
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share a testimonial (enter a raffle to win a free 1-year JetBrains license)"
+          aria-describedby="header-testimonial-tooltip"
+          class="vf-focus flex items-center justify-center gap-1.5 min-h-8 min-w-8 px-2 lg:px-3 py-1.5 text-xs font-medium rounded-lg border border-(--rule) bg-(--panel) text-(--accent) hover:bg-(--rule) transition"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </a>
+        <div
+          id="header-testimonial-tooltip"
+          role="tooltip"
+          class="pointer-events-none group-data-[open=true]:pointer-events-auto fixed inset-x-4 top-[65px] md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:mt-2 md:w-64 rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-xs font-normal leading-snug text-(--ink) shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible group-data-[open=true]:opacity-100 group-data-[open=true]:visible"
+        >
+          <p class="font-semibold text-(--ink)">Share a testimonial</p>
+          <p class="mt-0.5 text-(--text)">Submit a testimonial to enter a raffle for a free 1-year JetBrains license.</p>
+          <a
+            href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
+            data-nav-event="testimonial"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1.5 hidden group-data-[open=true]:inline-flex items-center gap-1 font-semibold text-(--accent) underline underline-offset-2"
+          >
+            Open form <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
       <a
         href="https://buymeacoffee.com/qainsights"
@@ -143,6 +163,21 @@ const navLinks = [
         ))
       }
     </nav>
+    <a
+      href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
+      data-nav-event="testimonial"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mobile-nav-link block rounded-lg border border-(--rule) bg-(--panel) px-4 py-3 transition hover:border-(--accent)"
+    >
+      <span class="flex items-center justify-between text-sm font-semibold text-(--ink)">
+        <span>Share a testimonial</span>
+        <span class="text-xs text-(--accent)" aria-hidden="true">↗</span>
+      </span>
+      <span class="mt-1 block text-xs leading-snug text-(--muted)">
+        Submit a testimonial to enter a raffle for a free 1-year JetBrains license.
+      </span>
+    </a>
   </div>
 </header>
 
@@ -217,4 +252,28 @@ const navLinks = [
       trackEvent("feather_wand_install_click", { location: el.dataset.location, link_url: el.href });
     });
   });
+
+  const testimonialWrap = document.querySelector<HTMLElement>("[data-testimonial-tooltip-wrap]");
+  const testimonialTrigger = testimonialWrap?.querySelector<HTMLAnchorElement>("[data-testimonial-trigger]");
+  if (testimonialWrap && testimonialTrigger) {
+    const closeTestimonialTooltip = () => {
+      testimonialWrap.dataset.open = "false";
+    };
+    testimonialTrigger.addEventListener("click", (event) => {
+      if (window.matchMedia("(hover: none)").matches && testimonialWrap.dataset.open !== "true") {
+        event.preventDefault();
+        testimonialWrap.dataset.open = "true";
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (testimonialWrap.dataset.open === "true" && !testimonialWrap.contains(event.target as Node)) {
+        closeTestimonialTooltip();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeTestimonialTooltip();
+      }
+    });
+  }
 </script>
