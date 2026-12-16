@@ -8,19 +8,19 @@ const attributionFor = (testimonial: Testimonial) =>
   [testimonial.role, testimonial.company].filter(Boolean).join(" · ");
 ---
 
-{
-  hasTestimonials && (
-    <section id="testimonials" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
-      <div class="text-center space-y-4 mb-12">
-        <p class="text-(--accent) text-xs tracking-[0.25em] uppercase">Testimonials</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-(--ink) tracking-tight">
-          Real work, <span class="text-(--accent)">real feedback</span>
-        </h2>
-        <p class="text-(--muted) max-w-2xl mx-auto">
-          Practical feedback from engineers using JMeter.AI tools in real performance testing workflows.
-        </p>
-      </div>
+<section id="testimonials" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
+  <div class="text-center space-y-4 mb-12">
+    <p class="text-(--accent) text-xs tracking-[0.25em] uppercase">Testimonials</p>
+    <h2 class="text-3xl md:text-5xl font-bold text-(--ink) tracking-tight">
+      Real work, <span class="text-(--accent)">real feedback</span>
+    </h2>
+    <p class="text-(--muted) max-w-2xl mx-auto">
+      Practical feedback from engineers using JMeter.AI tools in real performance testing workflows.
+    </p>
+  </div>
 
+  {
+    hasTestimonials && (
       <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {testimonials.map((testimonial) => (
           <li class="h-full">
@@ -49,19 +49,22 @@ const attributionFor = (testimonial: Testimonial) =>
           </li>
         ))}
       </ul>
+    )
+  }
 
-      <div class="text-center mt-10">
-        <a
-          href={testimonialFormUrl}
-          data-nav-event="testimonial"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-(--panel) border border-(--rule) hover:bg-(--rule) text-(--accent) font-medium transition"
-        >
-          Share your experience
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-  )
-}
+  <div class="text-center mt-10 space-y-3">
+    <a
+      href={testimonialFormUrl}
+      data-nav-event="testimonial"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-(--panel) border border-(--rule) hover:bg-(--rule) text-(--accent) font-medium transition"
+    >
+      Share your experience
+      <span aria-hidden="true">→</span>
+    </a>
+    <p class="text-sm text-(--muted)">
+      Submit a testimonial to enter a raffle for a free 1-year JetBrains license.
+    </p>
+  </div>
+</section>
