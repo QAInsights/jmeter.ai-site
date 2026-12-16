@@ -85,10 +85,19 @@ function Install-FeatherWand {
     }
 
     if (-not $javaInfo) {
+        $javaHint = @(
+            'Install Java 21 LTS (or 17+) in PowerShell with winget:',
+            '  winget install EclipseAdoptium.Temurin.21.JDK',
+            'Or download an installer from https://adoptium.net/, then open a new PowerShell window and re-run.',
+            '',
+            'If Java 17+ is already installed in another folder, point JMeter at it and re-run:',
+            '  $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21..."',
+            '  $env:JM_LAUNCH = "$env:JAVA_HOME\bin\java.exe"'
+        ) -join "`n"
         if ($fallbackFound) {
-            throw "Java 17 or newer is required (found Java $($fallbackFound.Raw) at $($fallbackFound.Bin)). Feather Wand is compiled for Java 17 (class version 61) and will not load on Java $($fallbackFound.Major). Install Java 17+ from https://adoptium.net/ and re-run."
+            throw "Java 17 or newer is required (found Java $($fallbackFound.Raw) at $($fallbackFound.Bin)). Feather Wand is compiled for Java 17 (class version 61) and will not load on Java $($fallbackFound.Major).`n`n$javaHint"
         }
-        throw "Java 17 or newer is required, but 'java' was not found on PATH or in JAVA_HOME. Install Java 17+ from https://adoptium.net/ and re-run."
+        throw "Java 17 or newer is required, but 'java' was not found on PATH or in JAVA_HOME.`n`n$javaHint"
     }
 
     $javaBin = $javaInfo.Bin
@@ -353,7 +362,7 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
         }
         Write-Host ''
         Write-Host 'Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A, or Run -> AI.'
-        Write-Host 'Includes 10 free messages with Feather Wand Free — no API key required.'
+        Write-Host 'Includes 25 free messages/month with Feather Wand Free — no API key required.'
     } finally {
         if (Test-Path -LiteralPath $tmpFile) {
             Remove-Item -LiteralPath $tmpFile -Force -ErrorAction SilentlyContinue

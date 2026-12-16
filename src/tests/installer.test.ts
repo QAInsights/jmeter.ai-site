@@ -75,10 +75,24 @@ describe("One-command installer scripts", () => {
         });
         expect(res.status).toBe(1);
         expect(res.stderr).toContain("Java 17 or newer is required");
+        expect(res.stderr).toContain("brew install --cask temurin@21");
+        expect(res.stderr).toContain("openjdk-21-jdk");
+        expect(res.stderr).toContain("java-21-openjdk");
+        expect(res.stderr).toContain("export JAVA_HOME=");
       }
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("includes Windows Java hints and monthly free summary across installers", () => {
+    const ps1Content = readFileSync(INSTALL_PS1, "utf-8");
+    const shContent = readFileSync(INSTALL_SH, "utf-8");
+
+    expect(ps1Content).toContain("winget install EclipseAdoptium.Temurin.21.JDK");
+    expect(ps1Content).toContain("JM_LAUNCH");
+    expect(ps1Content).toContain("25 free messages/month");
+    expect(shContent).toContain("25 free messages/month");
   });
 
   it("rejects an invalid explicit JMETER_HOME", () => {

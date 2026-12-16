@@ -50,9 +50,9 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   Latest release: v4.0.6 (December 13, 2026) adds a Sessions sidebar, a guided first run, smoke run
   cards in chat, agent plan review before apply, a message queue, a pop-out panel, and a command
   palette.
-  Feather Wand Free (https://jmeter.ai/feather-wand-free/): 10 one-time chat messages with no
-  account or API key, selected automatically when no provider is configured; the guided first run
-  includes one Agent Mode run. Disable with jmeter.ai.starter.enabled=false.
+  Feather Wand Free (https://jmeter.ai/feather-wand-free/): 25 free chat messages/month (resets
+  monthly) with no account or API key, selected automatically when no provider is configured, plus
+  a separate 10-turn Guided First Run Agent Mode allowance. Disable with jmeter.ai.starter.enabled=false.
   Built-in MCP server: Run > Feather Wand MCP Server starts a Model Context Protocol server inside
   JMeter at http://127.0.0.1:7397/mcp, exposing the Agent Mode tools to Claude Code, Cursor, Codex,
   and other MCP clients. No AI provider key is needed in Feather Wand; the client brings its own

@@ -1,15 +1,14 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import { featherWandOneCommandUnix, featherWandOneCommandWin } from "../../data/feather-wand-install";
 
-const oneCmdNix = "curl -fsSL https://jmeter.ai/install.sh | sh";
-const oneCmdWin = "irm https://jmeter.ai/install.ps1 | iex";
 const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
 const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
 
 const included = [
   {
-    title: "10 free chat messages",
-    description: "Every new install starts with 10 AI chat messages. No account, credit card, or API key is needed.",
+    title: "25 free chat messages/month",
+    description: "Every install gets 25 AI chat messages per month (resets monthly). No account, credit card, or API key is needed.",
     icon: "💬",
   },
   {
@@ -24,7 +23,7 @@ const included = [
   },
   {
     title: "A clear upgrade path",
-    description: "Free chat is chat-only, plus one guided Agent run on first launch. Connect Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, or another supported provider for unlimited chat and Agent Mode.",
+    description: "Free chat is chat-only, plus a separate 10-turn Guided First Run Agent Mode allowance. Connect Claude, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, or another supported provider for unlimited chat and full Agent Mode.",
     icon: "🚀",
   },
 ];
@@ -40,11 +39,11 @@ const prompts = [
 const faqs = [
   {
     question: "Is Feather Wand free?",
-    answer: "Yes. The plugin is free and open source under the MIT license. Feather Wand Free adds 10 chat messages with no API key, and you can continue free with local Ollama models or OpenCode free models.",
+    answer: "Yes. The plugin is free and open source under the MIT license. Feather Wand Free includes 25 chat messages per month (resets monthly) with no API key, plus a separate 10-turn Guided First Run Agent Mode allowance, and you can continue free with local Ollama models or OpenCode free models.",
   },
   {
     question: "Do I need an API key to start?",
-    answer: "No. Feather Wand Free is selected automatically when no provider is configured. You need your own provider for unlimited chat and Agent Mode.",
+    answer: "No. Feather Wand Free is selected automatically when no provider is configured. You need your own provider for unlimited chat and ongoing Agent Mode.",
   },
   {
     question: "Which model powers Feather Wand Free?",
@@ -52,11 +51,11 @@ const faqs = [
   },
   {
     question: "Does Feather Wand Free support Agent Mode?",
-    answer: "Free chat does not use Agent Mode. Since v4.0.6, the guided first run includes one Agent Mode run on Free that builds, asserts, and runs a starter test plan. Connect a supported provider when you want the agent to edit your own test plans through tool calls.",
+    answer: "Ongoing Free chat does not use Agent Mode. Since v4.0.6, the Guided First Run includes a separate 10-turn Agent Mode allowance that builds, asserts, and runs a starter test plan without reducing your 25 monthly chat messages. Connect a supported provider when you want the agent to edit your own test plans through tool calls.",
   },
   {
-    question: "What happens after the 10 free messages?",
-    answer: "Feather Wand prompts you to connect a provider. You can use a cloud API key, OpenRouter, a local Ollama model, or provider credentials already managed by a supported CLI.",
+    question: "What happens after the 25 monthly free messages?",
+    answer: "Feather Wand shows when your allowance resets next month and prompts you to connect a provider. You can use a cloud API key, OpenRouter, a local Ollama model, or provider credentials already managed by a supported CLI.",
   },
   {
     question: "Can my organization turn Free off?",
@@ -70,7 +69,7 @@ const jsonLdExtra = [
     "@id": "https://jmeter.ai/feather-wand-free/#webpage",
     name: "Feather Wand Free",
     url: "https://jmeter.ai/feather-wand-free/",
-    description: "Use AI inside Apache JMeter with 10 free Feather Wand chat messages and no API key.",
+    description: "Use AI inside Apache JMeter with 25 free Feather Wand chat messages per month and no API key.",
     inLanguage: "en-US",
     isPartOf: { "@id": "https://jmeter.ai/#website" },
     about: { "@id": "https://jmeter.ai/#feather-wand" },
@@ -97,7 +96,7 @@ const jsonLdExtra = [
 
 <JMeterLayout
   title="Feather Wand Free: AI in JMeter with no API key"
-  description="Try AI inside Apache JMeter with Feather Wand Free. Get 10 chat messages with no account, credit card, or API key, then connect your own provider when ready."
+  description="Try AI inside Apache JMeter with Feather Wand Free. Get 25 chat messages per month (resets monthly) with no account, credit card, or API key, then connect your own provider when ready."
   includeProductFaqs={false}
   jsonLdExtra={jsonLdExtra}
 >
@@ -116,7 +115,7 @@ const jsonLdExtra = [
               <span class="text-(--accent)">Zero setup to start.</span>
             </h1>
             <p class="text-(--muted) leading-relaxed max-w-3xl text-base md:text-lg">
-              Feather Wand Free gives every new install <strong class="text-(--text)">10 AI chat messages</strong> inside Apache JMeter. Open the plugin and ask about the test plan you are working on today. No account. No credit card. No provider key.
+              Feather Wand Free gives every install <strong class="text-(--text)">25 AI chat messages per month</strong> (resets monthly) inside Apache JMeter, plus a separate 10-turn Guided First Run Agent Mode trial. Open the plugin and ask about the test plan you are working on today. No account. No credit card. No provider key.
             </p>
           </div>
 
@@ -131,7 +130,7 @@ const jsonLdExtra = [
 
           <div class="grid grid-cols-3 gap-3 max-w-2xl">
             <div class="bg-(--panel) border border-(--rule) rounded-xl p-4">
-              <div class="text-3xl font-extrabold text-(--accent)">10</div>
+              <div class="text-3xl font-extrabold text-(--accent)">25/mo</div>
               <div class="text-[10px] tracking-widest text-(--muted) mt-1">FREE MESSAGES</div>
             </div>
             <div class="bg-(--panel) border border-(--rule) rounded-xl p-4">
@@ -160,7 +159,7 @@ const jsonLdExtra = [
             <div class="rounded-xl bg-(--panel) border border-(--rule) p-4 space-y-3">
               <p class="text-xs text-(--accent)">Feather Wand Free</p>
               <p class="text-sm text-(--text) leading-relaxed">I found three risks: no response assertion on login, a hard-coded token in the next request, and a results tree listener that can consume memory at scale.</p>
-              <p class="text-[11px] text-(--muted)">9 free messages remaining · Connect a provider</p>
+              <p class="text-[11px] text-(--muted)">24 free messages remaining this month · Connect a provider</p>
             </div>
           </div>
         </div>
@@ -190,14 +189,14 @@ const jsonLdExtra = [
           <p class="text-xs text-(--muted)">Detects JMETER_HOME, checks Java 17+, and downloads the latest verified JAR into <code class="text-(--text)">lib/ext/</code>.</p>
           <div class="space-y-2">
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--accent) shrink-0 uppercase">macOS / Linux</span>
-              <code class="text-xs sm:text-sm text-(--accent) break-all flex-1">{oneCmdNix}</code>
-              <button type="button" data-fw-copy={oneCmdNix} data-copy-method="one_command_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--accent) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-[11px] text-(--accent) shrink-0 uppercase">PowerShell</span>
+              <code class="text-xs sm:text-sm text-(--accent) break-all flex-1">{featherWandOneCommandWin}</code>
+              <button type="button" data-fw-copy={featherWandOneCommandWin} data-copy-method="one_command_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--accent) hover:bg-(--rule) text-xs">Copy</button>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--muted) shrink-0 uppercase">PowerShell</span>
-              <code class="text-xs sm:text-sm text-(--text) break-all flex-1">{oneCmdWin}</code>
-              <button type="button" data-fw-copy={oneCmdWin} data-copy-method="one_command_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-[11px] text-(--muted) shrink-0 uppercase">macOS / Linux</span>
+              <code class="text-xs sm:text-sm text-(--text) break-all flex-1">{featherWandOneCommandUnix}</code>
+              <button type="button" data-fw-copy={featherWandOneCommandUnix} data-copy-method="one_command_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs">Copy</button>
             </div>
           </div>
 
@@ -229,7 +228,7 @@ const jsonLdExtra = [
         <div class="space-y-3 max-w-3xl">
           <p class="text-xs tracking-widest text-(--accent) uppercase">What you get</p>
           <h2 class="text-2xl md:text-4xl font-extrabold text-(--ink) tracking-tight">A real test drive, not a demo video</h2>
-          <p class="text-(--muted) leading-relaxed">Use your allowance against the JMeter plan already open on your desktop. The value is in the context: assertions, samplers, variables, extractors, listeners, and workload settings.</p>
+          <p class="text-(--muted) leading-relaxed">Use your monthly allowance against the JMeter plan already open on your desktop. The value is in the context: assertions, samplers, variables, extractors, listeners, and workload settings.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {included.map((item) => (
@@ -245,7 +244,7 @@ const jsonLdExtra = [
       <section class="grid lg:grid-cols-2 gap-8 items-start">
         <div class="space-y-5">
           <div class="space-y-3">
-            <p class="text-xs tracking-widest text-(--accent) uppercase">Spend your 10 messages well</p>
+            <p class="text-xs tracking-widest text-(--accent) uppercase">Spend your 25 monthly messages well</p>
             <h2 class="text-2xl md:text-4xl font-extrabold text-(--ink) tracking-tight">Prompts worth trying first</h2>
           </div>
           <div class="space-y-3">
@@ -275,7 +274,7 @@ const jsonLdExtra = [
               <tbody class="divide-y divide-(--rule)">
                 <tr>
                   <td class="px-5 py-3.5 text-(--text) font-medium">Messages</td>
-                  <td class="px-5 py-3.5 text-(--muted)">10 per install</td>
+                  <td class="px-5 py-3.5 text-(--muted)">25 / month (resets monthly)</td>
                   <td class="px-5 py-3.5 text-(--muted)">Provider limit</td>
                 </tr>
                 <tr>
@@ -285,7 +284,7 @@ const jsonLdExtra = [
                 </tr>
                 <tr>
                   <td class="px-5 py-3.5 text-(--text) font-medium">Agent Mode and tool calls</td>
-                  <td class="px-5 py-3.5 text-(--accent)">One guided first-run Agent run</td>
+                  <td class="px-5 py-3.5 text-(--accent)">10-turn Guided First Run Agent run</td>
                   <td class="px-5 py-3.5 text-(--accent)">Yes, with supported providers</td>
                 </tr>
                 <tr>
@@ -337,7 +336,7 @@ const jsonLdExtra = [
           <div class="flex-1 space-y-2">
             <p class="text-xs tracking-widest text-(--accent) uppercase">Ready when you are</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-(--ink) tracking-tight">Install it. Open your plan. Ask the first question.</h2>
-            <p class="text-sm text-(--muted) leading-relaxed max-w-2xl">When the free messages run out, connect your own provider for unlimited chat and Agent Mode, or keep a fully local workflow with Ollama.</p>
+            <p class="text-sm text-(--muted) leading-relaxed max-w-2xl">When your monthly free messages run out, wait for next month’s reset or connect your own provider for unlimited chat and Agent Mode — or keep a fully local workflow with Ollama.</p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
             <a href="#install" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)">Install Free</a>
