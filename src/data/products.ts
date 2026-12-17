@@ -139,7 +139,7 @@ export const products: Product[] = [
   {
     id: "feather-wand",
     name: "Feather Wand",
-    tagline: "Feather Wand 4.0: design workloads. Fix failures. Let your agent act.",
+    tagline: "Feather Wand: Build, Debug, and Fix JMeter Tests with AI.",
     subtitlePrefix: "AI-POWERED INTELLIGENCE FOR",
     subtitleHighlight: "APACHE JMETER",
     subtitleSuffix: "",
@@ -1584,7 +1584,7 @@ export const playlistConfig = {
 
 export const siteConfig = {
   title: "JMeter.AI",
-  headline: "JMeter AI Agent, Plugins & Performance Testing Tools",
+  headline: "Feather Wand: Build, Debug, and Fix JMeter Tests with AI",
   description: "Explore Feather Wand, the JMeter AI Agent, plus open-source Apache JMeter plugins, performance testing calculators, and practical guides.",
   url: "https://jmeter.ai",
   author: "NaveenKumar Namachivayam",

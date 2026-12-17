@@ -8,7 +8,7 @@ describe("Feather Wand 4.0", () => {
 
   it("promotes shipped features rather than an upcoming release", () => {
     expect(product.upcomingRelease).toBeUndefined();
-    expect(product.tagline).toContain("4.0");
+    expect(product.tagline).toBe("Feather Wand: Build, Debug, and Fix JMeter Tests with AI.");
     expect(product.description).toContain("4.0 ships");
     for (const title of ["Workload Designer", "Make it pass", "Agent Mode"]) {
       expect(feature(title).description.length).toBeGreaterThan(0);
