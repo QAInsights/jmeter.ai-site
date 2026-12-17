@@ -103,14 +103,12 @@ describe("Horizon web design", () => {
     }
   });
 
-  it("replaces the decorative hero animation with an accessible workload preview", () => {
+  it("leads the hero with the Feather Wand demo video instead of the decorative animation", () => {
     const hero = read("src/components/Hero.astro");
-    expect(hero).toContain("Workload preview");
+    expect(hero).toContain("FeatherWandDemoVideo");
     expect(hero).toContain("aria-live=\"polite\"");
-    expect(hero).toContain("Ramp");
-    expect(hero).toContain("Steps");
-    expect(hero).toContain("Spike");
     expect(hero).not.toContain("CreationHeroAnimation");
+    expect(hero).not.toContain("Workload preview");
   });
 
   it.each([

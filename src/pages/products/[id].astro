@@ -12,6 +12,7 @@ import MetricsPanel from "../../components/panels/MetricsPanel.astro";
 import CalculatorsPanel from "../../components/panels/CalculatorsPanel.astro";
 import PromptsPanel from "../../components/PromptsPanel.astro";
 import FeatherWandInstall from "../../components/FeatherWandInstall.astro";
+import FeatherWandDemoVideo from "../../components/FeatherWandDemoVideo.astro";
 import { featherWandDownloads } from "../../data/feather-wand-install";
 
 export function getStaticPaths() {
@@ -187,6 +188,21 @@ const jsonLdExtra =
           )
         }
       </section>
+
+      <!-- Feather Wand demo video -->
+      {
+        isFeatherWand && (
+          <section id="demo" class="space-y-4 scroll-mt-20">
+            <div class="space-y-2">
+              <p class="text-xs font-semibold uppercase tracking-widest text-(--accent)">Live Demo</p>
+              <h2 class="text-2xl md:text-4xl font-extrabold text-(--ink) tracking-tight">
+                See Feather Wand inside Apache JMeter
+              </h2>
+            </div>
+            <FeatherWandDemoVideo id="product-fw4-demo" />
+          </section>
+        )
+      }
 
       <!-- Perftractor calculators -->
       {
