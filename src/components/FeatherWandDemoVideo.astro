@@ -21,9 +21,10 @@ const mp4Src = "/videos/fw4-demo.mp4";
       playsinline
       preload="metadata"
       poster={poster}
-      aria-label={label}
+      aria-label={`${label}. Press Space or Enter to pause or play.`}
       data-demo-video
-      class="block size-full cursor-pointer object-contain"
+      tabindex="0"
+      class="block size-full cursor-pointer object-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)"
     >
       <source src={mp4Src} type="video/mp4" />
       Your browser does not support embedded MP4 videos.
@@ -80,8 +81,10 @@ const mp4Src = "/videos/fw4-demo.mp4";
 
     const handleUnmuteToggle = () => {
       const restartOnUnmute = video.muted && !hasManuallyUnmuted && video.currentTime > 3;
-      if (video.muted) hasManuallyUnmuted = true;
-      userPaused = false;
+      if (video.muted) {
+        hasManuallyUnmuted = true;
+        userPaused = false;
+      }
       void toggleDemoSound(video, { restartOnUnmute }).catch(syncControls).finally(syncControls);
     };
 
@@ -96,6 +99,11 @@ const mp4Src = "/videos/fw4-demo.mp4";
     };
 
     video.addEventListener("click", togglePlay);
+    video.addEventListener("keydown", (event) => {
+      if (event.key !== " " && event.key !== "Enter") return;
+      event.preventDefault();
+      togglePlay();
+    });
     soundBtn.addEventListener("click", handleUnmuteToggle);
     video.addEventListener("volumechange", syncControls);
 
@@ -123,6 +131,5 @@ const mp4Src = "/videos/fw4-demo.mp4";
     });
 
     syncControls();
-    syncTime();
   });
 </script>
