@@ -19,13 +19,42 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.7",
+    date: "December 17, 2026",
+    major: "4.x",
+    url: release("v4.0.7"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.6...v4.0.7",
+    summary: "Feather Wand 4.0.7 refreshes Feather Wand Free with a monthly allowance and a one-click Guided First Run demo, adds an in-plugin update badge and Share with team, and expands MCP server discovery.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Feather Wand Free monthly allowance: Free now includes 25 chat messages per month (resets on the 1st) plus a separate 10-turn Guided First Run Agent Mode demo that does not spend the monthly messages, with a one-click start at the target step and clearer monthly, guided, and per-network quota messages.",
+          "In-plugin update badge: a pill beside the version label appears when a newer Feather Wand release is available and opens the release notes and update instructions on click.",
+          "Share with team: a new session-menu item copies one-command install instructions to the clipboard, and transcript exports and Fix Reports gain an opt-out \"Generated with Feather Wand\" footer linking to jmeter.ai that stays outside unfinished code fences.",
+          "MCP server discovery and auto-start: the session menu gains an MCP Server entry, the MCP dialog adds VS Code and Windsurf setup tabs alongside Claude Code, Cursor, and Codex, and a \"Start automatically when JMeter launches\" option persists to user.properties.",
+          "Testimonial raffle: the testimonial action now mentions a raffle for a free 1-year JetBrains license.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Provider request compatibility: Google tool declarations omit empty parameter schemas and the model list filters to generateContent-capable models (default now gemini-3.5-flash-lite), Anthropic adaptive-thinking detection and temperature gating are corrected, reasoning-effort selection for toggleable OpenAI-compatible models is fixed, and Free errors are classified properly.",
+          "DeepSeek Agent Mode: reasoning content is replayed in the agent history so DeepSeek can continue multi-step runs, and terminal outcome telemetry is recorded once per run with failed fallbacks counted as errors.",
+          "Guided First Run and provider setup: hardened guided-run recovery, a wrapped Free provider description, and a panel minimum that refreshes after header density changes.",
+          "Saved sessions and text polish: loading older sessions strips the legacy reverted-request prefix, and em dashes are removed from user-visible text.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.6",
     date: "December 13, 2026",
     major: "4.x",
     url: release("v4.0.6"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.5...v4.0.6",
     summary: "Feather Wand 4.0.6 adds a Sessions sidebar, a guided first run, smoke run cards in chat, and agent plan review before changes are applied.",
-    featured: true,
     sections: [
       {
         title: "Added",
