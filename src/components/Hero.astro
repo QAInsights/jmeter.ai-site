@@ -1,5 +1,7 @@
 ---
+import FeatherWandDemoVideo from "./FeatherWandDemoVideo.astro";
 import {
+  featherWandDownloads,
   featherWandFreeSummary,
   featherWandInstallUrl,
   featherWandLatestVersion,
@@ -9,30 +11,42 @@ import {
 ---
 
 <section class="horizon-hero border-b border-(--rule)">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[44fr_52fr] lg:items-center lg:gap-14">
-    <div>
-      <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-tight text-(--ink) sm:text-6xl xl:text-7xl">
-        Feather Wand<br />for Apache JMeter
+  <div class="mx-auto max-w-7xl space-y-6 px-4 pt-6 pb-14 sm:px-6 md:pt-8 md:pb-20">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h1 class="text-3xl font-extrabold leading-[1.08] tracking-tight text-(--ink) sm:text-4xl lg:text-5xl">
+        Feather Wand for Apache JMeter
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-(--text) md:text-xl">
-        Review test plans, design workloads, and fix failing requests with an open-source AI assistant inside JMeter.
+      <p class="text-sm font-semibold uppercase tracking-widest text-(--accent)">
+        {featherWandDownloads.display} downloads
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-5">
+      <div class="flex flex-wrap items-center justify-center gap-5">
         <a
           href={featherWandInstallUrl}
           data-cta="installation"
-          class="inline-flex min-h-12 items-center justify-center rounded-md px-6 text-base font-bold transition"
+          class="inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-bold transition"
           style="background:var(--action);color:var(--on-action)"
         >
           Install Feather Wand
         </a>
-        <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
+        <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="text-sm font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
           View on GitHub
         </a>
       </div>
-      <p class="mt-3 text-sm text-(--muted)">{featherWandFreeSummary}</p>
+    </div>
 
-      <div class="mt-5 rounded-md border border-(--rule) bg-(--panel) p-3.5">
+    <div id="demo" class="scroll-mt-20">
+      <FeatherWandDemoVideo id="hero-fw4-demo" />
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
+      <div>
+        <p class="max-w-xl text-lg leading-relaxed text-(--text) md:text-xl">
+          Review test plans, design workloads, and fix failing requests with an open-source AI assistant inside JMeter.
+        </p>
+        <p class="mt-3 text-sm text-(--muted)">{featherWandFreeSummary}</p>
+      </div>
+
+      <div class="rounded-md border border-(--rule) bg-(--panel) p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-(--muted)">One-command install</span>
           <div class="flex gap-1.5 text-xs font-semibold" role="group" aria-label="Installer platform">
@@ -56,7 +70,7 @@ import {
             </button>
           </div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2" style="background:var(--page)">
+        <div class="mt-3 flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2.5" style="background:var(--page)">
           <code id="hero-install-cmd" class="font-mono text-xs sm:text-sm text-(--ink) break-all flex-1">{featherWandOneCommandWin}</code>
           <button
             type="button"
@@ -66,103 +80,12 @@ import {
             Copy
           </button>
         </div>
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <a href="/quickstart/#upgrade" data-cta="upgrade" class="font-semibold text-(--accent) underline underline-offset-4">
             Upgrading from an older version? See v{featherWandLatestVersion} upgrade steps →
           </a>
           <span id="hero-copy-status" class="text-(--accent)" aria-live="polite"></span>
         </div>
-      </div>
-    </div>
-
-    <div class="workload-preview rounded-md p-5 sm:p-7" style="background:var(--panel)">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-(--rule) pb-2">
-        <div class="flex gap-5 text-sm font-bold" role="tablist" aria-label="Hero preview">
-          <button
-            type="button"
-            role="tab"
-            id="hero-tab-agent"
-            aria-selected="true"
-            aria-controls="hero-panel-agent"
-            data-hero-preview-tab="agent"
-          >
-            Agent Mode
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="hero-tab-workload"
-            aria-selected="false"
-            aria-controls="hero-panel-workload"
-            data-hero-preview-tab="workload"
-          >
-            Workload preview
-          </button>
-        </div>
-        <span class="font-mono text-xs text-(--muted)">v{featherWandLatestVersion}</span>
-      </div>
-
-      <div id="hero-panel-agent" role="tabpanel" aria-labelledby="hero-tab-agent" class="mt-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="rounded border border-(--rule) px-2.5 py-1 font-semibold text-(--accent)" style="background:var(--page)">
-            Agent Mode · 21 tools
-          </span>
-          <span class="rounded border border-(--rule) px-2.5 py-1 font-mono text-(--muted)" style="background:var(--page)">
-            MCP 127.0.0.1:7397/mcp
-          </span>
-        </div>
-        <div class="rounded border border-(--rule) p-3" style="background:var(--page)">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-(--muted)">Prompt</p>
-          <p class="mt-1 text-sm font-medium text-(--ink)">
-            “Build a 50-VU checkout smoke test, add a 2xx assertion, and run it”
-          </p>
-        </div>
-        <ol class="space-y-2 text-xs sm:text-sm" aria-label="Agent Mode workflow steps">
-          <li class="flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2" style="background:var(--page)">
-            <span class="font-mono text-(--accent)">add_element</span>
-            <span class="text-right text-(--text)">Thread Group (50 VUs, 30s ramp)</span>
-          </li>
-          <li class="flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2" style="background:var(--page)">
-            <span class="font-mono text-(--accent)">add_element</span>
-            <span class="text-right text-(--text)">HTTP Request (POST /api/checkout)</span>
-          </li>
-          <li class="flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2" style="background:var(--page)">
-            <span class="font-mono text-(--accent)">add_element</span>
-            <span class="text-right text-(--text)">Response Assertion (HTTP 2xx)</span>
-          </li>
-          <li class="flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2" style="background:var(--page)">
-            <span class="font-mono text-(--accent)">get_test_results</span>
-            <span class="text-right font-semibold text-(--ink)">Smoke run passed · 0% errors · 142 ms p95</span>
-          </li>
-        </ol>
-        <p class="text-xs leading-relaxed text-(--muted)">
-          Try a 10-turn Guided First Run on Free · Undo any edit with <kbd class="rounded border border-(--rule) px-1 py-0.5 font-mono text-[11px] text-(--ink)">Ctrl+Z</kbd>
-        </p>
-      </div>
-
-      <div id="hero-panel-workload" role="tabpanel" aria-labelledby="hero-tab-workload" class="mt-4" hidden>
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-(--rule) pb-2">
-          <h2 class="text-lg font-bold tracking-tight text-(--ink)">Workload preview</h2>
-          <div class="flex gap-4 text-sm font-semibold" role="group" aria-label="Load shape">
-            <button type="button" data-shape="0" aria-pressed="true">Ramp</button>
-            <button type="button" data-shape="1" aria-pressed="false">Steps</button>
-            <button type="button" data-shape="2" aria-pressed="false">Spike</button>
-          </div>
-        </div>
-        <figure class="mt-5">
-          <svg id="workload-chart" class="h-auto w-full overflow-visible" role="img" viewBox="0 0 520 220"></svg>
-          <div class="mt-2 grid gap-5 sm:grid-cols-2">
-            <label class="text-sm font-semibold text-(--text)">
-              Peak users <output for="peak-users" id="peak-output" class="float-right font-bold text-(--ink)">200</output>
-              <input id="peak-users" type="range" min="20" max="500" step="20" value="200" class="workload-range" />
-            </label>
-            <label class="text-sm font-semibold text-(--text)">
-              Duration <output for="workload-minutes" id="duration-output" class="float-right font-bold text-(--ink)">20 min</output>
-              <input id="workload-minutes" type="range" min="5" max="60" step="5" value="20" class="workload-range" />
-            </label>
-          </div>
-          <figcaption id="workload-summary" class="mt-3 min-h-10 text-sm leading-relaxed text-(--text)" aria-live="polite"></figcaption>
-        </figure>
       </div>
     </div>
   </div>
@@ -181,43 +104,6 @@ import {
     border-color: var(--accent);
     color: var(--ink);
   }
-  .workload-preview [data-hero-preview-tab],
-  .workload-preview [data-shape] {
-    color: var(--muted);
-    min-height: 40px;
-    position: relative;
-  }
-  .workload-preview [data-hero-preview-tab]:hover,
-  .workload-preview [data-hero-preview-tab][aria-selected="true"],
-  .workload-preview [data-shape]:hover,
-  .workload-preview [data-shape][aria-pressed="true"] {
-    color: var(--ink);
-  }
-  .workload-preview [data-hero-preview-tab][aria-selected="true"]::after,
-  .workload-preview [data-shape][aria-pressed="true"]::after {
-    background: var(--accent);
-    bottom: 0;
-    content: "";
-    height: 3px;
-    left: 0;
-    position: absolute;
-    right: 0;
-  }
-  .workload-range {
-    accent-color: var(--accent);
-    appearance: none;
-    background: none;
-    cursor: pointer;
-    display: block;
-    height: 36px;
-    margin: 0;
-    width: 100%;
-  }
-  .workload-range::-webkit-slider-runnable-track { background: var(--control); height: 2px; }
-  .workload-range::-webkit-slider-thumb { appearance: none; background: var(--accent); border-radius: 50%; height: 16px; margin-top: -7px; width: 16px; }
-  .workload-range::-moz-range-track { background: var(--control); height: 2px; }
-  .workload-range::-moz-range-thumb { background: var(--accent); border: 0; border-radius: 50%; height: 16px; width: 16px; }
-  #workload-chart text { fill: var(--muted); font: 500 13px var(--font-sans); }
 </style>
 
 <script>
@@ -289,67 +175,4 @@ import {
       heroCopyBtn.textContent = original;
     }, 2000);
   });
-
-  const previewTabs = document.querySelectorAll<HTMLButtonElement>("[data-hero-preview-tab]");
-  const agentPanel = document.querySelector<HTMLElement>("#hero-panel-agent");
-  const workloadPanel = document.querySelector<HTMLElement>("#hero-panel-workload");
-
-  previewTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.heroPreviewTab;
-      previewTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      if (agentPanel) agentPanel.hidden = target !== "agent";
-      if (workloadPanel) workloadPanel.hidden = target !== "workload";
-    });
-  });
-
-  const users = document.querySelector<HTMLInputElement>("#peak-users");
-  const minutes = document.querySelector<HTMLInputElement>("#workload-minutes");
-  const chart = document.querySelector<SVGSVGElement>("#workload-chart");
-  const summary = document.querySelector<HTMLElement>("#workload-summary");
-  let shape = 0;
-
-  function plot() {
-    if (!users || !minutes || !chart || !summary) return;
-    const n = Number(users.value);
-    const t = Number(minutes.value);
-    const unit = t / 5;
-    const time = (m: number) => `${m} ${m === 1 ? "minute" : "minutes"}`;
-    const scale = Math.ceil(n / 100) * 100;
-    const x = (i: number) => 46 + i * 91;
-    const y = (i: number) => 160 - i * 30;
-    const coords = [
-      [[0,0],[1,4],[4,4],[5,0]],
-      [[0,0],[0,1],[1,1],[1,2],[2,2],[2,3],[3,3],[3,4],[4,4],[5,0]],
-      [[0,0],[0.5,1],[2,1],[2.25,4],[2.75,4],[3,1],[4.5,1],[5,0]],
-    ][shape];
-    const text = [
-      `Ramp to ${n} users in ${time(unit)}, hold for ${time(unit * 3)}, then ramp down over ${time(unit)}.`,
-      `Start at ${n / 4} users. Add ${n / 4} every ${unit === 1 ? "minute" : time(unit)} up to ${n}, then ramp down over ${time(unit)}.`,
-      `Increase from ${n / 4} to ${n} users, stay at the peak for ${time(unit / 2)}, then return to ${n / 4} before ramping down.`,
-    ][shape];
-    document.querySelector<HTMLOutputElement>("#peak-output")!.value = String(n);
-    document.querySelector<HTMLOutputElement>("#duration-output")!.value = `${t} min`;
-    minutes.setAttribute("aria-valuetext", time(t));
-    summary.textContent = text;
-    chart.setAttribute("aria-label", `Target users over ${time(t)}. ${text}`);
-    const points = coords.map(([i, j]) => `${x(i)},${y((j * n) / scale)}`).join(" ");
-    const label = (xPos: number, yPos: number, value: string | number, anchor = "start") =>
-      `<text x="${xPos}" y="${yPos}" text-anchor="${anchor}" style="fill:var(--muted)">${value}</text>`;
-    let marks = label(46, 15, "Users");
-    for (let j = 0; j <= 4; j++) marks += `<path d="M46 ${y(j)}H501" stroke="var(--rule)" stroke-width="1.4"/>${label(35, y(j) + 5, (scale * j) / 4, "end")}`;
-    for (let i = 0; i <= 5; i++) marks += label(x(i), 186, i * unit, "middle");
-    chart.innerHTML = `${marks}${label(274, 213, "Minutes", "middle")}<polygon points="${points}" fill="var(--accent)" fill-opacity=".055"/><polyline points="${points}" fill="none" stroke="var(--accent)" stroke-linejoin="round" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
-  }
-
-  document.querySelectorAll<HTMLButtonElement>("[data-shape]").forEach((button) => {
-    button.addEventListener("click", () => {
-      shape = Number(button.dataset.shape);
-      document.querySelectorAll("[data-shape]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      plot();
-    });
-  });
-  users?.addEventListener("input", plot);
-  minutes?.addEventListener("input", plot);
-  plot();
 </script>
