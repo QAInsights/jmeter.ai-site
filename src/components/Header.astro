@@ -51,7 +51,7 @@ const navLinks = [
         <div
           id="header-testimonial-tooltip"
           role="tooltip"
-          class="pointer-events-none fixed inset-x-4 top-[65px] md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:pt-2 md:w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:visible group-data-[open=true]:pointer-events-auto group-data-[dismissed=true]:!opacity-0 group-data-[dismissed=true]:!invisible group-data-[dismissed=true]:!pointer-events-none"
+          class="pointer-events-none fixed inset-x-4 top-(--jmai-header-bottom,65px) md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:pt-2 md:w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:visible group-data-[open=true]:pointer-events-auto group-data-[dismissed=true]:!opacity-0 group-data-[dismissed=true]:!invisible group-data-[dismissed=true]:!pointer-events-none"
         >
           <div class="rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-xs font-normal leading-snug text-(--ink) shadow-lg">
             <p class="font-semibold text-(--ink)">Share a testimonial</p>
@@ -141,7 +141,7 @@ const navLinks = [
   <!-- Mobile menu drawer -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden fixed inset-x-0 top-[65px] max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain bg-(--page) border-b border-(--rule) px-6 py-6 space-y-4 shadow-2xl transition-all duration-200"
+    class="hidden lg:hidden fixed inset-x-0 top-(--jmai-header-bottom,65px) max-h-[calc(100dvh-var(--jmai-header-bottom,65px))] overflow-y-auto overscroll-contain bg-(--page) border-b border-(--rule) px-6 py-6 space-y-4 shadow-2xl transition-all duration-200"
     aria-label="Mobile Navigation"
   >
     <a
@@ -186,6 +186,27 @@ const navLinks = [
 <script>
   import { trackEvent } from "../utils/analytics";
 
+  const header = document.querySelector<HTMLElement>("header");
+  const syncHeaderOffset = () => {
+    if (!header) return;
+    document.documentElement.style.setProperty(
+      "--jmai-header-bottom",
+      `${Math.round(header.getBoundingClientRect().bottom)}px`,
+    );
+  };
+  let headerOffsetFrame = 0;
+  const scheduleHeaderOffset = () => {
+    if (headerOffsetFrame) return;
+    headerOffsetFrame = requestAnimationFrame(() => {
+      headerOffsetFrame = 0;
+      syncHeaderOffset();
+    });
+  };
+  syncHeaderOffset();
+  window.addEventListener("load", syncHeaderOffset, { once: true });
+  window.addEventListener("scroll", scheduleHeaderOffset, { passive: true });
+  window.addEventListener("resize", scheduleHeaderOffset, { passive: true });
+
   const toggleBtn = document.getElementById("mobile-menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const hamburgerIcon = document.getElementById("hamburger-icon");
@@ -203,6 +224,7 @@ const navLinks = [
         closeIcon?.classList.remove("block");
         closeIcon?.classList.add("hidden");
       } else {
+        syncHeaderOffset();
         mobileMenu.classList.remove("hidden");
         toggleBtn.setAttribute("aria-expanded", "true");
         hamburgerIcon?.classList.remove("block");
@@ -258,6 +280,8 @@ const navLinks = [
   const testimonialWrap = document.querySelector<HTMLElement>("[data-testimonial-tooltip-wrap]");
   const testimonialTrigger = testimonialWrap?.querySelector<HTMLAnchorElement>("[data-testimonial-trigger]");
   if (testimonialWrap && testimonialTrigger) {
+    testimonialWrap.addEventListener("pointerenter", syncHeaderOffset);
+    testimonialWrap.addEventListener("focusin", syncHeaderOffset);
     const closeTestimonialTooltip = () => {
       testimonialWrap.dataset.open = "false";
     };
