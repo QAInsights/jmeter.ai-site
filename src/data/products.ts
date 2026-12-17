@@ -1584,7 +1584,7 @@ export const playlistConfig = {
 
 export const siteConfig = {
   title: "JMeter.AI",
-  headline: "Feather Wand: Build, Debug, and Fix JMeter Tests with AI",
+  headline: "JMeter AI Agent, Plugins & Performance Testing Tools",
   description: "Explore Feather Wand, the JMeter AI Agent, plus open-source Apache JMeter plugins, performance testing calculators, and practical guides.",
   url: "https://jmeter.ai",
   author: "NaveenKumar Namachivayam",
