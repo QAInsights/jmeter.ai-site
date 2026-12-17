@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import SEOHead from "../components/SEOHead.astro";
+import TopPluginsBanner from "../components/TopPluginsBanner.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -40,6 +41,7 @@ const { title, titleSuffix, description, product, includeProductFaqs, jsonLdExtr
     class="bg-(--page) text-(--text) antialiased relative min-h-screen overflow-x-hidden"
   >
     <div class="relative z-10">
+      <TopPluginsBanner />
       <Header />
       <slot />
       <Footer />
