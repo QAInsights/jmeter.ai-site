@@ -102,7 +102,7 @@ const mp4Src = "/videos/fw4-demo.mp4";
     video.addEventListener("keydown", (event) => {
       if (event.key !== " " && event.key !== "Enter") return;
       event.preventDefault();
-      togglePlay();
+      if (!event.repeat) togglePlay();
     });
     soundBtn.addEventListener("click", handleUnmuteToggle);
     video.addEventListener("volumechange", syncControls);
