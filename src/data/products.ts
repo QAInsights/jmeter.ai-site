@@ -139,7 +139,7 @@ export const products: Product[] = [
   {
     id: "feather-wand",
     name: "Feather Wand",
-    tagline: "Feather Wand 4.0: design workloads. Fix failures. Let your agent act.",
+    tagline: "Feather Wand: Build, Debug, and Fix JMeter Tests with AI.",
     subtitlePrefix: "AI-POWERED INTELLIGENCE FOR",
     subtitleHighlight: "APACHE JMETER",
     subtitleSuffix: "",
