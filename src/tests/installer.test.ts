@@ -117,6 +117,27 @@ describe("One-command installer scripts", () => {
         expect(res.stdout).toContain(`using ${fakeJMeter} instead`);
         expect(res.stderr).toContain("Java 17 or newer is required");
       }
+
+      const relative = spawnSync("sh", [INSTALL_SH], {
+        cwd: fakeJMeter,
+        encoding: "utf-8",
+        env: { ...process.env, JAVA_HOME: fakeJavaHome, JMETER_HOME: "bin" },
+      });
+      expect(relative.stdout).toContain(`using ${fakeJMeter} instead`);
+      expect(relative.stderr).toContain("Java 17 or newer is required");
+
+      const brew = join(dir, "homebrew", "opt", "jmeter");
+      mkdirSync(join(brew, "bin"), { recursive: true });
+      mkdirSync(join(brew, "libexec", "bin"), { recursive: true });
+      mkdirSync(join(brew, "libexec", "lib", "ext"), { recursive: true });
+      writeFileSync(join(brew, "libexec", "bin", "jmeter"), "#!/bin/sh\n");
+      writeFileSync(join(brew, "bin", "jmeter"), `#!/bin/sh\nexec "${join(brew, "libexec")}/bin/jmeter" "$@"\n`);
+      const brewRes = spawnSync("sh", [INSTALL_SH], {
+        encoding: "utf-8",
+        env: { ...process.env, JAVA_HOME: fakeJavaHome, JMETER_HOME: join(brew, "bin") },
+      });
+      expect(brewRes.stdout).toContain(`using ${brew} instead`);
+      expect(brewRes.stderr).toContain("Java 17 or newer is required");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

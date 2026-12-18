@@ -310,6 +310,14 @@ detect_jmeter_home() {
 
   if [ -n "$explicit" ]; then
     explicit_resolved=$(resolve_path "$explicit")
+    if ! is_valid_jmeter_home "$explicit_resolved" && ! is_valid_jmeter_home "${explicit_resolved}/libexec" \
+      && [ "$(basename "$explicit_resolved")" = "bin" ]; then
+      explicit_parent=$(cd "$(dirname "$explicit_resolved")" 2>/dev/null && pwd) || explicit_parent=""
+      if [ -n "$explicit_parent" ] && { is_valid_jmeter_home "$explicit_parent" || is_valid_jmeter_home "${explicit_parent}/libexec"; }; then
+        info "JMETER_HOME points to the bin folder; using ${explicit_parent} instead."
+        explicit_resolved="$explicit_parent"
+      fi
+    fi
     if is_valid_jmeter_home "$explicit_resolved"; then
       DETECTED_JMETER_HOME="$explicit_resolved"
       return 0
@@ -321,14 +329,6 @@ detect_jmeter_home() {
         LAUNCHER_JAVA_HOME=$(extract_wrapper_java_home "$DETECTED_JMETER_LAUNCHER" || true)
       fi
       return 0
-    fi
-    if [ "$(basename "$explicit_resolved")" = "bin" ]; then
-      explicit_parent=$(dirname "$explicit_resolved")
-      if is_valid_jmeter_home "$explicit_parent"; then
-        info "JMETER_HOME points to the bin folder; using ${explicit_parent} instead."
-        DETECTED_JMETER_HOME="$explicit_parent"
-        return 0
-      fi
     fi
     fail "JMETER_HOME ($explicit) does not look like an Apache JMeter installation (expected lib/ext and bin/ApacheJMeter.jar or bin/jmeter)."
   fi
