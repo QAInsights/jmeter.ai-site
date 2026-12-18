@@ -1,0 +1,29 @@
+---
+const p95Url = "https://p95.qainsights.com/";
+---
+
+<section
+  id="p95-bench"
+  aria-labelledby="p95-bench-heading"
+  class="border-b border-(--rule) bg-(--panel)"
+>
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-4 py-7 sm:px-6">
+    <div class="max-w-3xl space-y-1">
+      <h2 id="p95-bench-heading" class="text-xl font-bold tracking-tight text-(--ink)">
+        Not sure which model to use in JMeter?
+      </h2>
+      <p class="text-pretty text-sm leading-relaxed text-(--text) sm:text-base">
+        Compare how LLMs score on JMeter repair, correlation, workload, and analysis tasks on P95 Bench.
+      </p>
+    </div>
+    <a
+      href={p95Url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="p95-bench"
+      class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-(--action) px-5 text-sm font-bold text-(--on-action) transition hover:bg-(--hover)"
+    >
+      Check P95 Bench <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
