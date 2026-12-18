@@ -35,7 +35,7 @@ describe("Feather Wand 4.0", () => {
     const defaultMethod = installMethods[0];
     expect(defaultMethod.id).toBe("plugins-manager");
     expect(defaultMethod.blocks.map(({ code }) => code).join(" ")).toContain("Apply Changes and Restart JMeter");
-    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.0\.7.*first run if no other chat provider is configured.*chat-only/s);
+    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.0\.8.*first run if no other chat provider is configured.*chat-only/s);
     expect(product.faqs?.find(({ question }) => question === "Is Feather Wand free?")?.answer).toContain("25 chat messages per month");
   });
 
