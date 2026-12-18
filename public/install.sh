@@ -322,6 +322,14 @@ detect_jmeter_home() {
       fi
       return 0
     fi
+    if [ "$(basename "$explicit_resolved")" = "bin" ]; then
+      explicit_parent=$(dirname "$explicit_resolved")
+      if is_valid_jmeter_home "$explicit_parent"; then
+        info "JMETER_HOME points to the bin folder; using ${explicit_parent} instead."
+        DETECTED_JMETER_HOME="$explicit_parent"
+        return 0
+      fi
+    fi
     fail "JMETER_HOME ($explicit) does not look like an Apache JMeter installation (expected lib/ext and bin/ApacheJMeter.jar or bin/jmeter)."
   fi
 

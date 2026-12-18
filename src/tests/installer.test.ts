@@ -95,6 +95,33 @@ describe("One-command installer scripts", () => {
     expect(shContent).toContain("25 free messages/month");
   });
 
+  it("accepts a JMETER_HOME that points to the bin folder", () => {
+    const dir = mkdtempSync(join(tmpdir(), "fw-inst-bin-"));
+    try {
+      const fakeJavaHome = join(dir, "jdk11");
+      mkdirSync(join(fakeJavaHome, "bin"), { recursive: true });
+      const fakeJava = join(fakeJavaHome, "bin", "java");
+      writeFileSync(fakeJava, '#!/bin/sh\necho \'openjdk version "11.0.22"\' >&2\n');
+      chmodSync(fakeJava, 0o755);
+      const fakeJMeter = join(dir, "apache-jmeter-5.6.3");
+      mkdirSync(join(fakeJMeter, "bin"), { recursive: true });
+      mkdirSync(join(fakeJMeter, "lib", "ext"), { recursive: true });
+      writeFileSync(join(fakeJMeter, "bin", "jmeter"), "#!/bin/sh\n");
+
+      for (const home of [join(fakeJMeter, "bin"), join(fakeJMeter, "bin") + "/"]) {
+        const res = spawnSync("sh", [INSTALL_SH], {
+          encoding: "utf-8",
+          env: { ...process.env, JAVA_HOME: fakeJavaHome, JMETER_HOME: home },
+        });
+        expect(res.stderr).not.toContain("does not look like an Apache JMeter installation");
+        expect(res.stdout).toContain(`using ${fakeJMeter} instead`);
+        expect(res.stderr).toContain("Java 17 or newer is required");
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("rejects an invalid explicit JMETER_HOME", () => {
     const dir = mkdtempSync(join(tmpdir(), "fw-inst-jm-"));
     try {

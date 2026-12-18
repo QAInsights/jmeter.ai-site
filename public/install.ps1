@@ -118,6 +118,9 @@ function Install-FeatherWand {
     if ($JmeterHome) {
         if (Test-ValidJMeterHome $JmeterHome) {
             $detectedHome = (Resolve-Path -LiteralPath $JmeterHome).Path
+        } elseif ((Split-Path -Leaf $JmeterHome.TrimEnd('\', '/')) -eq 'bin' -and (Test-ValidJMeterHome (Split-Path -Parent $JmeterHome.TrimEnd('\', '/')))) {
+            $detectedHome = (Resolve-Path -LiteralPath (Split-Path -Parent $JmeterHome.TrimEnd('\', '/'))).Path
+            Write-Host "JMETER_HOME points to the bin folder; using $detectedHome instead."
         } else {
             throw "JMETER_HOME ($JmeterHome) does not look like an Apache JMeter installation (expected lib\ext and bin\ApacheJMeter.jar or bin\jmeter.bat)."
         }
