@@ -19,13 +19,41 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.8",
+    date: "December 18, 2026",
+    major: "4.x",
+    url: release("v4.0.8"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.7...v4.0.8",
+    summary: "Feather Wand 4.0.8 adds Connectors so the Agent can query Grafana, GitHub, Slack and Jira through MCP, interactive question cards, OpenAPI, Swagger and HAR import, a suggested next message, and message history in the chat input.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Connectors for the Agent: a new Connectors window lets the Agent use external MCP servers, with presets for Grafana, GitHub, Slack and Jira plus custom servers started by command or reached by URL. After a load test, the Agent can read the exact run window and query observability data for that period to explain a latency or error rise. Read-only tools are on by default, and write tools are off by default and ask before each call.",
+          "Agent questions with interactive cards: when the Agent needs information, it asks with a card in the transcript using buttons, checkboxes, free text, or several questions at once, then continues the same run with the answers.",
+          "OpenAPI, Swagger and HAR import: attach an OpenAPI 3 or Swagger 2 description or a HAR recording and the Agent adds its requests as HTTP Request samplers through Plan review.",
+          "Suggested next message: after a reply, the empty chat input shows the model's suggested next message in grey, accepted with Tab or Right arrow and dismissed with Esc, with a switch in Settings.",
+          "Message history in the chat input: in an empty input, Up and Down step through the messages sent in the current conversation, and reopening a saved conversation brings its messages back.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "More actions menu and chat input: the menu opens inside the JMeter window, and the chat input starts three rows tall.",
+          "Connectors window: opens at the Connect a provider size, shows setup help and a guide link for each connector, and shows the Grafana, Slack and Jira logos in their brand colors.",
+          "OpenAPI 3.1 support: schema examples and const values are used for request bodies.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.7",
     date: "December 17, 2026",
     major: "4.x",
     url: release("v4.0.7"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.6...v4.0.7",
     summary: "Feather Wand 4.0.7 refreshes Feather Wand Free with a monthly allowance and a one-click Guided First Run demo, adds an in-plugin update badge and Share with team, and expands MCP server discovery.",
-    featured: true,
     sections: [
       {
         title: "Added",
