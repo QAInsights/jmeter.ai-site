@@ -1,0 +1,771 @@
+---
+import {
+  featherWandCapabilities,
+  featherWandConnectorLogos,
+  featherWandProviderLogos,
+  scopeSvgIds,
+} from "../data/feather-wand-logos";
+
+const connectorsTrackItems = [...featherWandConnectorLogos, ...featherWandConnectorLogos];
+
+const escapeHtml = (value: string) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+const renderTitleGlyphs = (title: string) =>
+  title
+    .split(" ")
+    .map((word, wi) => {
+      const chars = Array.from(word)
+        .map(
+          (ch, ci) =>
+            `<span class="fw-glyph" style="--w-delay:${Math.min(220, wi * 38 + ci * 9)}ms">${escapeHtml(ch)}</span>`,
+        )
+        .join("");
+      return `<span class="fw-word">${chars}</span>`;
+    })
+    .join(" ");
+---
+
+<section
+  id="capabilities"
+  aria-labelledby="capabilities-heading"
+  class="border-b border-(--rule) py-16 md:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-(--accent)">
+          Feather Wand 4.0
+        </p>
+        <h2
+          id="capabilities-heading"
+          class="text-2xl font-bold tracking-tight text-(--ink) sm:text-3xl md:text-4xl"
+        >
+          Providers, connectors, and core capabilities
+        </h2>
+      </div>
+      <span
+        data-fw-coord
+        class="fw-coord font-mono text-xs tabular-nums text-(--accent)"
+        aria-hidden="true"
+      ></span>
+    </div>
+
+    <!-- Dual-track SVG Logo Marquee (official marks from QAInsights/jmeter-ai) -->
+    <div
+      class="fw-marquee-shell border border-(--rule) bg-(--page)"
+      aria-label="Supported LLM providers and MCP connectors"
+    >
+      <div class="fw-marquee-row">
+        <div class="fw-marquee-label bg-(--panel) text-(--muted)">
+          <span class="fw-label-dot" aria-hidden="true"></span>
+          <span>Providers</span>
+        </div>
+        <div class="fw-marquee-viewport">
+          <div class="fw-marquee-track fw-dir-left">
+            {[0, 1].map((copy) => (
+              <div class="fw-marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
+                {featherWandProviderLogos.map((logo) => (
+                  <div class="fw-logo-chip" data-colored={String(logo.colored)}>
+                    <span
+                      class="fw-logo-icon"
+                      set:html={scopeSvgIds(logo.svg, `fw-p${copy}-${logo.id}`)}
+                    />
+                    <span class="fw-logo-name">{logo.name}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="fw-marquee-row fw-row-divider">
+        <div class="fw-marquee-label bg-(--panel) text-(--muted)">
+          <span class="fw-label-dot" aria-hidden="true"></span>
+          <span>Connectors</span>
+        </div>
+        <div class="fw-marquee-viewport">
+          <div class="fw-marquee-track fw-dir-right">
+            {[0, 1].map((copy) => (
+              <div class="fw-marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
+                {connectorsTrackItems.map((logo, idx) => (
+                  <div class="fw-logo-chip" data-colored={String(logo.colored)}>
+                    <span
+                      class="fw-logo-icon"
+                      set:html={scopeSvgIds(logo.svg, `fw-c${copy}-${idx}-${logo.id}`)}
+                    />
+                    <span class="fw-logo-name">{logo.name}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title-only architectural hairline matrix (25 titles · 28 slots · zero orphans on 2-col & 4-col) -->
+    <div class="fw-grid-frame" data-fw-grid-frame>
+      <div class="fw-reticle-layer" aria-hidden="true">
+        <div data-fw-axis-top class="fw-reticle-axis-x"></div>
+        <div data-fw-axis-bottom class="fw-reticle-axis-x"></div>
+        <div data-fw-axis-left class="fw-reticle-axis-y"></div>
+        <div data-fw-axis-right class="fw-reticle-axis-y"></div>
+        <div data-fw-reticle-box class="fw-reticle-box">
+          <span class="fw-reticle-datum"></span>
+        </div>
+      </div>
+
+      <div
+        data-fw-title-grid
+        class="fw-title-grid"
+        aria-label="Feather Wand critical features"
+      >
+        {featherWandCapabilities.map((item, index) => (
+          <div
+            tabindex="0"
+            data-fw-cell
+            data-coord={item.coord}
+            data-idx={String(index)}
+            aria-label={item.title}
+            class:list={["fw-title-cell vf-focus", item.flagship && "is-flagship"]}
+          >
+            <span class="fw-cx fw-cx-tl" aria-hidden="true"></span>
+            <span class="fw-cx fw-cx-tr" aria-hidden="true"></span>
+            <span class="fw-cx fw-cx-bl" aria-hidden="true"></span>
+            <span class="fw-cx fw-cx-br" aria-hidden="true"></span>
+            <span
+              aria-hidden="true"
+              class:list={[
+                "fw-cell-label text-balance",
+                item.flagship
+                  ? "text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight leading-tight"
+                  : "text-sm sm:text-base font-semibold tracking-tight leading-snug",
+              ]}
+              set:html={renderTitleGlyphs(item.title)}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <p class="pt-1 text-center text-xs leading-relaxed text-(--muted)">
+      All product names, logos, and trademarks are the property of their respective owners. Their use does not imply affiliation or endorsement.
+    </p>
+  </div>
+</section>
+
+<style>
+  .fw-coord {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .fw-coord.is-visible {
+    opacity: 1;
+  }
+
+  /* Marquee */
+  .fw-marquee-shell {
+    overflow: hidden;
+  }
+  .fw-marquee-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .fw-marquee-row {
+      grid-template-columns: 132px minmax(0, 1fr);
+    }
+  }
+  .fw-row-divider {
+    border-top: 1px solid var(--rule);
+  }
+  .fw-marquee-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    .fw-marquee-label {
+      border-bottom: 0;
+      border-right: 1px solid var(--rule);
+      padding: 0.85rem 1rem;
+    }
+  }
+  .fw-label-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .fw-marquee-viewport {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+  .fw-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .fw-dir-left {
+    animation-name: fw-scroll-left;
+    animation-duration: 38s;
+  }
+  .fw-dir-right {
+    animation-name: fw-scroll-right;
+    animation-duration: 34s;
+  }
+  .fw-marquee-viewport:hover .fw-marquee-track,
+  .fw-marquee-viewport:focus-within .fw-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes fw-scroll-left {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes fw-scroll-right {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  .fw-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.65rem 0;
+    padding-right: 0.25rem;
+  }
+  .fw-logo-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 1.2rem;
+    white-space: nowrap;
+    cursor: default;
+    transition: opacity 260ms ease;
+  }
+  .fw-logo-chip::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    transform: translateY(-50%);
+    background: var(--rule);
+  }
+  .fw-logo-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    opacity: 0.8;
+    transition: opacity 200ms ease, filter 220ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fw-logo-chip[data-colored="true"] .fw-logo-icon {
+    filter: grayscale(1) brightness(0.42) contrast(1.4);
+  }
+  :global(:root[data-theme="dark"]) .fw-logo-chip[data-colored="true"] .fw-logo-icon {
+    filter: grayscale(1) brightness(1.15) contrast(1.05);
+  }
+  .fw-logo-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .fw-logo-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    opacity: 0.8;
+    transition: opacity 200ms ease;
+  }
+  .fw-marquee-viewport:hover .fw-logo-chip {
+    opacity: 0.3;
+  }
+  .fw-marquee-viewport:hover .fw-logo-chip:hover {
+    opacity: 1;
+  }
+  .fw-logo-chip:hover .fw-logo-icon {
+    opacity: 1;
+    filter: none;
+    transform: scale(1.06);
+  }
+  .fw-logo-chip:hover .fw-logo-name {
+    opacity: 1;
+  }
+
+  /* Title-only architectural matrix */
+  .fw-grid-frame {
+    position: relative;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    background: var(--page);
+  }
+  .fw-reticle-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .fw-grid-frame.has-reticle .fw-reticle-layer {
+    opacity: 1;
+  }
+  .fw-reticle-axis-x,
+  .fw-reticle-axis-y {
+    position: absolute;
+    background: var(--accent);
+    opacity: 0.24;
+    will-change: transform;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fw-reticle-axis-x { left: 0; right: 0; height: 1px; }
+  .fw-reticle-axis-y { top: 0; bottom: 0; width: 1px; }
+  .fw-reticle-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 1px solid var(--accent);
+    will-change: transform, width, height;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fw-reticle-datum {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: -4px;
+    left: -4px;
+    background: var(--action);
+    border: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fw-grid-frame.is-pulsing .fw-reticle-datum {
+    transform: rotate(45deg) scale(1.65);
+  }
+  .fw-title-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    .fw-title-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .fw-title-cell {
+    position: relative;
+    background: var(--page);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 100px;
+    padding: 1.4rem 1.35rem;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fw-title-cell.is-flagship {
+    grid-column: span 2 / span 2;
+    min-height: 118px;
+    padding: 1.85rem 1.7rem;
+  }
+  @media (min-width: 640px) {
+    .fw-title-cell {
+      min-height: 112px;
+      padding: 1.6rem 1.65rem;
+    }
+    .fw-title-cell.is-flagship {
+      min-height: 132px;
+      padding: 2rem 2.1rem;
+    }
+  }
+  .fw-cx {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .fw-cx::before,
+  .fw-cx::after {
+    content: "";
+    position: absolute;
+    background: var(--control);
+    opacity: 0.65;
+  }
+  .fw-cx::before { width: 7px; height: 1px; top: 3px; left: 0; }
+  .fw-cx::after { width: 1px; height: 7px; left: 3px; top: 0; }
+  .fw-cx-tl { top: -4px; left: -4px; }
+  .fw-cx-tr { top: -4px; right: -4px; }
+  .fw-cx-bl { bottom: -4px; left: -4px; }
+  .fw-cx-br { bottom: -4px; right: -4px; }
+
+  .fw-cell-label {
+    position: relative;
+    display: inline-block;
+    color: var(--ink);
+    transition: opacity 760ms cubic-bezier(0.37, 0, 0.63, 1);
+    transition-delay: var(--stagger, 0ms);
+    will-change: opacity;
+  }
+  .fw-cell-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fw-cell-label :global(.fw-word) { display: inline; }
+  .fw-cell-label :global(.fw-glyph) {
+    display: inline;
+    transition: opacity 640ms cubic-bezier(0.37, 0, 0.63, 1);
+    will-change: opacity;
+  }
+  .fw-cell-label :global(.fw-glyph.is-fade-soft) { opacity: 0.32; }
+  .fw-cell-label :global(.fw-glyph.is-fade-deep) { opacity: 0.14; }
+
+  .fw-title-cell[data-dim="1"] .fw-cell-label { opacity: 0.56; }
+  .fw-title-cell[data-dim="2"] .fw-cell-label { opacity: 0.3; }
+  .fw-title-cell[data-dim="3"] .fw-cell-label { opacity: 0.15; }
+
+  .fw-title-cell.is-active .fw-cell-label,
+  .fw-title-cell:hover .fw-cell-label,
+  .fw-title-cell:focus-visible .fw-cell-label,
+  .fw-title-cell.is-ripple-origin .fw-cell-label {
+    opacity: 1 !important;
+    transition-duration: 140ms !important;
+    transition-delay: 0ms !important;
+  }
+  .fw-title-cell.is-active .fw-cell-label :global(.fw-glyph),
+  .fw-title-cell:hover .fw-cell-label :global(.fw-glyph),
+  .fw-title-cell:focus-visible .fw-cell-label :global(.fw-glyph),
+  .fw-title-cell.is-ripple-origin .fw-cell-label :global(.fw-glyph) {
+    opacity: 1 !important;
+    transition-duration: 180ms !important;
+    transition-delay: var(--w-delay, 0ms) !important;
+  }
+  .fw-title-cell.is-active .fw-cell-label::after,
+  .fw-title-cell:hover .fw-cell-label::after,
+  .fw-title-cell:focus-visible .fw-cell-label::after {
+    transform: scaleX(1);
+  }
+  .fw-title-cell.is-ripple-hit .fw-cell-label {
+    opacity: 0.1 !important;
+    transition-duration: 210ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fw-marquee-track {
+      animation: none !important;
+      width: 100%;
+    }
+    .fw-marquee-group[aria-hidden="true"] {
+      display: none;
+    }
+    .fw-marquee-group {
+      flex-wrap: wrap;
+    }
+    .fw-cell-label,
+    .fw-cell-label::after,
+    .fw-cell-label :global(.fw-glyph),
+    .fw-reticle-layer,
+    .fw-reticle-axis-x,
+    .fw-reticle-axis-y,
+    .fw-reticle-box,
+    .fw-reticle-datum,
+    .fw-logo-chip,
+    .fw-logo-icon,
+    .fw-logo-name,
+    .fw-coord {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const frame = document.querySelector<HTMLElement>("[data-fw-grid-frame]");
+  const grid = document.querySelector<HTMLElement>("[data-fw-title-grid]");
+  const coordEcho = document.querySelector<HTMLElement>("[data-fw-coord]");
+
+  if (frame && grid) {
+    const reticleBox = frame.querySelector<HTMLElement>("[data-fw-reticle-box]");
+    const axisTop = frame.querySelector<HTMLElement>("[data-fw-axis-top]");
+    const axisBottom = frame.querySelector<HTMLElement>("[data-fw-axis-bottom]");
+    const axisLeft = frame.querySelector<HTMLElement>("[data-fw-axis-left]");
+    const axisRight = frame.querySelector<HTMLElement>("[data-fw-axis-right]");
+    const cells = Array.from(grid.querySelectorAll<HTMLElement>("[data-fw-cell]"));
+    const allGlyphs = Array.from(grid.querySelectorAll<HTMLElement>(".fw-glyph"));
+
+    let activeCell: HTMLElement | null = null;
+    let isHovering = false;
+    let driftTimer: number | null = null;
+    let glyphTimer: number | null = null;
+    let rippling = false;
+
+    const reducedMotion = () =>
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+    const positionReticle = (cell: HTMLElement) => {
+      const fRect = frame.getBoundingClientRect();
+      const r = cell.getBoundingClientRect();
+      const x = Math.round(r.left - fRect.left);
+      const y = Math.round(r.top - fRect.top);
+      const w = Math.round(r.width);
+      const h = Math.round(r.height);
+
+      if (reticleBox) {
+        reticleBox.style.transform = `translate3d(${x - 1}px, ${y - 1}px, 0)`;
+        reticleBox.style.width = `${w + 1}px`;
+        reticleBox.style.height = `${h + 1}px`;
+      }
+      if (axisTop) axisTop.style.transform = `translate3d(0, ${y - 1}px, 0)`;
+      if (axisBottom) axisBottom.style.transform = `translate3d(0, ${y + h - 1}px, 0)`;
+      if (axisLeft) axisLeft.style.transform = `translate3d(${x - 1}px, 0, 0)`;
+      if (axisRight) axisRight.style.transform = `translate3d(${x + w - 1}px, 0, 0)`;
+      frame.classList.add("has-reticle");
+    };
+
+    const hideReticle = () => {
+      frame.classList.remove("has-reticle");
+      coordEcho?.classList.remove("is-visible");
+    };
+
+    const clearAllGlyphFades = () => {
+      allGlyphs.forEach((g) => g.classList.remove("is-fade-soft", "is-fade-deep"));
+    };
+
+    const clearAllDims = () => {
+      cells.forEach((c) => {
+        c.removeAttribute("data-dim");
+        c.classList.remove("is-active", "is-ripple-hit", "is-ripple-origin");
+      });
+      clearAllGlyphFades();
+    };
+
+    const activateCell = (cell: HTMLElement) => {
+      if (activeCell && activeCell !== cell) activeCell.classList.remove("is-active");
+      activeCell = cell;
+      cell.classList.add("is-active");
+      cell.removeAttribute("data-dim");
+      cell.querySelectorAll(".fw-glyph").forEach((g) => g.classList.remove("is-fade-soft", "is-fade-deep"));
+      positionReticle(cell);
+      if (coordEcho) {
+        coordEcho.textContent = cell.dataset.coord ?? "";
+        coordEcho.classList.add("is-visible");
+      }
+    };
+
+    const applyDimPattern = (excludeCell: HTMLElement | null = activeCell) => {
+      const pool = cells.filter((c) => c !== excludeCell);
+      const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+      const t3 = Math.round(pool.length * 0.14);
+      const t2 = Math.round(pool.length * 0.24);
+      const t1 = Math.round(pool.length * 0.28);
+
+      shuffled.forEach((cell, i) => {
+        cell.style.setProperty("--stagger", `${Math.floor(Math.random() * 240)}ms`);
+        if (i < t3) cell.setAttribute("data-dim", "3");
+        else if (i < t3 + t2) cell.setAttribute("data-dim", "2");
+        else if (i < t3 + t2 + t1) cell.setAttribute("data-dim", "1");
+        else cell.removeAttribute("data-dim");
+      });
+    };
+
+    const driftStep = () => {
+      if (rippling) return;
+      const pool = cells.filter((c) => c !== activeCell);
+      const pick = pool
+        .slice()
+        .sort(() => Math.random() - 0.5)
+        .slice(0, Math.max(4, Math.round(pool.length * 0.28)));
+
+      pick.forEach((cell) => {
+        cell.style.setProperty("--stagger", `${Math.floor(Math.random() * 240)}ms`);
+        const r = Math.random();
+        if (r < 0.36) cell.removeAttribute("data-dim");
+        else if (r < 0.62) cell.setAttribute("data-dim", "1");
+        else if (r < 0.85) cell.setAttribute("data-dim", "2");
+        else cell.setAttribute("data-dim", "3");
+      });
+    };
+
+    const glyphShimmerStep = () => {
+      if (rippling || !isHovering) return;
+      allGlyphs.forEach((g) => {
+        if ((g.classList.contains("is-fade-soft") || g.classList.contains("is-fade-deep")) && Math.random() < 0.55) {
+          g.classList.remove("is-fade-soft", "is-fade-deep");
+        }
+      });
+      const eligible = cells.filter((c) => c !== activeCell);
+      if (!eligible.length) return;
+      const sampleCount = 6 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < sampleCount; i++) {
+        const cell = eligible[Math.floor(Math.random() * eligible.length)];
+        const gs = cell.querySelectorAll(".fw-glyph");
+        if (!gs.length) continue;
+        const g = gs[Math.floor(Math.random() * gs.length)];
+        g.classList.add(Math.random() < 0.38 ? "is-fade-deep" : "is-fade-soft");
+      }
+    };
+
+    const triggerRipple = (originCell: HTMLElement) => {
+      rippling = true;
+      frame.classList.add("is-pulsing");
+      window.setTimeout(() => frame.classList.remove("is-pulsing"), 210);
+
+      const oRect = originCell.getBoundingClientRect();
+      const ox = oRect.left + oRect.width / 2;
+      const oy = oRect.top + oRect.height / 2;
+      originCell.classList.add("is-ripple-origin");
+      let maxDelay = 0;
+
+      cells.forEach((cell) => {
+        if (cell === originCell) return;
+        const r = cell.getBoundingClientRect();
+        const dist = Math.hypot(r.left + r.width / 2 - ox, r.top + r.height / 2 - oy);
+        const delay = Math.round(dist * 0.3);
+        maxDelay = Math.max(maxDelay, delay);
+        window.setTimeout(() => {
+          cell.classList.add("is-ripple-hit");
+          window.setTimeout(() => cell.classList.remove("is-ripple-hit"), 230);
+        }, delay);
+      });
+
+      window.setTimeout(() => {
+        originCell.classList.remove("is-ripple-origin");
+        rippling = false;
+      }, maxDelay + 280);
+    };
+
+    const stopLoops = () => {
+      if (driftTimer !== null) {
+        window.clearInterval(driftTimer);
+        driftTimer = null;
+      }
+      if (glyphTimer !== null) {
+        window.clearInterval(glyphTimer);
+        glyphTimer = null;
+      }
+    };
+
+    const startLoops = () => {
+      stopLoops();
+      if (reducedMotion()) return;
+      driftTimer = window.setInterval(() => {
+        if (isHovering) driftStep();
+      }, 940);
+      glyphTimer = window.setInterval(() => {
+        if (isHovering) glyphShimmerStep();
+      }, 420);
+    };
+
+    cells.forEach((cell, index) => {
+      cell.style.setProperty("--stagger", `${Math.floor(Math.random() * 240)}ms`);
+
+      cell.addEventListener("pointerenter", () => activateCell(cell));
+      cell.addEventListener("focus", () => {
+        if (!isHovering) applyDimPattern(cell);
+        activateCell(cell);
+      });
+      cell.addEventListener("blur", () => {
+        cell.classList.remove("is-active");
+        if (!isHovering && document.activeElement !== cell) {
+          hideReticle();
+          clearAllDims();
+        }
+      });
+      cell.addEventListener("click", () => {
+        if (!reducedMotion()) triggerRipple(cell);
+      });
+      cell.addEventListener("keydown", (e) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+        e.preventDefault();
+        if (e.key === "ArrowLeft") return cells[(index - 1 + cells.length) % cells.length].focus();
+        if (e.key === "ArrowRight") return cells[(index + 1) % cells.length].focus();
+
+        const cur = cell.getBoundingClientRect();
+        const cx = cur.left + cur.width / 2;
+        const cy = cur.top + cur.height / 2;
+        const dir = e.key === "ArrowDown" ? 1 : -1;
+        let best: HTMLElement | null = null;
+        let bestScore = Infinity;
+
+        cells.forEach((candidate) => {
+          const r = candidate.getBoundingClientRect();
+          const dy = r.top + r.height / 2 - cy;
+          if (dir * dy <= 10) return;
+          const dx = Math.abs(r.left + r.width / 2 - cx);
+          const score = Math.abs(dy) * 1.4 + dx;
+          if (score < bestScore) {
+            bestScore = score;
+            best = candidate;
+          }
+        });
+        best?.focus();
+      });
+    });
+
+    grid.addEventListener("pointerenter", () => {
+      isHovering = true;
+      applyDimPattern();
+      glyphShimmerStep();
+      startLoops();
+    });
+
+    grid.addEventListener("pointerleave", () => {
+      isHovering = false;
+      activeCell = null;
+      stopLoops();
+      hideReticle();
+      clearAllDims();
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeCell && frame.classList.contains("has-reticle")) {
+        positionReticle(activeCell);
+      }
+    });
+  }
+</script>
