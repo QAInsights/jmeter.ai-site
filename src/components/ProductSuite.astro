@@ -1,14 +1,17 @@
 ---
 import { products } from "../data/products";
 
-const categories = ["All", "Plugins", "Tools", "Learning"] as const;
+const categories = ["All", "Plugins", "Tools", "Learning", "Docs"] as const;
 const typeFor = (id: string) => {
-  if (["perftractor", "perf-skills"].includes(id)) return "Tools";
+  if (id === "docs") return "Docs";
+  if (["perftractor", "perf-skills", "perf"].includes(id)) return "Tools";
   if (["prompts", "academy"].includes(id)) return "Learning";
   return "Plugins";
 };
 
-const labelForType = (type: string) => {
+const labelForItem = (id: string, type: string) => {
+  if (id === "plugins") return "DIRECTORY";
+  if (type === "Docs") return "DOCS";
   if (type === "Tools") return "TOOL";
   if (type === "Learning") return "LEARNING";
   return "PLUGIN";
@@ -19,10 +22,11 @@ const counts = {
   Plugins: products.filter((p) => typeFor(p.id) === "Plugins").length,
   Tools: products.filter((p) => typeFor(p.id) === "Tools").length,
   Learning: products.filter((p) => typeFor(p.id) === "Learning").length,
+  Docs: products.filter((p) => typeFor(p.id) === "Docs").length,
 };
 ---
 
-<section id="products" class="border-b border-(--rule) bg-(--panel) py-16 md:py-20">
+<section id="products" class="border-b border-(--rule) bg-(--panel) py-12 md:py-14">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[230px_1fr] lg:gap-12">
     <div class="space-y-6">
       <div class="space-y-2">
@@ -33,7 +37,7 @@ const counts = {
           Plugins and tools
         </h2>
         <p class="text-sm leading-relaxed text-(--muted)">
-          Native JMeter plugins, calculators, AI skills, and learning hubs from QAInsights.
+          Native JMeter plugins, calculators, AI skills, docs, and learning hubs from QAInsights.
         </p>
       </div>
 
@@ -84,7 +88,7 @@ const counts = {
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="tabular-nums text-(--muted)">{idxLabel}</span>
                   <span class="rounded border border-(--rule) px-1.5 py-0.5 text-[11px] font-medium tracking-wider text-(--accent)">
-                    {labelForType(type)}
+                    {labelForItem(product.id, type)}
                   </span>
                 </div>
 

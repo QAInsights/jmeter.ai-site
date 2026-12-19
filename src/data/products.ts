@@ -1150,13 +1150,13 @@ export const products: Product[] = [
   },
   {
     id: "plugins",
-    name: "Plugins",
-    tagline: "Browse the JMeter Plugins Directory",
+    name: "PerfAtlas",
+    tagline: "Apache JMeter Plugins Directory & Tracker",
     subtitlePrefix: "DISCOVER & INSTALL",
     subtitleHighlight: "JMETER PLUGINS",
     subtitleSuffix: "FROM THE COMMUNITY",
     description:
-      "The official JMeter plugins directory at plugins.jmeter.ai. Discover, download, and install plugins for Apache JMeter (including the entire JMeter.AI suite) in one searchable registry.",
+      "PerfAtlas is the JMeter plugins directory at plugins.jmeter.ai. Discover, download, and track plugins for Apache JMeter (including the entire JMeter.AI suite) in one searchable registry.",
     icon: "puzzle",
     color: "#f472b6",
     colorRgb: "244, 114, 182",

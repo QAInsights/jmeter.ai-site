@@ -12,6 +12,15 @@ describe("ProductSuite architectural grid", () => {
     expect(products.length % 2).toBe(0);
   });
 
+  it("labels docs.jmeter.ai as Docs and plugins.jmeter.ai as PerfAtlas", () => {
+    const docs = products.find((p) => p.id === "docs");
+    const perfAtlas = products.find((p) => p.id === "plugins");
+    expect(docs?.name).toBe("Docs");
+    expect(perfAtlas?.name).toBe("PerfAtlas");
+    expect(suite).toContain('"Docs"');
+    expect(suite).toContain('"DIRECTORY"');
+  });
+
   it("preserves filtering hooks, analytics tracking, and Horizon static-hover underline rules", () => {
     expect(suite).toContain("data-product-filter");
     expect(suite).toContain("data-product-card");
