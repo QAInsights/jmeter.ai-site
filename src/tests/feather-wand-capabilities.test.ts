@@ -11,6 +11,7 @@ import {
 const root = resolve(import.meta.dirname, "../..");
 const homepage = readFileSync(resolve(root, "src/pages/index.astro"), "utf-8");
 const component = readFileSync(resolve(root, "src/components/FeatherWandCapabilities.astro"), "utf-8");
+const footer = readFileSync(resolve(root, "src/components/Footer.astro"), "utf-8");
 
 describe("Feather Wand capabilities grid & logo marquee", () => {
   it("renders on the homepage below P95BenchCta and above ProductSuite", () => {
@@ -69,10 +70,11 @@ describe("Feather Wand capabilities grid & logo marquee", () => {
     }
   });
 
-  it("includes reduced-motion support and trademark ownership disclaimer", () => {
+  it("includes reduced-motion support and puts the trademark disclaimer in the site footer", () => {
+    const disclaimer =
+      "All product names, logos, and trademarks are the property of their respective owners. Their use does not imply affiliation or endorsement.";
     expect(component).toContain("prefers-reduced-motion: reduce");
-    expect(component).toContain(
-      "All product names, logos, and trademarks are the property of their respective owners.",
-    );
+    expect(component).not.toContain(disclaimer);
+    expect(footer).toContain(disclaimer);
   });
 });
