@@ -1,46 +1,117 @@
 ---
 import { products } from "../data/products";
 
-const categories = ["All", "Plugins", "Tools", "Learning"];
+const categories = ["All", "Plugins", "Tools", "Learning", "Docs"] as const;
 const typeFor = (id: string) => {
-  if (["perftractor", "perf-skills"].includes(id)) return "Tools";
+  if (id === "docs") return "Docs";
+  if (["perftractor", "perf-skills", "perf"].includes(id)) return "Tools";
   if (["prompts", "academy"].includes(id)) return "Learning";
   return "Plugins";
 };
+
+const labelForItem = (id: string, type: string) => {
+  if (id === "plugins") return "DIRECTORY";
+  if (type === "Docs") return "DOCS";
+  if (type === "Tools") return "TOOL";
+  if (type === "Learning") return "LEARNING";
+  return "PLUGIN";
+};
+
+const counts = {
+  All: products.length,
+  Plugins: products.filter((p) => typeFor(p.id) === "Plugins").length,
+  Tools: products.filter((p) => typeFor(p.id) === "Tools").length,
+  Learning: products.filter((p) => typeFor(p.id) === "Learning").length,
+  Docs: products.filter((p) => typeFor(p.id) === "Docs").length,
+};
 ---
 
-<section id="products" class="border-b border-(--rule) py-16 md:py-20">
-  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[29%_1fr] lg:gap-16">
-    <div>
-      <h2 class="text-3xl font-bold tracking-tight text-(--ink) md:text-5xl">Plugins and tools</h2>
-      <div class="mt-6 flex flex-wrap gap-5 lg:flex-col lg:gap-0" role="group" aria-label="Product type">
+<section id="products" class="border-b border-(--rule) bg-(--panel) py-12 md:py-14">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[230px_1fr] lg:gap-12">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-(--accent)">
+          Ecosystem
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight text-(--ink) md:text-4xl">
+          Plugins and tools
+        </h2>
+        <p class="text-sm leading-relaxed text-(--muted)">
+          Native JMeter plugins, calculators, AI skills, docs, and learning hubs from QAInsights.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-wrap gap-5 border-b border-(--rule) lg:flex-col lg:gap-0 lg:border-b-0"
+        role="group"
+        aria-label="Product type"
+      >
         {categories.map((category, index) => (
-          <button type="button" data-product-filter={category} aria-pressed={index === 0 ? "true" : "false"} class="product-filter">
-            {category}
+          <button
+            type="button"
+            data-product-filter={category}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class="product-filter vf-focus flex items-center justify-between gap-2 pb-2 lg:pb-0"
+          >
+            <span>{category}</span>
+            <span class="font-mono text-xs tabular-nums text-(--muted)">
+              {counts[category]}
+            </span>
           </button>
         ))}
       </div>
     </div>
-    <div id="product-directory">
-      {products.map((product) => {
-        const isExternal = !!product.externalUrl;
-        const type = typeFor(product.id);
-        return (
-          <a
-            href={isExternal ? product.externalUrl : `/products/${product.id}/`}
-            id={product.id}
-            data-product-card={product.id}
-            data-product-type={type}
-            data-external={String(isExternal)}
-            class="product-row group grid gap-2 border-b border-(--rule) py-5 first:pt-1 last:border-0 last:pb-0 md:grid-cols-[26%_1fr_20px] md:gap-6"
-            {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            <strong class="text-lg tracking-tight text-(--ink) group-hover:underline group-hover:underline-offset-4">{product.name}</strong>
-            <span class="text-(--text)">{product.tagline}</span>
-            <span aria-hidden="true" class="hidden text-(--ink) md:block">→</span>
-          </a>
-        );
-      })}
+
+    <div class="ps-grid-frame" data-product-directory>
+      <div id="product-directory" class="ps-grid">
+        {products.map((product, index) => {
+          const isExternal = !!product.externalUrl;
+          const type = typeFor(product.id);
+          const idxLabel = String(index + 1).padStart(2, "0");
+          return (
+            <a
+              href={isExternal ? product.externalUrl : `/products/${product.id}/`}
+              id={product.id}
+              data-product-card={product.id}
+              data-product-type={type}
+              data-external={String(isExternal)}
+              class="product-row ps-cell vf-focus group flex flex-col justify-between gap-5"
+              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <span class="ps-top-rule" aria-hidden="true"></span>
+              <span class="ps-cx ps-cx-tl" aria-hidden="true"></span>
+              <span class="ps-cx ps-cx-tr" aria-hidden="true"></span>
+              <span class="ps-cx ps-cx-bl" aria-hidden="true"></span>
+              <span class="ps-cx ps-cx-br" aria-hidden="true"></span>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="tabular-nums text-(--muted)">{idxLabel}</span>
+                  <span class="rounded border border-(--rule) px-1.5 py-0.5 text-[11px] font-medium tracking-wider text-(--accent)">
+                    {labelForItem(product.id, type)}
+                  </span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <strong class="block text-lg font-bold tracking-tight text-(--ink) group-hover:underline group-hover:underline-offset-4">
+                    {product.name}
+                  </strong>
+                  <p class="text-sm leading-relaxed text-(--text)">
+                    {product.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between border-t border-(--rule) pt-3 font-mono text-xs text-(--muted)">
+                <span>{isExternal ? "External" : "Details"}</span>
+                <span aria-hidden="true" class="ps-arrow text-sm text-(--ink)">
+                  {isExternal ? "↗" : "→"}
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </div>
 </section>
@@ -51,11 +122,17 @@ const typeFor = (id: string) => {
     font-size: 0.95rem;
     font-weight: 700;
     min-height: 42px;
+    padding-right: 8px;
     position: relative;
     text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms ease;
   }
   .product-filter:hover,
-  .product-filter[aria-pressed="true"] { color: var(--ink); }
+  .product-filter[aria-pressed="true"] {
+    color: var(--ink);
+  }
   .product-filter[aria-pressed="true"]::after {
     background: var(--accent);
     bottom: 0;
@@ -66,8 +143,132 @@ const typeFor = (id: string) => {
     right: 0;
   }
   @media (min-width: 1024px) {
-    .product-filter { padding-left: 16px; }
-    .product-filter[aria-pressed="true"]::after { bottom: 10px; height: auto; right: auto; top: 10px; width: 3px; }
+    .product-filter {
+      padding-left: 16px;
+    }
+    .product-filter[aria-pressed="true"]::after {
+      bottom: 10px;
+      height: auto;
+      right: auto;
+      top: 10px;
+      width: 3px;
+    }
+  }
+
+  /* Differentiated architectural card grid: uniform 3×4 on desktop, static page-tinted tiles on panel band */
+  .ps-grid-frame {
+    position: relative;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    background: var(--panel);
+  }
+  .ps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 640px) {
+    .ps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .ps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .ps-cell {
+    position: relative;
+    background: var(--page);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.4rem 1.4rem 1.15rem;
+    min-height: 186px;
+    transition: opacity 240ms ease;
+  }
+  .ps-cell[hidden] {
+    display: none;
+  }
+
+  /* Drawn top-edge accent bar (distinct from Capabilities' bottom baseline underline & gliding reticle) */
+  .ps-top-rule {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .ps-cell:hover .ps-top-rule,
+  .ps-cell:focus-visible .ps-top-rule {
+    transform: scaleX(1);
+  }
+
+  /* Subtle intersection ticks */
+  .ps-cx {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .ps-cx::before,
+  .ps-cx::after {
+    content: "";
+    position: absolute;
+    background: var(--control);
+    opacity: 0.5;
+    transition: background 180ms ease, opacity 180ms ease;
+  }
+  .ps-cx::before { width: 7px; height: 1px; top: 3px; left: 0; }
+  .ps-cx::after { width: 1px; height: 7px; left: 3px; top: 0; }
+  .ps-cx-tl { top: -4px; left: -4px; }
+  .ps-cx-tr { top: -4px; right: -4px; }
+  .ps-cx-bl { bottom: -4px; left: -4px; }
+  .ps-cx-br { bottom: -4px; right: -4px; }
+
+  .ps-cell:hover .ps-cx::before,
+  .ps-cell:hover .ps-cx::after,
+  .ps-cell:focus-visible .ps-cx::before,
+  .ps-cell:focus-visible .ps-cx::after {
+    background: var(--accent);
+    opacity: 1;
+  }
+
+  .ps-arrow {
+    transition: color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ps-cell:hover .ps-arrow,
+  .ps-cell:focus-visible .ps-arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+  .ps-cell[data-external="true"]:hover .ps-arrow,
+  .ps-cell[data-external="true"]:focus-visible .ps-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* Calm sibling dimming on grid hover while keeping the hovered card static and sharp */
+  .ps-grid:hover .ps-cell {
+    opacity: 0.48;
+  }
+  .ps-grid:hover .ps-cell:hover,
+  .ps-grid:hover .ps-cell:focus-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-cell,
+    .ps-top-rule,
+    .ps-cx::before,
+    .ps-cx::after,
+    .ps-arrow,
+    .product-filter {
+      transition: none !important;
+    }
   }
 </style>
 
@@ -76,14 +277,19 @@ const typeFor = (id: string) => {
 
   document.querySelectorAll<HTMLElement>("[data-product-card]").forEach((card) => {
     card.addEventListener("click", () => {
-      trackEvent("product_card_click", { product: card.dataset.productCard, external: card.dataset.external === "true" });
+      trackEvent("product_card_click", {
+        product: card.dataset.productCard,
+        external: card.dataset.external === "true",
+      });
     });
   });
 
   document.querySelectorAll<HTMLButtonElement>("[data-product-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.productFilter;
-      document.querySelectorAll("[data-product-filter]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      document
+        .querySelectorAll("[data-product-filter]")
+        .forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
       document.querySelectorAll<HTMLElement>("[data-product-type]").forEach((row) => {
         row.hidden = filter !== "All" && row.dataset.productType !== filter;
       });
