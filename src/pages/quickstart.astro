@@ -206,29 +206,19 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
 
   <script>
     import { trackEvent } from "../utils/analytics";
+    import { copyText } from "../utils/copyText";
 
     document.querySelectorAll<HTMLButtonElement>("[data-qs-copy]").forEach((btn) => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = "1";
       btn.addEventListener("click", async () => {
         const text = btn.dataset.qsCopy ?? "";
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          } catch {
-            return;
-          }
-        }
-        trackEvent("install_command_copy", { method: btn.dataset.copyMethod, location: "quickstart" });
+        if (!(await copyText(text))) return;
+        const method = btn.dataset.copyMethod;
+        trackEvent(method === "first_prompt" ? "first_prompt_copy" : "install_command_copy", {
+          method,
+          location: "quickstart",
+        });
         const original = btn.textContent;
         btn.textContent = "Copied!";
         setTimeout(() => {

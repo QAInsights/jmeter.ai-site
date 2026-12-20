@@ -108,6 +108,7 @@ import {
 
 <script>
   import { trackEvent } from "../utils/analytics";
+  import { copyText } from "../utils/copyText";
 
   document.querySelectorAll<HTMLElement>("[data-cta]").forEach((el) => {
     el.addEventListener("click", () => trackEvent("cta_click", { target: el.dataset.cta }));
@@ -147,22 +148,9 @@ import {
   heroCopyBtn?.addEventListener("click", async () => {
     const text = heroCmdEl?.textContent?.trim() ?? "";
     if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      } catch {
-        if (heroCopyStatus) heroCopyStatus.textContent = "Copy unavailable; select and copy command.";
-        return;
-      }
+    if (!(await copyText(text))) {
+      if (heroCopyStatus) heroCopyStatus.textContent = "Copy unavailable. Select and copy the command.";
+      return;
     }
     trackEvent("install_command_copy", {
       method: activeHeroOs === "win" ? "one_command_windows" : "one_command_unix",
