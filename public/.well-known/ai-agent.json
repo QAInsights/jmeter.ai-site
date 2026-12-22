@@ -28,7 +28,7 @@
   "tools": [
     {
       "name": "Feather Wand",
-      "description": "AI agent for Apache JMeter (MIT), requiring Apache JMeter 5.6.3+ on Java 17+. Chat with 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, and Apple Foundation Models on-device). Agent Mode is on by default and edits test plans through 21 tools with auto-correlation; tool calling works with Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse, plus ChatGPT/Codex and Claude Code CLI providers. Append jmeter-ai-quickstart.properties to user.properties to preserve existing settings. Feather Wand Free gives 25 free chat messages/month (resets monthly) with no API key, plus a separate 10-turn Guided First Run Agent Mode allowance. A built-in MCP server (Run > Feather Wand MCP Server, http://127.0.0.1:7397/mcp) exposes the Agent Mode tools to MCP clients such as Claude Code, Cursor, and Codex.",
+      "description": "AI agent for Apache JMeter (MIT), requiring Apache JMeter 5.6.3+ on Java 17+. Chat with 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, and Apple Foundation Models on-device). Agent Mode is on by default and edits test plans through 21 tools with auto-correlation; tool calling works with Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse, plus ChatGPT/Codex and Claude Code CLI providers. Append jmeter-ai-quickstart.properties to user.properties to preserve existing settings. Feather Wand Free gives 25 free chat messages/month (resets monthly) with no API key, plus a separate 10-turn Guided First Run Agent Mode allowance. A built-in MCP server (Run > Feather Wand MCP Server, http://127.0.0.1:7397/mcp) exposes the Agent Mode tools to MCP clients such as Claude Code, Cursor, and Codex. The full-window Agent view includes Peek plan review, Chat remains read-only unless Agent mode is used, optional spend limits pause model calls at configured cost ceilings, and customizable quick replies speed up follow-ups.",
       "url": "https://jmeter.ai/products/feather-wand/",
       "plugins_manager_id": "feather-wand-jmeter-ai-agent",
       "repository": "https://github.com/QAInsights/jmeter-ai",
@@ -150,7 +150,7 @@
       "plugins"
     ],
     "created_at": "2026-04-28T00:00:00Z",
-    "updated_at": "2026-12-16T00:00:00Z",
+    "updated_at": "2026-12-22T00:00:00Z",
     "license": "MIT"
   }
 }

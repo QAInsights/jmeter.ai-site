@@ -19,13 +19,66 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.10",
+    date: "December 22, 2026",
+    major: "4.x",
+    url: release("v4.0.10"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.9...v4.0.10",
+    summary: "Feather Wand 4.0.10 adds customizable quick replies for completed answers, with keyboard access, send or draft behavior, and persistent shortcuts stored locally.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Quick replies: hover over a completed answer or tab to its actions to reveal shortcuts for common follow-ups. Click or press Space to send one immediately, or Shift-click and Shift+Space to add it to the draft. Replies to earlier answers include a short quote so the model knows which answer is meant.",
+          "Custom shortcuts: edit, reorder, or restore up to seven replies from More actions → Settings → Quick replies → Customize. Each shortcut has a Lucide icon, a label of up to 20 characters, and a message of up to 280 characters, stored locally in ~/.jmeter-ai/quick-replies.json.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Review before sending: clear Send immediately in the Quick replies settings to make every shortcut append to the composer instead of sending.",
+          "Keyboard access: focus a quick reply and press Space to use it, or Shift+Space to edit it first.",
+          "Reliable replies: quick replies stay with completed answers across session restores and panel resizing, and failed or rejected responses do not offer stale prompts.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.9",
+    date: "December 21, 2026",
+    major: "4.x",
+    url: release("v4.0.9"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.8...v4.0.9",
+    summary: "Feather Wand 4.0.9 adds a full-window Agent view with Peek plan review, read-only Chat with a plan outline, and spend limits for AI usage.",
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Full-window Agent view: press Ctrl+Shift+J (⌘⇧J on macOS) to give the conversation and chat history the full JMeter window, then switch back to the IDE with drafts, queued messages, and running replies intact.",
+          "Peek plan: open the live test tree beside the conversation, including unsaved edits. In Review mode, see which elements the Agent proposes to add, change, move, or remove before deciding. Pin the tree to keep it open, or select Edit in IDE to open an element in JMeter.",
+          "Read-only Chat: chat includes a short outline of the open plan by default, so questions can be asked in plain English without changing the plan. Edit requests can be switched to Agent mode with a supported model, and the outline can be omitted with jmeter.ai.chat.plan_outline=false.",
+          "Spend limits: set optional estimated AI cost limits per conversation, day, or month. Feather Wand warns at 80% and pauses before the next model call when a limit is reached, so you can stop or continue that conversation, with totals available through @usage.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Chat controls: resize the message box, adjust thinking effort beside supported models, and queue a follow-up while keeping Stop available, with controls that wrap in narrow panels.",
+          "Workload Preflight: results distinguish warnings from checks that could not be verified, and fixed findings can be rechecked for the same Thread Group, workload shape, and generator mode.",
+          "Plan review: pending changes stay available when JMeter omits the default enabled flag on an element.",
+          "Settings and layout: telemetry controls sit under Privacy, and switching back from Agent view restores the previous panel layout without a floating-panel flash.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.8",
     date: "December 18, 2026",
     major: "4.x",
     url: release("v4.0.8"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.7...v4.0.8",
     summary: "Feather Wand 4.0.8 adds Connectors so the Agent can query Grafana, GitHub, Slack and Jira through MCP, interactive question cards, OpenAPI, Swagger and HAR import, a suggested next message, and message history in the chat input.",
-    featured: true,
     sections: [
       {
         title: "Added",
