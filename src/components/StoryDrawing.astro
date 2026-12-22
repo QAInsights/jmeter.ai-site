@@ -118,7 +118,7 @@ const checkPrompt = "Check for HTTP 200 on login.";
         <g data-scenes="5 6">
           <path transform="translate(23 12)" d={box(442, 66)} class="panel"></path>
           <text x="40" y="55" class="typed" data-scenes="5">{buildPrompt}</text>
-          <text x="40" y="55" class="typed" data-scenes="6">{checkPrompt}</text>
+          <text x="40" y="55" data-scenes="6">{checkPrompt}</text>
           <g class="row" style="--delay:.6s">
             <use href="#story-check" x="24" y="98"></use>
             <text x="62" y="117" class="accent">Agent activity</text>
@@ -126,7 +126,7 @@ const checkPrompt = "Check for HTTP 200 on login.";
           <text x="23" y="159" class="row sub" style="--delay:.6s" data-scenes="5"
             >Added a thread group and POST /login.</text
           >
-          <text x="23" y="159" class="row sub" style="--delay:.6s" data-scenes="6"
+          <text x="23" y="159" class="sub" data-scenes="6"
             >Added an HTTP 200 assertion.</text
           >
         </g>
@@ -179,7 +179,8 @@ const checkPrompt = "Check for HTTP 200 on login.";
           <text x="84" y="253" class="sub on-action">Invalid JMX structure</text>
         </g>
       </g>
-      <g data-scenes="6" class="row" style="--delay:.69s">
+      <!-- The last scene scrolls away with the page. Show its result immediately. -->
+      <g data-scenes="6">
         <path d="M148 166v40h27"></path>
         <path transform="translate(176 179)" d={box(231, 96)} class="panel"></path>
         <use href="#story-check" x="188" y="198"></use>
