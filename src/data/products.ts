@@ -198,6 +198,21 @@ export const products: Product[] = [
         icon: "💬",
       },
       {
+        title: "Full-window Agent view",
+        description: "Press Ctrl+Shift+J (⌘⇧J on macOS) to give the conversation and chat history the full JMeter window. Peek plan opens the live test tree beside the conversation, including unsaved edits and the elements the Agent proposes to add, change, move, or remove.",
+        icon: "🪟",
+      },
+      {
+        title: "Read-only Chat and spend limits",
+        description: "Chat includes a short outline of the open plan without changing it, while edit requests can switch to Agent mode with a supported model. Optional cost ceilings per conversation, day, or month warn at 80% and pause before the next model call.",
+        icon: "💸",
+      },
+      {
+        title: "Custom quick replies",
+        description: "Completed answers offer up to seven customizable shortcuts for common follow-ups. Send immediately or add the reply to the composer first, use Space or Shift+Space from the keyboard, and keep the private settings in ~/.jmeter-ai/quick-replies.json.",
+        icon: "↩️",
+      },
+      {
         title: "Cloud & Local AI Providers",
         description: "Chat with Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok (xAI), Meta Muse, AWS Bedrock, OpenRouter, OpenCode, or Apple Foundation Models on-device. Apple requires macOS 26+ on Apple silicon, supports chat only, and needs no API key.",
         icon: "🔗",
@@ -263,7 +278,7 @@ export const products: Product[] = [
     faqs: [
       {
         question: "What ships in Feather Wand 4.0?",
-        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. Version 4.0 also adds Workload Preflight, contextual chat starters, and OpenRouter for chat and Agent Mode. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
+        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. Version 4.0 also adds Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, and custom quick replies. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
       },
       {
         question: "Does Workload Preflight prove my plan is ready to run remotely?",
