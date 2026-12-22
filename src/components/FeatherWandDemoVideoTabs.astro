@@ -1,0 +1,164 @@
+---
+const demos = [
+  {
+    id: "ide",
+    label: "IDE",
+    src: "/videos/FeatherWand-Demo.mp4",
+    poster: "/videos/FeatherWand-Demo-Chat-poster.webp",
+  },
+  {
+    id: "agent",
+    label: "Agent",
+    src: "/videos/FeatherWand-Demo-AgentView.mp4",
+    poster: "/videos/FeatherWand-Demo-Agent-poster.webp",
+  },
+];
+---
+
+<div data-demo-tabs>
+  <div class="flex justify-center-safe px-3 pb-3 sm:px-5">
+    <div role="tablist" aria-label="Feather Wand demos" class="flex gap-1 rounded-lg border border-(--rule) bg-(--page) p-1">
+      {demos.map(({ id, label }, index) => (
+        <button
+          id={`hero-demo-${id}-tab`}
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          class="demo-tab min-h-9 cursor-pointer rounded-md px-4 text-sm font-bold text-(--muted) hover:text-(--ink) sm:min-h-8 sm:px-6"
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+  {demos.map(({ id, label, src, poster }, index) => (
+    <div role="tabpanel" aria-labelledby={`hero-demo-${id}-tab`} hidden={index !== 0}>
+      <div class="relative box-content aspect-video overflow-hidden rounded-2xl border border-(--rule) bg-[#0a0d12] shadow-xl">
+        <video
+          width="1920"
+          height="1080"
+          poster={index === 0 ? poster : undefined}
+          data-poster={poster}
+          data-src={src}
+          playsinline
+          preload="metadata"
+          aria-label={`Feather Wand ${label} demo`}
+          class="block size-full object-contain"
+        >
+          <a href={src}>Download the Feather Wand {label} demo</a>.
+        </video>
+        <button
+          type="button"
+          data-demo-play
+          aria-label={`Play the Feather Wand ${label} demo`}
+          class="demo-play absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-(--rule) bg-(--action) text-(--on-action) shadow-lg hover:bg-(--hover) sm:size-18"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-6 fill-current sm:size-8">
+            <path d="M8 4.8v14.4a.8.8 0 0 0 1.24.67l11-7.2a.8.8 0 0 0 0-1.34l-11-7.2A.8.8 0 0 0 8 4.8Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  ))}
+  <noscript>
+    <div class="flex flex-wrap gap-4 p-3 text-sm text-(--ink)">
+      {demos.map(({ label, src }) => <a href={src} class="underline">Watch {label} demo</a>)}
+    </div>
+  </noscript>
+</div>
+
+<style>
+  .demo-tab {
+    position: relative;
+  }
+
+  .demo-tab[aria-selected="true"] {
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  .demo-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 1rem 0.2rem;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .demo-tab:focus-visible,
+  .demo-play:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .demo-play[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-demo-tabs]").forEach((root) => {
+    const tablist = root.querySelector('[role="tablist"]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const demos = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]')).map((panel) => ({
+      panel,
+      video: panel.querySelector("video")!,
+      play: panel.querySelector<HTMLButtonElement>("[data-demo-play]")!,
+    }));
+    let selected = 0;
+
+    function load(video: HTMLVideoElement) {
+      if (video.hasAttribute("src")) return;
+      video.poster = video.dataset.poster!;
+      video.src = video.dataset.src!;
+    }
+
+    function setTabStop(index: number) {
+      tabs.forEach((tab, i) => { tab.tabIndex = i === index ? 0 : -1; });
+    }
+
+    function select(index: number) {
+      if (index !== selected) demos[selected].video.pause();
+      selected = index;
+      setTabStop(index);
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        demos[i].panel.hidden = !active;
+      });
+      load(demos[index].video);
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        let next: number;
+        switch (event.key) {
+          case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+          case "ArrowRight": next = (index + 1) % tabs.length; break;
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        setTabStop(next);
+        tabs[next].focus();
+      });
+    });
+
+    tablist?.addEventListener("focusout", (event) => {
+      if (!tablist.contains(event.relatedTarget as Node | null)) setTabStop(selected);
+    });
+
+    demos.forEach(({ play, video }) => {
+      play.addEventListener("click", () => {
+        const hadFocus = document.activeElement === play;
+        load(video);
+        video.controls = true;
+        play.hidden = true;
+        if (hadFocus) video.focus();
+        void video.play().catch(() => {});
+      });
+    });
+  });
+</script>
