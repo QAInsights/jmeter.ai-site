@@ -39,7 +39,7 @@ export const changelogEntries: ChangelogEntry[] = [
         items: [
           "Review before sending: clear Send immediately in the Quick replies settings to make every shortcut append to the composer instead of sending.",
           "Keyboard access: focus a quick reply and press Space to use it, or Shift+Space to edit it first.",
-          "Reliable replies: quick replies stay with completed answers across session restores and panel resizing, and failed responses do not offer stale prompts.",
+          "Reliable replies: quick replies stay with completed answers across session restores and panel resizing, and failed or rejected responses do not offer stale prompts.",
         ],
       },
     ],
@@ -56,9 +56,9 @@ export const changelogEntries: ChangelogEntry[] = [
         title: "Added",
         items: [
           "Full-window Agent view: press Ctrl+Shift+J (⌘⇧J on macOS) to give the conversation and chat history the full JMeter window, then switch back to the IDE with drafts, queued messages, and running replies intact.",
-          "Peek plan: open the live test tree beside the conversation, including unsaved edits. In Review mode, see which elements the Agent proposes to add, change, move, or remove before deciding.",
-          "Read-only Chat: chat includes a short outline of the open plan by default, so questions can be asked in plain English without changing the plan. Edit requests can be switched to Agent mode with a supported model.",
-          "Spend limits: set optional estimated AI cost limits per conversation, day, or month. Feather Wand warns at 80% and pauses before the next model call when a limit is reached, with totals available through @usage.",
+          "Peek plan: open the live test tree beside the conversation, including unsaved edits. In Review mode, see which elements the Agent proposes to add, change, move, or remove before deciding. Pin the tree to keep it open, or select Edit in IDE to open an element in JMeter.",
+          "Read-only Chat: chat includes a short outline of the open plan by default, so questions can be asked in plain English without changing the plan. Edit requests can be switched to Agent mode with a supported model, and the outline can be omitted with jmeter.ai.chat.plan_outline=false.",
+          "Spend limits: set optional estimated AI cost limits per conversation, day, or month. Feather Wand warns at 80% and pauses before the next model call when a limit is reached, so you can stop or continue that conversation, with totals available through @usage.",
         ],
       },
       {
