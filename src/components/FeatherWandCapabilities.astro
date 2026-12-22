@@ -33,7 +33,7 @@ const renderTitleGlyphs = (title: string) =>
 <section
   id="capabilities"
   aria-labelledby="capabilities-heading"
-  class="border-b border-(--rule) py-12 md:py-14"
+  class="border-b border-(--rule) pt-5 pb-12 md:pb-14"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
@@ -43,6 +43,7 @@ const renderTitleGlyphs = (title: string) =>
         </p>
         <h2
           id="capabilities-heading"
+          tabindex="-1"
           class="text-2xl font-bold tracking-tight text-(--ink) sm:text-3xl md:text-4xl"
         >
           Providers, connectors, and core capabilities
@@ -58,55 +59,51 @@ const renderTitleGlyphs = (title: string) =>
     <!-- Dual-track SVG Logo Marquee (official marks from QAInsights/jmeter-ai) -->
     <div
       class="fw-marquee-shell border border-(--rule) bg-(--page)"
+      role="group"
       aria-label="Supported LLM providers and MCP connectors"
     >
-      <div class="fw-marquee-row">
-        <div class="fw-marquee-label bg-(--panel) text-(--muted)">
-          <span class="fw-label-dot" aria-hidden="true"></span>
-          <span>Providers</span>
-        </div>
-        <div class="fw-marquee-viewport">
-          <div class="fw-marquee-track fw-dir-left">
-            {[0, 1].map((copy) => (
-              <div class="fw-marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
-                {featherWandProviderLogos.map((logo) => (
-                  <div class="fw-logo-chip" data-colored={String(logo.colored)}>
-                    <span
-                      class="fw-logo-icon"
-                      set:html={scopeSvgIds(logo.svg, `fw-p${copy}-${logo.id}`)}
-                    />
-                    <span class="fw-logo-name">{logo.name}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
+      {[
+        { label: "Providers", logos: featherWandProviderLogos, track: featherWandProviderLogos },
+        { label: "Connectors", logos: featherWandConnectorLogos, track: connectorsTrackItems },
+      ].map(({ label, logos, track }, row) => (
+        <div class:list={["fw-marquee-row", row === 1 && "fw-row-divider"]}>
+          <div class="fw-marquee-label bg-(--panel) text-(--muted)">
+            <span class="fw-label-dot" aria-hidden="true"></span>
+            <span>{label}</span>
+          </div>
+          <div class="fw-marquee-viewport">
+            <div class:list={["fw-marquee-track", row === 0 ? "fw-dir-left" : "fw-dir-right"]}>
+              {[0, 1].map((copy) => (
+                <div class="fw-marquee-group">
+                  {track.map((logo, index) => {
+                    const duplicate = copy === 1 || index >= logos.length;
+                    return (
+                      <button
+                        type="button"
+                        class="fw-logo-chip"
+                        data-colored={String(logo.colored)}
+                        data-brand={logo.name}
+                        data-example={logo.example}
+                        aria-pressed="false"
+                        aria-hidden={duplicate ? "true" : undefined}
+                        tabindex={duplicate ? -1 : undefined}
+                      >
+                        <span
+                          class="fw-logo-icon"
+                          aria-hidden="true"
+                          set:html={scopeSvgIds(logo.svg, `fw-${row}-${copy}-${index}-${logo.id}`)}
+                        />
+                        <span class="fw-logo-name">{logo.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="fw-marquee-row fw-row-divider">
-        <div class="fw-marquee-label bg-(--panel) text-(--muted)">
-          <span class="fw-label-dot" aria-hidden="true"></span>
-          <span>Connectors</span>
-        </div>
-        <div class="fw-marquee-viewport">
-          <div class="fw-marquee-track fw-dir-right">
-            {[0, 1].map((copy) => (
-              <div class="fw-marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
-                {connectorsTrackItems.map((logo, idx) => (
-                  <div class="fw-logo-chip" data-colored={String(logo.colored)}>
-                    <span
-                      class="fw-logo-icon"
-                      set:html={scopeSvgIds(logo.svg, `fw-c${copy}-${idx}-${logo.id}`)}
-                    />
-                    <span class="fw-logo-name">{logo.name}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      ))}
+      <p role="status" class="fw-example text-sm text-(--text)"></p>
     </div>
 
     <!-- Title-only architectural hairline matrix (25 titles · 28 slots · zero orphans on 2-col & 4-col) -->
@@ -163,6 +160,38 @@ const renderTitleGlyphs = (title: string) =>
   }
   .fw-coord.is-visible {
     opacity: 1;
+  }
+
+  #capabilities-heading {
+    scroll-margin-top: 100px;
+  }
+  .fw-example:not(:empty) {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .fw-logo-chip[aria-pressed="true"] {
+    background: var(--panel);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .fw-logo-chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  /* Show every choice in place while tabbing, including those outside the mask. */
+  .fw-marquee-viewport:has(:focus-visible) {
+    mask-image: none;
+  }
+  .fw-marquee-viewport:has(:focus-visible) .fw-marquee-track {
+    width: 100%;
+    animation: none;
+  }
+  .fw-marquee-viewport:has(:focus-visible) .fw-marquee-group {
+    flex-wrap: wrap;
+  }
+  .fw-marquee-viewport:has(:focus-visible) .fw-logo-chip[aria-hidden="true"],
+  .fw-marquee-viewport:has(:focus-visible) .fw-marquee-group + .fw-marquee-group {
+    display: none;
   }
 
   /* Marquee */
@@ -259,7 +288,7 @@ const renderTitleGlyphs = (title: string) =>
     gap: 0.55rem;
     padding: 0.35rem 1.2rem;
     white-space: nowrap;
-    cursor: default;
+    cursor: pointer;
     transition: opacity 260ms ease;
   }
   .fw-logo-chip::after {
@@ -301,12 +330,6 @@ const renderTitleGlyphs = (title: string) =>
     color: var(--ink);
     opacity: 0.8;
     transition: opacity 200ms ease;
-  }
-  .fw-marquee-viewport:hover .fw-logo-chip {
-    opacity: 0.3;
-  }
-  .fw-marquee-viewport:hover .fw-logo-chip:hover {
-    opacity: 1;
   }
   .fw-logo-chip:hover .fw-logo-icon {
     opacity: 1;
@@ -492,17 +515,23 @@ const renderTitleGlyphs = (title: string) =>
     transition-delay: 0ms !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce), (hover: none) {
     .fw-marquee-track {
       animation: none !important;
       width: 100%;
     }
-    .fw-marquee-group[aria-hidden="true"] {
+    .fw-marquee-viewport {
+      mask-image: none;
+    }
+    .fw-logo-chip[aria-hidden="true"],
+    .fw-marquee-group + .fw-marquee-group {
       display: none;
     }
     .fw-marquee-group {
       flex-wrap: wrap;
     }
+  }
+  @media (prefers-reduced-motion: reduce) {
     .fw-cell-label,
     .fw-cell-label::after,
     .fw-cell-label :global(.fw-glyph),
@@ -521,6 +550,26 @@ const renderTitleGlyphs = (title: string) =>
 </style>
 
 <script>
+  const chips = document.querySelectorAll<HTMLButtonElement>(".fw-logo-chip");
+  const example = document.querySelector<HTMLElement>(".fw-example")!;
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      const selected = chip.getAttribute("aria-pressed") !== "true";
+      for (const button of chips) {
+        button.setAttribute("aria-pressed", String(selected && button.dataset.brand === chip.dataset.brand));
+      }
+      const name = document.createElement("strong");
+      name.textContent = chip.dataset.brand!;
+      example.replaceChildren();
+      if (selected) {
+        example.append(name, " ", chip.dataset.example!);
+        if (example.getBoundingClientRect().bottom > innerHeight) {
+          example.scrollIntoView({ block: "nearest" });
+        }
+      }
+    });
+  }
+
   const frame = document.querySelector<HTMLElement>("[data-fw-grid-frame]");
   const grid = document.querySelector<HTMLElement>("[data-fw-title-grid]");
   const coordEcho = document.querySelector<HTMLElement>("[data-fw-coord]");

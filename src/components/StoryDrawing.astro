@@ -1,0 +1,341 @@
+---
+// Slightly bowed edges keep the window outlines and message boxes hand drawn.
+function box(width: number, height: number) {
+  return `M2 7Q0 0 9 1Q${width * 0.42} -1 ${width - 10} 2Q${width} 1 ${width - 1} 9L${width} ${height - 8}Q${width} ${height} ${width - 9} ${height - 1}Q${width * 0.6} ${height - 3} 8 ${height}Q0 ${height} 1 ${height - 8}Z`;
+}
+const windows = [
+  { id: "wide", width: 506, height: 488 },
+  { id: "compact", width: 506, height: 287 },
+  { id: "error", width: 506, height: 375 },
+  { id: "agent", width: 1044, height: 496 },
+  { id: "phone", width: 506, height: 731 },
+];
+const buildPrompt = "Build a login test for 50 users.";
+const checkPrompt = "Check for HTTP 200 on login.";
+---
+
+<svg data-drawing viewBox="0 0 1070 522" aria-hidden="true">
+  <defs>
+    <pattern
+      id="story-hatch"
+      patternUnits="userSpaceOnUse"
+      width="8"
+      height="12"
+      patternTransform="rotate(34)"
+    >
+      <path d="M1 0v12" stroke="var(--accent)" stroke-width="1.6" opacity=".32"></path>
+    </pattern>
+    <path
+      id="story-feather"
+      d="M5.5 23.3Q5 18 7.7 13L8.5 16L10.2 9.6C14.6 4.1 22.6 1.4 30.6 1Q30 8.2 27 13.1L20 15.6L25.1 15.5Q23.2 18.6 20.6 20.2L14.2 21.2L17.8 22Q13.6 24.5 8.6 24.2Q15 14.7 25.1 5.9Q13.1 13.4 3.3 30.7L1 29.5Z"
+      stroke="none"
+      fill="var(--accent)"></path>
+    <path id="story-check" d="M0 9q4 4 7 8Q14 7 23-2" stroke="var(--accent)" stroke-width="3.8"></path>
+    {
+      windows.map(({ id, width, height }) => (
+        <g id={`story-${id}`}>
+          <path transform="translate(7 8)" d={box(width, height)} fill="url(#story-hatch)" stroke="none" />
+          <path d={box(width, height)} fill="var(--page)" />
+          <path transform="translate(2 2)" d={box(width - 5, 52)} class="panel" />
+          <path
+            d={`M0 53Q${width * 0.4} 56 ${width} 53M3 11L1 ${height - 7}M6 4Q${width * 0.5} -2 ${width - 8} 3M${width - 2} 8Q${width + 2} 130 ${width - 3} ${height - 3}M15 ${height + 1}Q${width * 0.56} ${height - 4} ${width - 2} ${height}`}
+            stroke-width="1.65"
+          />
+          <path d={`M3 55Q${width * 0.6} 52 ${width} 56`} />
+        </g>
+      ))
+    }
+  </defs>
+  <g transform="translate(10 8)">
+    <g data-scenes="1 2 3">
+      <use href="#story-wide" class="desktop"></use>
+      <use href="#story-compact" class="mobile" data-scenes="1 2"></use>
+      <use href="#story-error" class="mobile" data-scenes="3"></use>
+      <path
+        d="M29 14q-6-1-5 7q0 6-6 6q6 0 6 6q-1 8 5 7m8-26q6-1 5 7q0 6 6 6q-6 0-6 6q1 8-5 7"
+        stroke="var(--accent)"
+        stroke-width="3"></path>
+      <text x="65" y="39" class="title">Coding harness</text>
+      <g class="harness">
+        <text x="30" y="96" class="sub">You</text>
+        <path transform="translate(24 108)" d={box(457, 60)} class="panel"></path>
+        <text x="38" y="148" class="typed" data-scenes="1 2">{buildPrompt}</text>
+        <text x="38" y="148" class="typed" data-scenes="3">{checkPrompt}</text>
+        <g class="response">
+          <g class="row" data-scenes="1" style="--delay:.7s">
+            <text x="30" y="215" class="sub">Writing login.jmx</text>
+            <path d="M31 234q93-4 188 0" stroke="var(--accent)"></path>
+          </g>
+          <g class="row" data-scenes="2">
+            <use href="#story-check" x="33" y="196"></use>
+            <text x="70" y="214" class="accent">Saved login.jmx</text>
+          </g>
+          <g class="row" data-scenes="3" style="--delay:.48s">
+            <text x="30" y="209" class="sub">Editing login.jmx</text>
+            <text x="30" y="250" class="code">&lt;/HTTPSamplerProxy&gt;</text>
+            <path transform="translate(22 260)" d={box(420, 39)} class="action"></path>
+            <text x="31" y="287" class="code on-action">&lt;hashTree&gt;</text>
+            <path d="M28 281l151-6m-143-1 133 8" stroke="var(--on-action)"></path>
+            <text x="217" y="288" class="on-action">missing wrapper</text>
+            <text x="50" y="326" class="code">&lt;ResponseAssertion&gt;</text>
+          </g>
+        </g>
+      </g>
+      <g class="jmeter">
+        <use href="#story-wide" class="desktop"></use>
+        <use href="#story-compact" class="mobile" data-scenes="1 2"></use>
+        <use href="#story-error" class="mobile" data-scenes="3"></use>
+        <use href="#story-feather" x="20" y="12"></use>
+        <text x="65" y="39" class="title">JMeter</text>
+      </g>
+    </g>
+
+    <g data-scenes="4 5 6">
+      <use href="#story-agent" class="desktop"></use>
+      <use href="#story-phone" class="mobile"></use>
+      <use href="#story-feather" x="20" y="12"></use>
+      <text x="65" y="39" class="title">Feather Wand</text>
+      <g class="tabs">
+        <path transform="translate(0 8)" d={box(99, 39)} class="action"></path>
+        <text x="19" y="37" class="sub on-action">Agent</text>
+        <text x="117" y="37" class="sub">IDE</text>
+      </g>
+      <g class="desktop">
+        <text x="20" y="104" class="title">Chats</text>
+        <path d="M148 91h18m-9-9v18" stroke="var(--accent)"></path>
+        <path transform="translate(12 128)" d={box(165, 52)} class="panel"></path>
+        <text x="24" y="163" class="sub accent" data-scenes="4">New chat</text>
+        <text x="24" y="163" class="sub accent" data-scenes="5 6">Login test</text>
+        <text x="22" y="226" class="sub">General</text>
+        <path d="M190 56q-3 197 0 438M678 56q3 190 0 438" stroke="var(--muted)" stroke-width="1.7"></path>
+      </g>
+      <path class="mobile" d="M1 405q233 3 503 0" stroke="var(--muted)" stroke-width="1.9"></path>
+      <g class="chat">
+        <g data-scenes="4">
+          <text x="30" y="56" class="title">New chat</text>
+          <text x="30" y="102" class="sub">Working in the open test plan</text>
+        </g>
+        <g data-scenes="5 6">
+          <path transform="translate(23 12)" d={box(442, 66)} class="panel"></path>
+          <text x="40" y="55" class="typed" data-scenes="5">{buildPrompt}</text>
+          <text x="40" y="55" class="typed" data-scenes="6">{checkPrompt}</text>
+          <g class="row" style="--delay:.6s">
+            <use href="#story-check" x="24" y="98"></use>
+            <text x="62" y="117" class="accent">Agent activity</text>
+          </g>
+          <text x="23" y="159" class="row sub" style="--delay:.6s" data-scenes="5"
+            >Added a thread group and POST /login.</text
+          >
+          <text x="23" y="159" class="row sub" style="--delay:.6s" data-scenes="6"
+            >Added an HTTP 200 assertion.</text
+          >
+        </g>
+        <g class="composer">
+          <path transform="translate(15 0)" d={box(453, 111)} stroke="var(--accent)"></path>
+          <text x="33" y="37" class="sub" data-scenes="4">Ask Feather Wand</text>
+          <text x="33" y="37" class="sub" data-scenes="5 6">Ask a follow-up</text>
+          <text x="34" y="88" class="accent">@</text>
+          <text x="92" y="86" class="sub">Chat</text>
+          <path transform="translate(156 54)" d={box(94, 43)} fill="var(--panel)" stroke="var(--accent)"
+          ></path>
+          <text x="175" y="85" class="sub accent">Agent</text>
+          <text x="286" y="86" class="sub">Full auto</text>
+        </g>
+      </g>
+    </g>
+
+    <g class="tree" stroke="var(--muted)" stroke-width="2">
+      <path d="M26 20l18-1 9 9v22H26ZM44 20v10h9M32 35h14m-14 7h10" stroke="var(--accent)" stroke-width="2.5"
+      ></path>
+      <text x="72" y="46" class="title">Test Plan</text>
+      <g data-scenes="1 4">
+        <path d="M39 59v37h30"></path>
+        <text x="85" y="104" class="sub">Empty test plan</text>
+      </g>
+      <g data-scenes="2 3 5 6">
+        <g class="row">
+          <path d="M39 54v39h31"></path>
+          <path
+            transform="translate(95 87)"
+            d="M-13-6h29v22h-29Zm-3-5h28M-17-1v22h28"
+            stroke="var(--accent)"
+            stroke-width="2.4"></path>
+          <text x="128" y="102">Thread Group (50)</text>
+        </g>
+        <g class="row" style="--delay:.68s">
+          <path d="M95 112v37h28"></path>
+          <g transform="translate(148 148)" stroke="var(--accent)" stroke-width="2.4">
+            <circle r="15" fill="var(--panel)"></circle><ellipse rx="6" ry="15"></ellipse><path d="M-14 0h28"
+            ></path>
+          </g>
+          <text x="180" y="159">POST /login</text>
+        </g>
+      </g>
+      <g data-scenes="3" class="error">
+        <g class="row" style="--delay:.8s">
+          <path transform="translate(20 189)" d={box(463, 78)} class="action"></path>
+          <path d="M39 214l23 23m-23 0 23-23" stroke="var(--on-action)" stroke-width="3.7"></path>
+          <text x="84" y="221" class="on-action">Could not reload login.jmx</text>
+          <text x="84" y="253" class="sub on-action">Invalid JMX structure</text>
+        </g>
+      </g>
+      <g data-scenes="6" class="row" style="--delay:.69s">
+        <path d="M148 166v40h27"></path>
+        <path transform="translate(176 179)" d={box(231, 96)} class="panel"></path>
+        <use href="#story-check" x="188" y="198"></use>
+        <text x="222" y="217" class="accent">Response</text>
+        <text x="222" y="254" class="accent">Assertion</text>
+        <text x="185" y="309" class="accent">HTTP 200</text>
+        <path d="M178 315q63-4 129-1" stroke="var(--accent)" stroke-width="2.6"></path>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  @font-face {
+    font-family: "Patrick Hand";
+    src: url("/fonts/patrick-hand/PatrickHand-Regular-latin.woff") format("woff");
+    font-display: swap;
+  }
+  svg {
+    display: block;
+    width: min(92%, 1100px);
+    height: auto;
+    min-height: 0;
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: none;
+  }
+  text {
+    stroke: none;
+    fill: var(--ink);
+    font:
+      29px "Patrick Hand",
+      sans-serif;
+  }
+  .title {
+    font-size: 31px;
+  }
+  .sub {
+    font-size: 25px;
+    fill: var(--muted);
+  }
+  .accent {
+    fill: var(--accent);
+  }
+  .code {
+    font: 21px var(--font-mono);
+  }
+  .on-action {
+    fill: var(--on-action);
+  }
+  .panel {
+    fill: var(--panel);
+    stroke: none;
+  }
+  .action {
+    fill: var(--action);
+    stroke: none;
+  }
+
+  .mobile,
+  [hidden] {
+    display: none;
+  }
+  .harness {
+    transform: translateY(40px);
+  }
+  .response {
+    transform: translateY(41px);
+  }
+  .jmeter {
+    transform: translateX(542px);
+  }
+  .error {
+    transform: translateY(51px);
+  }
+  .tabs {
+    transform: translateX(859px);
+  }
+  .chat {
+    transform: translate(192px, 88px);
+  }
+  .composer {
+    transform: translateY(274px);
+  }
+  .tree {
+    transform: translate(548px, 98px);
+  }
+  :global([data-agent]) .tree {
+    transform: translate(683px, 91px) scale(0.86);
+  }
+
+  :global([data-stacked]) svg {
+    width: min(96%, 544px);
+  }
+  :global([data-stacked]) .desktop {
+    display: none;
+  }
+  :global([data-stacked]) .mobile:not([hidden]) {
+    display: inline;
+  }
+  :global([data-stacked]) .harness {
+    transform: translateY(8px);
+  }
+  :global([data-stacked]) .response {
+    transform: translateY(7px);
+  }
+  :global([data-stacked]) .jmeter {
+    transform: translateY(311px);
+  }
+  :global([data-stacked][data-scene="3"]) .jmeter {
+    transform: translateY(399px);
+  }
+  :global([data-stacked]) .error {
+    transform: translateY(5px);
+  }
+  :global([data-stacked]) .tabs {
+    transform: translateX(321px);
+  }
+  :global([data-stacked]) .chat {
+    transform: translate(10px, 71px);
+  }
+  :global([data-stacked]) .composer {
+    transform: translateY(212px);
+  }
+  :global([data-stacked]) .tree {
+    transform: translate(6px, 383px);
+  }
+  :global([data-stacked][data-scene="3"]) .tree {
+    transform: translate(6px, 471px);
+  }
+  :global([data-stacked][data-agent]) .tree {
+    transform: translate(18px, 417px) scale(0.91);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      animation: enter 0.3s var(--delay, 0.36s) both;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translate(-9px, 5px);
+      }
+    }
+    .typed {
+      animation: write 0.65s steps(30) both;
+    }
+    @keyframes write {
+      from {
+        clip-path: inset(0 100% 0 0) fill-box;
+      }
+      to {
+        clip-path: inset(0) fill-box;
+      }
+    }
+  }
+</style>

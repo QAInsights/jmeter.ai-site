@@ -1,0 +1,253 @@
+---
+import StoryDrawing from "./StoryDrawing.astro";
+
+const scenes = [
+  {
+    title: "Just a",
+    emphasis: "login test.",
+    caption: "You ask your coding harness for a login test with 50 users.",
+  },
+  {
+    title: "So far,",
+    emphasis: "so good.",
+    caption: "You open login.jmx in JMeter. All 50 users are ready to log in.",
+  },
+  {
+    title: "Why won’t",
+    emphasis: "it open?",
+    caption:
+      "While adding the assertion, the harness left out the <hashTree> wrapper. JMeter can’t reload login.jmx.",
+  },
+  {
+    title: "Enter",
+    emphasis: "Feather Wand.",
+    caption: "Open Agent View in JMeter and start a new test plan.",
+  },
+  {
+    title: "Same prompt.",
+    emphasis: "Live edits.",
+    caption: "Watch the thread group and login request appear in the test plan as you work.",
+  },
+];
+---
+
+<section id="feather-story" aria-label="Building a login test with Feather Wand">
+  <ol class="sr-only">
+    <li>Ask a coding harness to build a login test for 50 users.</li>
+    <li>Open login.jmx in JMeter. It contains a thread group and POST /login.</li>
+    <li>
+      Ask for an HTTP 200 assertion. The harness omits a required &lt;hashTree&gt; wrapper, so JMeter cannot
+      reload the file.
+    </li>
+    <li>Start a new test plan in Feather Wand’s Agent View.</li>
+    <li>Repeat the first prompt. Feather Wand adds a thread group and POST /login directly in JMeter.</li>
+    <li>Ask for the same check. Feather Wand adds the HTTP 200 response assertion under POST /login.</li>
+  </ol>
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      {
+        scenes.map(({ title, emphasis, caption }, index) => (
+          <div class="copy" data-scenes={index + 1}>
+            <h2>
+              {title}{" "}
+              <span>
+                {emphasis}
+                <svg viewBox="0 0 240 18" preserveAspectRatio="none">
+                  <path d="M3 11Q104 -3 237 7Q126 3 38 15" stroke-width="3.4" />
+                </svg>
+              </span>
+            </h2>
+            <p>{caption}</p>
+          </div>
+        ))
+      }
+      <StoryDrawing />
+    </div>
+    <a href="#capabilities-heading" class="skip">Skip story</a>
+  </div>
+</section>
+
+<style>
+  #feather-story {
+    --header: 65px;
+    --screen: calc(100svh - var(--header));
+    --preview: clamp(112px, calc(var(--screen) - 580px), 240px);
+    --step: clamp(205px, 40svh, 410px);
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* The final frame shares the viewport with the actual capabilities section. */
+  #feather-story[data-scene] {
+    height: calc(var(--screen) - var(--preview) + 4.5 * var(--step));
+  }
+  .stage {
+    display: none;
+    position: sticky;
+    top: var(--header);
+    height: calc(var(--screen) - var(--preview));
+  }
+  [data-scene] .stage {
+    display: block;
+  }
+  [data-scene=""] .scene {
+    display: none;
+  }
+  .scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(7px, 2svh, 24px);
+    height: var(--screen);
+    padding: 2svh 0 40px;
+    background: var(--page);
+  }
+  [data-scene="6"] .scene {
+    height: 100%;
+    padding-bottom: 2svh;
+  }
+  [data-scene="6"] .skip {
+    display: none;
+  }
+  .skip {
+    position: absolute;
+    right: max(12px, (100% - 1240px) / 2);
+    top: calc(var(--screen) - 40px);
+    padding: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .skip:hover {
+    text-decoration: underline;
+  }
+  .copy {
+    text-align: center;
+    padding: 0 12px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.046em;
+    color: var(--ink);
+  }
+  h2 span {
+    display: inline-block;
+    position: relative;
+    color: var(--accent);
+  }
+  h2 svg {
+    position: absolute;
+    bottom: -0.16em;
+    left: -2%;
+    width: 104%;
+    height: 0.24em;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    overflow: visible;
+  }
+  p {
+    font-size: clamp(15px, 1.3vw, 17px);
+    color: var(--muted);
+    margin: 17px auto 0;
+    max-width: 47em;
+  }
+  @media (max-width: 1023px) {
+    #feather-story {
+      --header: 71px;
+      --preview: clamp(128px, calc(var(--screen) - 580px), 240px);
+    }
+  }
+  @media (max-width: 680px) {
+    #feather-story {
+      --preview: clamp(116px, calc(var(--screen) - 140vw - 42px), 28svh);
+    }
+    .scene {
+      gap: 10px;
+    }
+    h2 {
+      font-size: clamp(23px, 6.6vw, 30px);
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.35;
+      margin-top: 14px;
+      max-width: 29em;
+    }
+  }
+  @media (max-height: 480px) and (min-width: 820px) {
+    #feather-story {
+      --preview: 90px;
+    }
+  }
+  @media (max-height: 480px) {
+    h2 {
+      font-size: 24px;
+    }
+    p {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
+      .stage {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+        }
+      }
+    }
+  }
+</style>
+
+<script>
+  const story = document.querySelector<HTMLElement>("#feather-story")!;
+  const stage = story.querySelector<HTMLElement>(".stage")!;
+  const drawing = story.querySelector<SVGSVGElement>("[data-drawing]")!;
+  const layers = story.querySelectorAll<HTMLElement | SVGElement>("[data-scenes]");
+  const portrait = matchMedia(
+    "(max-width: 680px) and (min-height: 481px), (max-width: 899px) and (orientation: portrait)",
+  );
+
+  function updateScene() {
+    const bounds = story.getBoundingClientRect();
+    const distance = bounds.height - stage.offsetHeight;
+    const scrolled = parseFloat(getComputedStyle(stage).top) - bounds.top;
+    // Allow for fractional pixels when the sticky stage reaches the section end.
+    const step = scrolled >= distance - 1 ? 6 : Math.max(1, Math.round((4.5 * scrolled) / distance) + 1);
+    const scene = String(step);
+    if (story.dataset.scene === scene && story.hasAttribute("data-stacked") === portrait.matches) return;
+    story.dataset.scene = scene;
+    story.toggleAttribute("data-stacked", portrait.matches);
+    story.toggleAttribute("data-agent", step >= 4);
+    for (const layer of layers) {
+      layer.toggleAttribute("hidden", !layer.dataset.scenes!.split(" ").includes(scene));
+    }
+    const stackedSize = step === 3 ? 800 : step >= 4 ? 757 : 629;
+    drawing.setAttribute("viewBox", portrait.matches ? "0 0 531 " + stackedSize : "0 0 1070 522");
+  }
+
+  // Start drawing shortly before arrival so the sketch font loads off the critical path.
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        updateScene();
+        window.addEventListener("scroll", updateScene, { passive: true });
+        window.addEventListener("resize", updateScene);
+      } else {
+        window.removeEventListener("scroll", updateScene);
+        window.removeEventListener("resize", updateScene);
+      }
+    },
+    { rootMargin: "200px 0px" },
+  );
+  story.dataset.scene = "";
+  observer.observe(story);
+</script>
