@@ -1,7 +1,6 @@
 ---
-import FeatherWandDemoVideo from "./FeatherWandDemoVideo.astro";
+import FeatherWandDemoVideoTabs from "./FeatherWandDemoVideoTabs.astro";
 import {
-  featherWandDownloads,
   featherWandFreeSummary,
   featherWandInstallUrl,
   featherWandLatestVersion,
@@ -12,38 +11,25 @@ import {
 
 <section class="horizon-hero border-b border-(--rule)">
   <div class="mx-auto max-w-7xl space-y-6 px-4 pt-6 pb-14 sm:px-6 md:pt-8 md:pb-20">
-    <div class="flex flex-col items-center gap-4 text-center">
-      <h1 class="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-(--ink) sm:text-4xl lg:text-5xl">
-        Feather Wand: Build, Debug, and Fix JMeter Tests with AI.
-      </h1>
-      <p class="text-sm font-semibold uppercase tracking-widest text-(--accent)">
-        {featherWandDownloads.display} downloads
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-5">
-        <a
-          href={featherWandInstallUrl}
-          data-cta="installation"
-          class="inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-bold transition"
-          style="background:var(--action);color:var(--on-action)"
-        >
-          Install Feather Wand
-        </a>
-        <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="text-sm font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
-          View on GitHub
-        </a>
-      </div>
-    </div>
-
-    <div id="demo" class="scroll-mt-20">
-      <FeatherWandDemoVideo id="hero-fw4-demo" />
-    </div>
-
-    <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
-      <div>
-        <p class="max-w-xl text-lg leading-relaxed text-(--text) md:text-xl">
-          Review test plans, design workloads, and fix failing requests with an open-source AI assistant inside JMeter.
-        </p>
-        <p class="mt-3 text-sm text-(--muted)">{featherWandFreeSummary}</p>
+    <div class="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div class="flex flex-col items-start gap-4 text-left">
+        <h1 class="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-(--ink) sm:text-4xl lg:text-5xl">
+          Feather Wand: Build, Debug, and Fix JMeter Tests with AI.
+        </h1>
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href={featherWandInstallUrl}
+            data-cta="installation"
+            class="inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-bold transition"
+            style="background:var(--action);color:var(--on-action)"
+          >
+            Install Feather Wand
+          </a>
+          <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="text-sm font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
+            View on GitHub
+          </a>
+        </div>
+        <p class="text-sm text-(--muted)">{featherWandFreeSummary}</p>
       </div>
 
       <div class="rounded-md border border-(--rule) bg-(--panel) p-4 sm:p-5">
@@ -88,10 +74,22 @@ import {
         </div>
       </div>
     </div>
+
+    <div id="demo" class="scroll-mt-20">
+      <FeatherWandDemoVideoTabs />
+    </div>
   </div>
 </section>
 
 <style>
+  @media (width >= 64rem) {
+    #demo {
+      --demo-width: max(100%, min(92dvw, 1600px));
+      width: var(--demo-width);
+      margin-inline: calc((100% - var(--demo-width)) / 2);
+    }
+  }
+
   .hero-os-btn {
     border-color: transparent;
     color: var(--muted);

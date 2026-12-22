@@ -35,6 +35,11 @@ describe("Horizon web design", () => {
     expect(layout).toContain('meta.dataset.themeColor === root.dataset.theme');
   });
 
+  it("keeps the GitHub star link icon-only and gives it an accessible name", () => {
+    const header = read("src/components/Header.astro");
+    expect(header).toMatch(/<a\s+href="https:\/\/github\.com\/QAInsights\/jmeter-ai"[^>]*aria-label="Star Feather Wand on GitHub"[^>]*title="Star Feather Wand on GitHub"[^>]*>\s*<svg[^>]*aria-hidden="true"[\s\S]*?<\/svg>\s*<\/a>/);
+  });
+
   it.each([[null, "light"], ["light", "light"], ["dark", "dark"], ["invalid", "light"]])(
     "initializes a saved preference of %s as %s and updates browser chrome",
     (saved, expected) => {
@@ -109,6 +114,18 @@ describe("Horizon web design", () => {
     expect(hero).toContain("aria-live=\"polite\"");
     expect(hero).not.toContain("CreationHeroAnimation");
     expect(hero).not.toContain("Workload preview");
+  });
+
+  it("places the install links immediately after the hero headline without a download stat", () => {
+    const hero = read("src/components/Hero.astro");
+    expect(hero).toMatch(/<\/h1>\s*<div[^>]*>\s*<a\s+href=\{featherWandInstallUrl\}\s+data-cta="installation"[\s\S]*?data-cta="github"/);
+    expect(hero).not.toMatch(/featherWandDownloads|>\s*downloads\s*</i);
+  });
+
+  it("places the free-tier note with the left-aligned hero copy and keeps the installer above the demo", () => {
+    const hero = read("src/components/Hero.astro");
+    expect(hero).toMatch(/class="[^"]*text-left[^"]*"\s*>\s*<h1[\s\S]*?data-cta="github"[\s\S]*?\{featherWandFreeSummary\}[\s\S]*?id="hero-install-cmd"[\s\S]*?id="demo"[\s\S]*?<FeatherWandDemoVideoTabs\s*\/>/);
+    expect(hero).not.toContain("Review test plans, design workloads");
   });
 
   it.each([
