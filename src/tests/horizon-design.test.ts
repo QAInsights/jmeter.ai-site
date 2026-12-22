@@ -97,6 +97,14 @@ describe("Horizon web design", () => {
     expect(read("src/pages/products/[id].astro")).not.toMatch(/<tr[^>]*hover:/);
   });
 
+  it("keeps idle viewfinder focus brackets from scaling outside cards on mobile", () => {
+    const css = read("src/styles/global.css");
+    const responsiveScale = /@media \(min-width: 640px\)\s*\{\s*\.vf-focus::before,\s*\.vf-focus::after\s*\{\s*transform: scale\(1\.15\);\s*\}\s*\}/;
+    expect(css).toMatch(responsiveScale);
+    expect(css.replace(responsiveScale, "")).not.toMatch(/\.vf-focus::(?:before|after)\s*\{[^}]*transform:\s*scale\(/);
+    expect(css).toMatch(/\.vf-focus:focus-visible::before,\s*\.vf-focus:focus-visible::after\s*\{\s*opacity: 1;/);
+  });
+
   it("self-hosts Open Mono in the site’s monospace weights", () => {
     const css = read("src/styles/global.css");
     for (const [style, weight] of [["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700]]) {
