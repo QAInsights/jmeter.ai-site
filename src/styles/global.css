@@ -206,7 +206,6 @@ html {
     linear-gradient(to left, var(--accent) 0 6px, transparent 6px) bottom right / 100% 1px no-repeat,
     linear-gradient(to top, var(--accent) 0 6px, transparent 6px) bottom right / 1px 100% no-repeat;
   opacity: 0;
-  transform: scale(1.15);
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 /* Top-right + bottom-left via ::after */
@@ -217,8 +216,13 @@ html {
     linear-gradient(to right, var(--accent) 0 6px, transparent 6px) bottom left / 100% 1px no-repeat,
     linear-gradient(to top, var(--accent) 0 6px, transparent 6px) bottom left / 1px 100% no-repeat;
   opacity: 0;
-  transform: scale(1.15);
   transition: opacity 0.18s ease 0.04s, transform 0.18s ease 0.04s;
+}
+@media (min-width: 640px) {
+  .vf-focus::before,
+  .vf-focus::after {
+    transform: scale(1.15);
+  }
 }
 .vf-focus:focus-visible::before,
 .vf-focus:focus-visible::after {
