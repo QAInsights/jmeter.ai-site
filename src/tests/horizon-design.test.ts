@@ -40,6 +40,18 @@ describe("Horizon web design", () => {
     expect(header).toMatch(/<a\s+href="https:\/\/github\.com\/QAInsights\/jmeter-ai"[^>]*aria-label="Star Feather Wand on GitHub"[^>]*title="Star Feather Wand on GitHub"[^>]*>\s*<svg[^>]*aria-hidden="true"[\s\S]*?<\/svg>\s*<\/a>/);
   });
 
+  it("renders both header install links only on routes other than the homepage", () => {
+    const header = read("src/components/Header.astro");
+    expect(header).toContain('const showInstallCta = Astro.url.pathname !== "/";');
+    const gatedLinks = Array.from(header.matchAll(/\{showInstallCta && \(\s*<a\b([^>]+)>[^<]+<\/a>\s*\)\}/g), ([, attrs]) => attrs);
+    expect(gatedLinks).toHaveLength(2);
+    for (const [index, location] of ["header", "header_mobile"].entries()) {
+      expect(gatedLinks[index]).toContain('href="/feather-wand-free/"');
+      expect(gatedLinks[index]).toContain("data-fw-header-install");
+      expect(gatedLinks[index]).toContain(`data-location="${location}"`);
+    }
+  });
+
   it.each([[null, "light"], ["light", "light"], ["dark", "dark"], ["invalid", "light"]])(
     "initializes a saved preference of %s as %s and updates browser chrome",
     (saved, expected) => {
