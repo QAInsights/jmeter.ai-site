@@ -44,10 +44,10 @@ const scenes = [
     <li>Ask for the same check. Feather Wand adds the HTTP 200 response assertion under POST /login.</li>
   </ol>
   <div class="stage">
-    <div class="scene" aria-hidden="true">
+    <div class="scene">
       {
         scenes.map(({ title, emphasis, caption }, index) => (
-          <div class="copy" data-scenes={index + 1}>
+          <div class="copy" data-scenes={index + 1} aria-hidden="true">
             <h2>
               {title}{" "}
               <span>
@@ -62,8 +62,8 @@ const scenes = [
         ))
       }
       <StoryDrawing />
+      <a href="#capabilities-heading" class="skip">Skip story</a>
     </div>
-    <a href="#capabilities-heading" class="skip">Skip story</a>
   </div>
 </section>
 
@@ -71,7 +71,7 @@ const scenes = [
   #feather-story {
     --header: 65px;
     --screen: calc(100svh - var(--header));
-    --preview: clamp(112px, calc(var(--screen) - 580px), 240px);
+    --stage-height: min(var(--screen) - 112px, 580px);
     --step: clamp(205px, 40svh, 410px);
     position: relative;
     border-bottom: 1px solid var(--rule);
@@ -79,13 +79,13 @@ const scenes = [
 
   /* The final frame shares the viewport with the actual capabilities section. */
   #feather-story[data-scene] {
-    height: calc(var(--screen) - var(--preview) + 4.5 * var(--step));
+    height: calc(var(--stage-height) + 4.5 * var(--step));
   }
   .stage {
     display: none;
     position: sticky;
     top: var(--header);
-    height: calc(var(--screen) - var(--preview));
+    height: var(--stage-height);
   }
   [data-scene] .stage {
     display: block;
@@ -97,23 +97,21 @@ const scenes = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: clamp(7px, 2svh, 24px);
     height: var(--screen);
-    padding: 2svh 0 40px;
+    padding-block-start: min(4svh, 48px);
     background: var(--page);
   }
   [data-scene="6"] .scene {
+    justify-content: center;
     height: 100%;
-    padding-bottom: 2svh;
+    padding-block: min(2svh, 20px);
   }
   [data-scene="6"] .skip {
     display: none;
   }
   .skip {
-    position: absolute;
-    right: max(12px, (100% - 1240px) / 2);
-    top: calc(var(--screen) - 40px);
+    align-self: flex-end;
+    margin-inline-end: max(12px, (100% - 1240px) / 2);
     padding: 8px;
     font-size: 14px;
     color: var(--muted);
@@ -123,6 +121,7 @@ const scenes = [
   }
   .copy {
     text-align: center;
+    margin-block-end: clamp(7px, 2svh, 24px);
     padding: 0 12px;
     text-wrap: balance;
   }
@@ -158,15 +157,20 @@ const scenes = [
   @media (max-width: 1023px) {
     #feather-story {
       --header: 71px;
-      --preview: clamp(128px, calc(var(--screen) - 580px), 240px);
+      --stage-height: min(var(--screen) - 128px, 580px);
+    }
+  }
+  @media (max-width: 899px) {
+    #feather-story {
+      --stage-height: min(var(--screen) - 128px, 820px);
     }
   }
   @media (max-width: 680px) {
     #feather-story {
-      --preview: clamp(116px, calc(var(--screen) - 140vw - 42px), 28svh);
+      --stage-height: min(var(--screen) - 116px, 140vw + 42px, 820px);
     }
-    .scene {
-      gap: 10px;
+    .copy {
+      margin-block-end: 10px;
     }
     h2 {
       font-size: clamp(23px, 6.6vw, 30px);
@@ -180,7 +184,7 @@ const scenes = [
   }
   @media (max-height: 480px) and (min-width: 820px) {
     #feather-story {
-      --preview: 90px;
+      --stage-height: calc(var(--screen) - 90px);
     }
   }
   @media (max-height: 480px) {
