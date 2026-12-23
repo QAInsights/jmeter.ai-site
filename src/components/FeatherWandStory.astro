@@ -259,9 +259,10 @@ const scenes = [
   // Release the stage first so the browser can scroll to the requested control.
   function finishStory() {
     const { distance, scrolled } = scrollProgress();
-    if (scrolled >= distance - 1) return;
+    if (scrolled >= distance - 1) return false;
     window.scrollBy({ top: distance - scrolled, behavior: "instant" });
     updateScene();
+    return true;
   }
 
   const capabilities = story.querySelector<HTMLElement>("#capabilities")!;
@@ -272,8 +273,11 @@ const scenes = [
 
   story.querySelector(".skip")!.addEventListener("click", finishStory);
   capabilities.addEventListener("focusin", (event) => {
-    if (event.target instanceof HTMLElement && event.target.matches(":focus-visible, :target")) {
-      finishStory();
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible, :target")) return;
+    // Tab may have scrolled before the sticky stage released. Recheck the new position.
+    if (finishStory() && target.tabIndex >= 0 && target.getBoundingClientRect().bottom > innerHeight) {
+      target.scrollIntoView({ block: "center", behavior: "instant" });
     }
   });
   capabilities.addEventListener(
