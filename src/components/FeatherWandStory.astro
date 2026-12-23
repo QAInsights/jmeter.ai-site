@@ -31,41 +31,44 @@ const scenes = [
 ];
 ---
 
-<section id="feather-story" aria-label="Building a login test with Feather Wand">
-  <ol class="sr-only">
-    <li>Ask a coding harness to build a login test for 50 users.</li>
-    <li>Open login.jmx in JMeter. It contains a thread group and POST /login.</li>
-    <li>
-      Ask for an HTTP 200 assertion. The harness omits a required &lt;hashTree&gt; wrapper, so JMeter cannot
-      reload the file.
-    </li>
-    <li>Start a new test plan in Feather Wand’s Agent View.</li>
-    <li>Repeat the first prompt. Feather Wand adds a thread group and POST /login directly in JMeter.</li>
-    <li>Ask for the same check. Feather Wand adds the HTTP 200 response assertion under POST /login.</li>
-  </ol>
+<div id="feather-story">
   <div class="stage">
-    <div class="scene">
-      {
-        scenes.map(({ title, emphasis, caption }, index) => (
-          <div class="copy" data-scenes={index + 1} aria-hidden="true">
-            <h2>
-              {title}{" "}
-              <span>
-                {emphasis}
-                <svg viewBox="0 0 240 18" preserveAspectRatio="none">
-                  <path d="M3 11Q104 -3 237 7Q126 3 38 15" stroke-width="3.4" />
-                </svg>
-              </span>
-            </h2>
-            <p>{caption}</p>
-          </div>
-        ))
-      }
-      <StoryDrawing />
-      <a href="#capabilities-heading" class="skip">Skip story</a>
-    </div>
+    <section aria-label="Building a login test with Feather Wand">
+      <ol class="sr-only">
+        <li>Ask a coding harness to build a login test for 50 users.</li>
+        <li>Open login.jmx in JMeter. It contains a thread group and POST /login.</li>
+        <li>
+          Ask for an HTTP 200 assertion. The harness omits a required &lt;hashTree&gt; wrapper, so JMeter cannot
+          reload the file.
+        </li>
+        <li>Start a new test plan in Feather Wand’s Agent View.</li>
+        <li>Repeat the first prompt. Feather Wand adds a thread group and POST /login directly in JMeter.</li>
+        <li>Ask for the same check. Feather Wand adds the HTTP 200 response assertion under POST /login.</li>
+      </ol>
+      <div class="scene">
+        {
+          scenes.map(({ title, emphasis, caption }, index) => (
+            <div class="copy" data-scenes={index + 1} aria-hidden="true">
+              <h2>
+                {title}{" "}
+                <span>
+                  {emphasis}
+                  <svg viewBox="0 0 240 18" preserveAspectRatio="none">
+                    <path d="M3 11Q104 -3 237 7Q126 3 38 15" stroke-width="3.4" />
+                  </svg>
+                </span>
+              </h2>
+              <p>{caption}</p>
+            </div>
+          ))
+        }
+        <StoryDrawing />
+        <a href="#capabilities-heading" class="skip">Skip story</a>
+      </div>
+    </section>
+    <slot />
   </div>
-</section>
+</div>
 
 <style>
   #feather-story {
@@ -73,22 +76,31 @@ const scenes = [
     --screen: calc(100svh - var(--header));
     --stage-height: min(var(--screen) - 112px, 580px);
     --step: clamp(205px, 40svh, 410px);
-    position: relative;
-    border-bottom: 1px solid var(--rule);
+    /* Scene height changes must not shift the scroll position back a step. */
+    overflow-anchor: none;
   }
 
-  /* The final frame shares the viewport with the actual capabilities section. */
-  #feather-story[data-scene] {
-    height: calc(var(--stage-height) + 4.5 * var(--step));
-  }
-  .stage {
-    display: none;
-    position: sticky;
-    top: var(--header);
-    height: var(--stage-height);
+  /* Keep the sketch and the following section together while the scenes advance. */
+  #feather-story[data-scene]::after {
+    content: "";
+    display: block;
+    height: calc(4.5 * var(--step));
   }
   [data-scene] .stage {
+    position: sticky;
+    top: var(--header);
+    /* Reserve the final layout so links below the story have stable scroll targets. */
+    height: calc(var(--stage-height) + var(--capabilities-height));
+  }
+  section {
+    display: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  [data-scene] section {
     display: block;
+  }
+  [data-scene=""] section {
+    height: var(--stage-height);
   }
   [data-scene=""] .scene {
     display: none;
@@ -97,13 +109,13 @@ const scenes = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: var(--screen);
+    max-height: var(--screen);
     padding-block-start: min(4svh, 48px);
     background: var(--page);
   }
   [data-scene="6"] .scene {
     justify-content: center;
-    height: 100%;
+    height: var(--stage-height);
     padding-block: min(2svh, 20px);
   }
   [data-scene="6"] .skip {
@@ -197,7 +209,7 @@ const scenes = [
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
-      .stage {
+      section {
         animation: reveal linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 60%;
@@ -220,10 +232,15 @@ const scenes = [
     "(max-width: 680px) and (min-height: 481px), (max-width: 899px) and (orientation: portrait)",
   );
 
-  function updateScene() {
+  function scrollProgress() {
     const bounds = story.getBoundingClientRect();
-    const distance = bounds.height - stage.offsetHeight;
+    const distance = bounds.height - stage.getBoundingClientRect().height;
     const scrolled = parseFloat(getComputedStyle(stage).top) - bounds.top;
+    return { distance, scrolled };
+  }
+
+  function updateScene() {
+    const { distance, scrolled } = scrollProgress();
     // Allow for fractional pixels when the sticky stage reaches the section end.
     const step = scrolled >= distance - 1 ? 6 : Math.max(1, Math.round((4.5 * scrolled) / distance) + 1);
     const scene = String(step);
@@ -237,6 +254,37 @@ const scenes = [
     const stackedSize = step === 3 ? 800 : step >= 4 ? 757 : 629;
     drawing.setAttribute("viewBox", portrait.matches ? "0 0 531 " + stackedSize : "0 0 1070 522");
   }
+
+  // Native anchor and focus scrolling only account for the visible sticky position.
+  // Release the stage first so the browser can scroll to the requested control.
+  function finishStory() {
+    const { distance, scrolled } = scrollProgress();
+    if (scrolled >= distance - 1) return;
+    window.scrollBy({ top: distance - scrolled, behavior: "instant" });
+    updateScene();
+  }
+
+  const capabilities = story.querySelector<HTMLElement>("#capabilities")!;
+  const sizeObserver = new ResizeObserver(([entry]) => {
+    stage.style.setProperty("--capabilities-height", entry.borderBoxSize[0].blockSize + "px");
+  });
+  sizeObserver.observe(capabilities, { box: "border-box" });
+
+  story.querySelector(".skip")!.addEventListener("click", finishStory);
+  capabilities.addEventListener("focusin", (event) => {
+    if (event.target instanceof HTMLElement && event.target.matches(":focus-visible, :target")) {
+      finishStory();
+    }
+  });
+  capabilities.addEventListener(
+    "click",
+    (event) => {
+      if (event.target instanceof Element && event.target.closest("button, [tabindex='0']")) {
+        finishStory();
+      }
+    },
+    true,
+  );
 
   // Start drawing shortly before arrival so the sketch font loads off the critical path.
   const observer = new IntersectionObserver(
