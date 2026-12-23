@@ -46,22 +46,29 @@ const scenes = [
         <li>Ask for the same check. Feather Wand adds the HTTP 200 response assertion under POST /login.</li>
       </ol>
       <div class="scene">
-        {
-          scenes.map(({ title, emphasis, caption }, index) => (
-            <div class="copy" data-scenes={index + 1} aria-hidden="true">
-              <h2>
-                {title}{" "}
-                <span>
-                  {emphasis}
-                  <svg viewBox="0 0 240 18" preserveAspectRatio="none">
-                    <path d="M3 11Q104 -3 237 7Q126 3 38 15" stroke-width="3.4" />
-                  </svg>
-                </span>
-              </h2>
-              <p>{caption}</p>
-            </div>
-          ))
-        }
+        <div class="captions">
+          {
+            scenes.map(({ title, emphasis, caption }, index) => (
+              <div
+                class="copy"
+                data-scenes={index === scenes.length - 1 ? "5 6" : index + 1}
+                style={`--index: ${index}`}
+                aria-hidden="true"
+              >
+                <h2>
+                  {title}{" "}
+                  <span>
+                    {emphasis}
+                    <svg viewBox="0 0 240 18" preserveAspectRatio="none">
+                      <path pathLength="1" d="M3 11Q104 -3 237 7Q126 3 38 15" stroke-width="3.4" />
+                    </svg>
+                  </span>
+                </h2>
+                <p>{caption}</p>
+              </div>
+            ))
+          }
+        </div>
         <StoryDrawing />
         <a href="#capabilities-heading" class="skip">Skip story</a>
       </div>
@@ -74,9 +81,7 @@ const scenes = [
   #feather-story {
     --header: 65px;
     --screen: calc(100svh - var(--header));
-    --stage-height: min(var(--screen) - 112px, 580px);
-    --step: clamp(205px, 40svh, 410px);
-    /* Scene height changes must not shift the scroll position back a step. */
+    --step: clamp(260px, 60svh, 680px);
     overflow-anchor: none;
   }
 
@@ -84,13 +89,13 @@ const scenes = [
   #feather-story[data-scene]::after {
     content: "";
     display: block;
-    height: calc(4.5 * var(--step));
+    height: calc(var(--steps) * var(--step));
   }
   [data-scene] .stage {
     position: sticky;
     top: var(--header);
-    /* Reserve the final layout so links below the story have stable scroll targets. */
-    height: calc(var(--stage-height) + var(--capabilities-height));
+    /* Only the drawing and integrations occupy space in the final layout. */
+    translate: 0 calc(var(--captions-height, 0px) * (1 - var(--handoff, 0)));
   }
   section {
     display: none;
@@ -99,27 +104,26 @@ const scenes = [
   [data-scene] section {
     display: block;
   }
-  [data-scene=""] section {
-    height: var(--stage-height);
-  }
-  [data-scene=""] .scene {
-    display: none;
-  }
   .scene {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-height: var(--screen);
+    max-height: calc(var(--screen) - var(--captions-height, 0px));
+    padding-block-start: min(2svh, 20px);
+  }
+  .captions {
+    position: absolute;
+    bottom: 100%;
+    width: 100%;
+    display: grid;
+    opacity: calc(1 - var(--handoff, 0));
     padding-block-start: min(4svh, 48px);
-    background: var(--page);
   }
-  [data-scene="6"] .scene {
-    justify-content: center;
-    height: var(--stage-height);
-    padding-block: min(2svh, 20px);
-  }
+  .copy:not([data-active]),
   [data-scene="6"] .skip {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
   }
   .skip {
     align-self: flex-end;
@@ -132,8 +136,8 @@ const scenes = [
     text-decoration: underline;
   }
   .copy {
+    grid-area: 1 / 1;
     text-align: center;
-    margin-block-end: clamp(7px, 2svh, 24px);
     padding: 0 12px;
     text-wrap: balance;
   }
@@ -169,21 +173,9 @@ const scenes = [
   @media (max-width: 1023px) {
     #feather-story {
       --header: 71px;
-      --stage-height: min(var(--screen) - 128px, 580px);
-    }
-  }
-  @media (max-width: 899px) {
-    #feather-story {
-      --stage-height: min(var(--screen) - 128px, 820px);
     }
   }
   @media (max-width: 680px) {
-    #feather-story {
-      --stage-height: min(var(--screen) - 116px, 140vw + 42px, 820px);
-    }
-    .copy {
-      margin-block-end: 10px;
-    }
     h2 {
       font-size: clamp(23px, 6.6vw, 30px);
     }
@@ -194,11 +186,6 @@ const scenes = [
       max-width: 29em;
     }
   }
-  @media (max-height: 480px) and (min-width: 820px) {
-    #feather-story {
-      --stage-height: calc(var(--screen) - 90px);
-    }
-  }
   @media (max-height: 480px) {
     h2 {
       font-size: 24px;
@@ -207,7 +194,32 @@ const scenes = [
       display: none;
     }
   }
+  @media (max-height: 480px) and (min-width: 768px) {
+    .scene {
+      max-height: calc(var(--screen) - 88px);
+    }
+    .skip {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .copy {
+      transition: opacity 150ms ease-out, translate 150ms ease-out, visibility 150ms;
+    }
+    .copy:not([data-active]) {
+      translate: 0 5px;
+      transition-duration: 90ms;
+    }
+    .copy[data-active] {
+      transition-delay: 90ms;
+    }
+    .copy path {
+      /* Draw the new emphasis, then erase it as the next caption approaches. */
+      stroke-dasharray: 1;
+      stroke-dashoffset: clamp(0, (abs(var(--progress) - var(--index)) - 0.1) * 2.5, 1);
+    }
     @supports ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
       section {
         animation: reveal linear both;
@@ -226,11 +238,16 @@ const scenes = [
 <script>
   const story = document.querySelector<HTMLElement>("#feather-story")!;
   const stage = story.querySelector<HTMLElement>(".stage")!;
+  const section = stage.querySelector("section")!;
   const drawing = story.querySelector<SVGSVGElement>("[data-drawing]")!;
   const layers = story.querySelectorAll<HTMLElement | SVGElement>("[data-scenes]");
   const portrait = matchMedia(
     "(max-width: 680px) and (min-height: 481px), (max-width: 899px) and (orientation: portrait)",
   );
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Five transitions, plus half a step to read the assertion before the stage releases.
+  const steps = 5.5;
+  story.style.setProperty("--steps", String(steps));
 
   function scrollProgress() {
     const bounds = story.getBoundingClientRect();
@@ -239,20 +256,53 @@ const scenes = [
     return { distance, scrolled };
   }
 
-  function updateScene() {
-    const { distance, scrolled } = scrollProgress();
-    // Allow for fractional pixels when the sticky stage reaches the section end.
-    const step = scrolled >= distance - 1 ? 6 : Math.max(1, Math.round((4.5 * scrolled) / distance) + 1);
+  function render(progress: number) {
+    const step = Math.min(6, Math.round(progress) + 1);
+    // Slide the drawing and providers up together as the last caption fades.
+    const handoff = reducedMotion.matches
+      ? Number(step === 6)
+      : Math.min(1, Math.max(0, (progress - 4.5) * 2));
+    stage.style.setProperty("--handoff", String(handoff));
+    section.style.setProperty("--progress", String(progress));
     const scene = String(step);
     if (story.dataset.scene === scene && story.hasAttribute("data-stacked") === portrait.matches) return;
     story.dataset.scene = scene;
     story.toggleAttribute("data-stacked", portrait.matches);
     story.toggleAttribute("data-agent", step >= 4);
     for (const layer of layers) {
-      layer.toggleAttribute("hidden", !layer.dataset.scenes!.split(" ").includes(scene));
+      layer.toggleAttribute("data-active", layer.dataset.scenes!.split(" ").includes(scene));
     }
-    const stackedSize = step === 3 ? 800 : step >= 4 ? 757 : 629;
-    drawing.setAttribute("viewBox", portrait.matches ? "0 0 531 " + stackedSize : "0 0 1070 522");
+    drawing.setAttribute("viewBox", portrait.matches ? "0 0 531 800" : "0 0 1070 522");
+  }
+
+  let current = 0;
+  let target = 0;
+  let frame = 0;
+  let previousTime = 0;
+
+  // Ease wheel increments without intercepting native scrolling or queuing scenes.
+  function advance(time: number) {
+    const elapsed = Math.max(1, time - previousTime);
+    previousTime = time;
+    current += (target - current) * (1 - Math.exp(-elapsed / 75));
+    if (Math.abs(target - current) < 0.001) current = target;
+    render(current);
+    frame = current === target ? 0 : requestAnimationFrame(advance);
+  }
+
+  function updateScene(event?: Event) {
+    const { distance, scrolled } = scrollProgress();
+    target = Math.max(0, Math.min(steps, (steps * scrolled) / distance));
+    if (event?.type === "scroll" && target === current && !frame) return;
+    if (reducedMotion.matches || event?.type !== "scroll" || target === 0 || target === steps) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      current = target;
+      render(current);
+    } else if (!frame && current !== target) {
+      previousTime = performance.now();
+      frame = requestAnimationFrame(advance);
+    }
   }
 
   // Native anchor and focus scrolling only account for the visible sticky position.
@@ -266,10 +316,12 @@ const scenes = [
   }
 
   const capabilities = story.querySelector<HTMLElement>("#capabilities")!;
-  const sizeObserver = new ResizeObserver(([entry]) => {
-    stage.style.setProperty("--capabilities-height", entry.borderBoxSize[0].blockSize + "px");
-  });
-  sizeObserver.observe(capabilities, { box: "border-box" });
+  const captions = story.querySelector<HTMLElement>(".captions")!;
+  function measureCaptions() {
+    stage.style.setProperty("--captions-height", captions.getBoundingClientRect().height + "px");
+  }
+  const sizeObserver = new ResizeObserver(measureCaptions);
+  sizeObserver.observe(captions, { box: "border-box" });
 
   story.querySelector(".skip")!.addEventListener("click", finishStory);
   capabilities.addEventListener("focusin", (event) => {
@@ -290,20 +342,28 @@ const scenes = [
     true,
   );
 
-  // Start drawing shortly before arrival so the sketch font loads off the critical path.
+  // Load the sketch font only as the story approaches.
   const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
+    (entries) => {
+      // Resize and scroll can queue opposite crossings in the same frame.
+      if (entries[entries.length - 1].isIntersecting) {
+        drawing.setAttribute("data-ready", "");
         updateScene();
         window.addEventListener("scroll", updateScene, { passive: true });
-        window.addEventListener("resize", updateScene);
+        reducedMotion.addEventListener("change", updateScene);
       } else {
+        cancelAnimationFrame(frame);
+        frame = 0;
         window.removeEventListener("scroll", updateScene);
-        window.removeEventListener("resize", updateScene);
+        reducedMotion.removeEventListener("change", updateScene);
       }
     },
     { rootMargin: "200px 0px" },
   );
   story.dataset.scene = "";
+  // Set the final layout before the browser positions an incoming fragment link.
+  measureCaptions();
+  updateScene();
+  window.addEventListener("resize", updateScene);
   observer.observe(story);
 </script>
