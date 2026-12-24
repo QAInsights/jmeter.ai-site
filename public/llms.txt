@@ -47,9 +47,11 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   @code, @usage), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
-  Latest release: v4.0.10 (December 22, 2026) adds customizable quick replies for completed
-  answers, with keyboard access, send or draft behavior, and shortcuts stored locally. v4.0.9 added
-  a full-window Agent view, Peek plan review, read-only Chat with a plan outline, and spend limits.
+  Latest release: v4.0.11 (December 23, 2026) improves quick-reply keyboard editing,
+  wrapped message action alignment, and next-message suggestions around XML, code examples,
+  and performance thresholds. v4.0.10 added customizable quick replies for completed answers.
+  v4.0.9 added a full-window Agent view, Peek plan review, read-only Chat with a plan outline,
+  and spend limits.
   Feather Wand Free (https://jmeter.ai/feather-wand-free/): 25 free chat messages/month (resets
   monthly) with no account or API key, selected automatically when no provider is configured, plus
   a separate 10-turn Guided First Run Agent Mode allowance. Disable with jmeter.ai.starter.enabled=false.

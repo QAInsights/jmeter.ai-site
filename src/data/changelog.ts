@@ -19,13 +19,32 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.0.11",
+    date: "December 23, 2026",
+    major: "4.x",
+    url: release("v4.0.11"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.10...v4.0.11",
+    summary: "Feather Wand 4.0.11 improves quick-reply keyboard editing, wrapped message action alignment, and next-message suggestions around XML, code examples, and performance thresholds.",
+    featured: true,
+    sections: [
+      {
+        title: "Fixed",
+        items: [
+          "Quick reply drafts: Shift+Space works while the pointer is over a quick reply, even when the composer still has focus, and the shortcut no longer adds a stray space.",
+          "Message action rows: Copy, Retry, response ratings, and quick replies stay vertically centered when narrow panels wrap them onto multiple rows.",
+          "Next-message suggestions: a provider suggestion is still accepted when the final closing bracket is missing, while XML examples, CDATA, comments, regex lookbehinds, and performance thresholds such as p95 < 200 ms stay visible.",
+          "Markdown and code samples: code fences nested in lists are recognized correctly, and unfinished XML or code samples are not mistaken for suggestion markup.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.10",
     date: "December 22, 2026",
     major: "4.x",
     url: release("v4.0.10"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.9...v4.0.10",
     summary: "Feather Wand 4.0.10 adds customizable quick replies for completed answers, with keyboard access, send or draft behavior, and persistent shortcuts stored locally.",
-    featured: true,
     sections: [
       {
         title: "Added",
