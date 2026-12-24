@@ -364,7 +364,7 @@ with open-source editions on GitHub.
 
 | Plugin | Purpose | Plugins Manager ID | Link |
 |---|---|---|---|
-| **Feather Wand** | AI agent for JMeter (MIT), Apache JMeter 5.6.3+ on Java 17+: 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, Apple on-device), Agent Mode on by default with 21 tools, tool calling with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, ChatGPT/Codex, and Claude Code CLI, quick-start settings append to user.properties | `feather-wand-jmeter-ai-agent` | https://jmeter.ai/products/feather-wand/ |
+| **Feather Wand** | AI agent for JMeter (MIT), Apache JMeter 5.6.3+ on Java 17+: 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, Apple on-device), Agent Mode on by default with 21 tools, tool calling with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, ChatGPT/Codex, and Claude Code CLI, quick-start settings append to user.properties, headless daemon for IDE integrations | `feather-wand-jmeter-ai-agent` | https://jmeter.ai/products/feather-wand/ |
 | **Super Key** | 70+ keyboard shortcuts and VS Code-style command palette for JMeter | `superkey` | https://jmeter.ai/products/super-key/ |
 | **Prism** | Multi-tab interface: open multiple .jmx test plans simultaneously | `prism` | https://jmeter.ai/products/prism/ |
 | **JMeter Studio** | Theme engine: dark mode, FlatLaf themes, icon packs, fonts | `jmeter-studio-oss` | https://jmeter.ai/products/jmeter-studio/ |
@@ -373,7 +373,7 @@ with open-source editions on GitHub.
 
 CLI install example: `bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 
-In Feather Wand 4.0.10, Workload Designer
+In Feather Wand 4.1.0, Workload Designer
 turns rate or user targets into workload shapes, thread/generator estimates, plan changes,
 and local or distributed JMeter commands. Validate estimates with a calibration run.
 Workload Preflight checks listeners, local CSV availability, EOF settings, and inherited
@@ -383,7 +383,10 @@ overwriting existing text. Core calculations, Preflight, and suggestion generati
 need no AI call. Ask AI is optional. The full-window Agent view can show Peek plan beside
 the conversation, Chat stays read-only unless the user switches to Agent mode, spend limits
 can pause model calls at configured cost ceilings, and customizable quick replies turn common
-follow-ups into one-click or draft-first messages.
+follow-ups into one-click or draft-first messages. A loopback-only, token-authenticated headless
+daemon exposes REST, SSE, and Streamable MCP APIs for IDE integrations, including plan editing,
+Chat and Agent Mode, plan review, smoke runs, correlation, settings, connectors, and manual proxy
+or AI browser recording without the Swing UI.
 
 
 ## Learning and Upskilling
