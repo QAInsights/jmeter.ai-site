@@ -19,14 +19,23 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
-    version: "4.0.11",
+    version: "4.1.0",
     date: "December 23, 2026",
     major: "4.x",
-    url: release("v4.0.11"),
-    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.10...v4.0.11",
-    summary: "Feather Wand 4.0.11 improves quick-reply keyboard editing, wrapped message action alignment, and next-message suggestions around XML, code examples, and performance thresholds.",
+    url: release("v4.1.0"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.10...v4.1.0",
+    summary: "Feather Wand 4.1.0 adds a headless daemon for IDE integrations with REST, SSE, and Streamable MCP APIs, plus headless recording and fixes for quick replies and next-message suggestions.",
     featured: true,
     sections: [
+      {
+        title: "Added",
+        items: [
+          "Headless daemon for IDE integrations: run Feather Wand without the JMeter Swing UI while reusing the same JMeter engine, Chat, Agent Mode, plan review, smoke runs, correlation, providers, and MCP tools. The loopback-only server requires a bearer token, validates local origins, exposes authenticated REST and Server-Sent Events endpoints, and provides a Streamable HTTP MCP endpoint.",
+          "VS Code-ready plan control: open, create, save, and inspect test plans; edit JSR223 scripts; run smoke tests and Workload Preflight; calculate workloads; apply SLA settings; scan and apply correlations; and manage providers, models, sessions, quick replies, prompt library entries, settings, and connectors through local API endpoints.",
+          "Headless recording: start a manual proxy or AI browser recording, add steps, stop the capture, and produce a plan without opening the JMeter UI.",
+          "Startup handshake: scripts/run-daemon.sh and FeatherWandDaemonMain print one JSON line with the port, bearer token, REST URL, MCP URL, and Feather Wand version, with clean shutdown on request or parent-process exit.",
+        ],
+      },
       {
         title: "Fixed",
         items: [
@@ -34,6 +43,7 @@ export const changelogEntries: ChangelogEntry[] = [
           "Message action rows: Copy, Retry, response ratings, and quick replies stay vertically centered when narrow panels wrap them onto multiple rows.",
           "Next-message suggestions: a provider suggestion is still accepted when the final closing bracket is missing, while XML examples, CDATA, comments, regex lookbehinds, and performance thresholds such as p95 < 200 ms stay visible.",
           "Markdown and code samples: code fences nested in lists are recognized correctly, and unfinished XML or code samples are not mistaken for suggestion markup.",
+          "Recording cleanup: retried recordings remove orphaned recording scaffolding, and proxied samplers keep their chronological order.",
         ],
       },
     ],

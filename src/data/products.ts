@@ -144,7 +144,7 @@ export const products: Product[] = [
     subtitleHighlight: "APACHE JMETER",
     subtitleSuffix: "",
     description:
-      "Feather Wand is the JMeter AI Agent. Go from workload targets to a tested plan inside Apache JMeter. Feather Wand 4.0 ships Workload Designer to model your load, Make it pass to repair failures with real JMeter checks, and Agent Mode to read and edit your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
+      "Feather Wand is the JMeter AI Agent. Go from workload targets to a tested plan inside Apache JMeter, or run Feather Wand headlessly from IDE integrations through its local daemon. Workload Designer models your load, Make it pass repairs failures with real JMeter checks, and Agent Mode reads and edits your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
     icon: "wand-sparkles",
     color: "#00e5ff",
     colorRgb: "0, 229, 255",
@@ -186,6 +186,11 @@ export const products: Product[] = [
         title: "Agent Mode",
         description: "AI autonomously edits your live test plan through 21 tools: add elements, set properties, run tests, and auto-correlate dynamic values, with confirmation-gated destructive ops. Works with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, and OpenRouter.",
         icon: "🤖",
+      },
+      {
+        title: "Headless daemon for IDEs",
+        description: "Run Feather Wand without the Swing UI through a loopback-only, token-authenticated REST, SSE, and Streamable MCP server. IDE integrations can inspect and edit plans, run Chat and Agent Mode, review diffs, execute smoke tests, correlate values, manage settings and connectors, and record proxy or AI browser traffic.",
+        icon: "🧩",
       },
       {
         title: "Workload Preflight",
@@ -277,8 +282,8 @@ export const products: Product[] = [
     ],
     faqs: [
       {
-        question: "What ships in Feather Wand 4.0?",
-        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. Version 4.0 also adds Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, and custom quick replies. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
+        question: "What ships in Feather Wand 4.x?",
+        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. The 4.x series also adds Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, custom quick replies, and a headless daemon for IDE integrations. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
       },
       {
         question: "Does Workload Preflight prove my plan is ready to run remotely?",

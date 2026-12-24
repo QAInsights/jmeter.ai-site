@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { installMethods, products } from "../data/products";
 import { featherWandInstallHowTo, featherWandInstallSteps, featherWandInstallUrl } from "../data/feather-wand-install";
 
-describe("Feather Wand 4.0", () => {
+describe("Feather Wand 4.x", () => {
   const product = products.find((product) => product.id === "feather-wand")!;
   const feature = (title: string) => product.features.find((item) => item.title === title)!;
 
   it("promotes shipped features rather than an upcoming release", () => {
     expect(product.upcomingRelease).toBeUndefined();
     expect(product.tagline).toBe("Feather Wand: Build, Debug, and Fix JMeter Tests with AI.");
-    expect(product.description).toContain("4.0 ships");
-    for (const title of ["Workload Designer", "Make it pass", "Agent Mode"]) {
+    expect(product.description).toContain("headlessly from IDE integrations");
+    for (const title of ["Workload Designer", "Make it pass", "Agent Mode", "Headless daemon for IDEs"]) {
       expect(feature(title).description.length).toBeGreaterThan(0);
     }
     expect(JSON.stringify(product)).not.toMatch(/upcoming|coming in 4\.0|not the current published release/i);
@@ -22,6 +22,8 @@ describe("Feather Wand 4.0", () => {
     expect(feature("Workload Preflight").description).toContain("Not verified");
     expect(feature("Workload Preflight").description).toContain("does not execute a test or call AI");
     expect(feature("Plan-aware chat starters").description).toContain("without sending, overwriting existing text, or changing the plan");
+    expect(feature("Headless daemon for IDEs").description).toContain("loopback-only");
+    expect(feature("Headless daemon for IDEs").description).toContain("Streamable MCP");
   });
 
   it("sets realistic expectations for guarded repairs", () => {
@@ -35,7 +37,7 @@ describe("Feather Wand 4.0", () => {
     const defaultMethod = installMethods[0];
     expect(defaultMethod.id).toBe("plugins-manager");
     expect(defaultMethod.blocks.map(({ code }) => code).join(" ")).toContain("Apply Changes and Restart JMeter");
-    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.0\.10.*first run if no other chat provider is configured.*chat-only/s);
+    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.1\.0.*first run if no other chat provider is configured.*chat-only/s);
     expect(product.faqs?.find(({ question }) => question === "Is Feather Wand free?")?.answer).toContain("25 chat messages per month");
   });
 

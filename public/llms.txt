@@ -47,11 +47,10 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   @code, @usage), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
-  Latest release: v4.0.11 (December 23, 2026) improves quick-reply keyboard editing,
-  wrapped message action alignment, and next-message suggestions around XML, code examples,
-  and performance thresholds. v4.0.10 added customizable quick replies for completed answers.
-  v4.0.9 added a full-window Agent view, Peek plan review, read-only Chat with a plan outline,
-  and spend limits.
+  Latest release: v4.1.0 (December 23, 2026) adds a headless daemon for IDE integrations
+  with authenticated REST, SSE, and Streamable MCP APIs, plus headless proxy and AI browser
+  recording. v4.0.10 added customizable quick replies for completed answers. v4.0.9 added a
+  full-window Agent view, Peek plan review, read-only Chat with a plan outline, and spend limits.
   Feather Wand Free (https://jmeter.ai/feather-wand-free/): 25 free chat messages/month (resets
   monthly) with no account or API key, selected automatically when no provider is configured, plus
   a separate 10-turn Guided First Run Agent Mode allowance. Disable with jmeter.ai.starter.enabled=false.
@@ -59,6 +58,12 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   JMeter at http://127.0.0.1:7397/mcp, exposing the Agent Mode tools to Claude Code, Cursor, Codex,
   and other MCP clients. No AI provider key is needed in Feather Wand; the client brings its own
   model.
+  Headless daemon: IDE integrations can run Feather Wand without the Swing UI through a
+  loopback-only, token-authenticated REST, SSE, and Streamable HTTP MCP server. The daemon exposes
+  plan editing, Chat and Agent Mode, plan review, smoke runs, Workload Preflight, correlation,
+  provider and connector settings, quick replies, prompt library entries, spend limits, and manual
+  proxy or AI browser recording. Startup prints one JSON handshake with the port, token, REST URL,
+  MCP URL, and version.
   Workload Designer (shipped in 4.0) accepts sample/message rates, iteration rates, or concurrent
   users; previews load, endurance, step, spike, stress, and custom shapes; estimates threads and
   generator needs; applies the workload; and copies local or distributed JMeter commands for Bash,
