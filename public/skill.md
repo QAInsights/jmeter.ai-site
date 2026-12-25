@@ -373,7 +373,7 @@ with open-source editions on GitHub.
 
 CLI install example: `bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 
-In Feather Wand 4.1.0, Workload Designer
+In Feather Wand 4.1.1, Workload Designer
 turns rate or user targets into workload shapes, thread/generator estimates, plan changes,
 and local or distributed JMeter commands. Validate estimates with a calibration run.
 Workload Preflight checks listeners, local CSV availability, EOF settings, and inherited
