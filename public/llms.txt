@@ -47,7 +47,8 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   @code, @usage), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
-  Latest release: v4.1.0 (December 23, 2026) adds a headless daemon for IDE integrations
+  Latest release: v4.1.1 (December 25, 2026) adds search, filters, and a richer inspector to
+  Plan Peek, with the same details available to VS Code. v4.1.0 added a headless daemon for IDE integrations
   with authenticated REST, SSE, and Streamable MCP APIs, plus headless proxy and AI browser
   recording. v4.0.10 added customizable quick replies for completed answers. v4.0.9 added a
   full-window Agent view, Peek plan review, read-only Chat with a plan outline, and spend limits.

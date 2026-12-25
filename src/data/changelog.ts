@@ -19,13 +19,41 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.1.1",
+    date: "December 25, 2026",
+    major: "4.x",
+    url: release("v4.1.1"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.1.0...v4.1.1",
+    summary: "Feather Wand 4.1.1 adds search, filters, and a richer inspector to Plan Peek, and lets the VS Code extension show the same details.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Plan Peek search: open it from the search icon or with Ctrl+F (Cmd+F on macOS), then step through highlighted matches. Filter the tree by requests, warnings, or pending changes while parent elements stay visible.",
+          "Richer inspector: element details are grouped into cards with copy buttons, masked secrets, and links to where a variable is defined. Pending review changes appear beside the property they affect.",
+          "Live agent activity: the element the agent is working on is highlighted in the tree.",
+          "Plan Peek for VS Code: the headless daemon now serves inspector details, plan search, and enable or disable actions, so the Feather Wand extension can offer the same Plan Peek.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Adjustable layout: resize the space between the tree and the inspector.",
+          "Pinned Plan Peek: a pinned panel stays open when you switch views.",
+          "Theme support: Plan Peek follows the active JMeter theme.",
+          "Copy feedback: copy buttons confirm with a tick, for single blocks and for Copy all.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.1.0",
     date: "December 23, 2026",
     major: "4.x",
     url: release("v4.1.0"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.0.10...v4.1.0",
     summary: "Feather Wand 4.1.0 adds a headless daemon for IDE integrations with REST, SSE, and Streamable MCP APIs, plus headless recording and fixes for quick replies and next-message suggestions.",
-    featured: true,
     sections: [
       {
         title: "Added",
