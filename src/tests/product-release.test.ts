@@ -41,6 +41,12 @@ describe("Feather Wand 4.x", () => {
     expect(product.faqs?.find(({ question }) => question === "Is Feather Wand free?")?.answer).toContain("25 chat messages per month");
   });
 
+  it("documents the Windows daemon file-lock upgrade caveat", () => {
+    const faq = product.faqs?.find(({ question }) => question === "Can I run JMeter while the Feather Wand daemon is running?");
+    expect(faq?.answer).toContain("run side by side");
+    expect(faq?.answer).toContain("JAR locked");
+  });
+
   it("describes the same four ordered install steps in HowTo data", () => {
     expect(featherWandInstallHowTo["@id"]).toBe(`https://jmeter.ai${featherWandInstallUrl}`);
     expect(featherWandInstallHowTo.step).toMatchObject(featherWandInstallSteps);

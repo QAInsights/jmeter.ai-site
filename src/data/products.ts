@@ -306,6 +306,10 @@ export const products: Product[] = [
         answer: `In JMeter, open Options → Plugins Manager → Available Plugins, search for Feather Wand, then click Apply Changes and Restart JMeter. Open the plugin with the toolbar wand or Run → AI. ${featherWandFreeSummary}`,
       },
       {
+        question: "Can I run JMeter while the Feather Wand daemon is running?",
+        answer: "Yes. JMeter and the headless daemon can run side by side. Windows only blocks the upgrade step: any Java process that has loaded the plugin keeps its JAR locked, so close JMeter and stop the daemon before installing a new version. The daemon is normally started by the editor extension; closing the editor or ending that Java process releases the lock. Restart both after installation.",
+      },
+      {
         question: "Is Feather Wand free?",
         answer: `The plugin is open source under the MIT license. ${featherWandFreeSummary} ${featherWandFreeDetails} Your own provider may charge for usage.`,
       },
