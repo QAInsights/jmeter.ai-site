@@ -19,13 +19,41 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.2.0",
+    date: "December 26, 2026",
+    major: "4.x",
+    url: release("v4.2.0"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.1.1...v4.2.0",
+    summary: "Feather Wand 4.2.0 adds Chaos Test, which breaks an app in Kubernetes while JMeter sends load and tells you whether the SLA held, and Enhanced UI, which restyles JMeter itself.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Chaos Test: use Chaos Mesh to add network delay, packet loss, CPU load, pod failure, or a pod kill while your JMeter test runs. See p95 and errors before, during, and after the fault, with a Passed, Failed, or Inconclusive verdict that never uses AI. It is off by default and needs Chaos Mesh in a test cluster.",
+          "Find the breaking point: raise network delay, packet loss, or CPU load level by level and see the last level that held for each request.",
+          "Load from JMeter servers: send the load from your remote_hosts while your machine controls the fault. The servers do not need Feather Wand.",
+          "Chaos tests in CI: run the same test from the command line and get an exit code for passed, failed, inconclusive, or not started.",
+          "Explain: ask the AI model selected in chat for likely causes and what to check next. In Agent mode it can also read Grafana through Connectors.",
+          "Enhanced UI: give JMeter light and dark modes, an accent color, bundled fonts, zoom, tree search, a ramp-up preview, and a Last run table. Turn it on from the wand icon in the menu bar, without a restart.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Toolbar button: the Feather Wand button in the JMeter toolbar is icon-only and shows its shortcut in a tooltip.",
+          "Connectors: the agent queries the exact times you give it, instead of always using the last run.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.1.1",
     date: "December 25, 2026",
     major: "4.x",
     url: release("v4.1.1"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.1.0...v4.1.1",
     summary: "Feather Wand 4.1.1 adds search, filters, and a richer inspector to Plan Peek, and lets the VS Code extension show the same details.",
-    featured: true,
     sections: [
       {
         title: "Added",
