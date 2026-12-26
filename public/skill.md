@@ -373,7 +373,7 @@ with open-source editions on GitHub.
 
 CLI install example: `bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 
-In Feather Wand 4.1.1, Workload Designer
+In Feather Wand 4.2.0, Workload Designer
 turns rate or user targets into workload shapes, thread/generator estimates, plan changes,
 and local or distributed JMeter commands. Validate estimates with a calibration run.
 Workload Preflight checks listeners, local CSV availability, EOF settings, and inherited
@@ -386,7 +386,11 @@ can pause model calls at configured cost ceilings, and customizable quick replie
 follow-ups into one-click or draft-first messages. A loopback-only, token-authenticated headless
 daemon exposes REST, SSE, and Streamable MCP APIs for IDE integrations, including plan editing,
 Chat and Agent Mode, plan review, smoke runs, correlation, settings, connectors, and manual proxy
-or AI browser recording without the Swing UI.
+or AI browser recording without the Swing UI. Chaos Test (off by default) breaks an app in
+Kubernetes with Chaos Mesh while JMeter sends load and reports whether the SLA held, from the
+JMeter window, chat (`@chaos`), or the command line in CI. The verdict never uses AI. It needs
+kubectl and Chaos Mesh in a test cluster. Enhanced UI (off by default) restyles JMeter with
+light and dark modes, fonts, zoom, tree search, and a Last run table.
 
 
 ## Learning and Upskilling

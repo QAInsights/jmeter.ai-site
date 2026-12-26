@@ -188,6 +188,16 @@ export const products: Product[] = [
         icon: "🤖",
       },
       {
+        title: "Chaos Test",
+        description: "Break an app in Kubernetes while your JMeter test runs, and find out whether the SLA held. Compare p95 and errors before, during, and after a network delay, packet loss, CPU load, or pod fault, or search for the level that breaks the SLA. Run the load from your machine, JMeter servers, or CI. The verdict never uses AI; Explain can ask AI for likely causes afterward. Off by default. Needs kubectl and Chaos Mesh in a test cluster.",
+        icon: "🧪",
+      },
+      {
+        title: "Enhanced UI",
+        description: "Give JMeter itself light and dark modes, an accent color, bundled fonts, zoom, tree search, a ramp-up preview, and a Last run table. Turn it on from the wand icon in the menu bar without a restart. Off by default, and it does not change your test plans.",
+        icon: "🎨",
+      },
+      {
         title: "Headless daemon for IDEs",
         description: "Run Feather Wand without the Swing UI through a loopback-only, token-authenticated REST, SSE, and Streamable MCP server. IDE integrations can inspect and edit plans, run Chat and Agent Mode, review diffs, execute smoke tests, correlate values, manage settings and connectors, and record proxy or AI browser traffic.",
         icon: "🧩",
@@ -284,6 +294,10 @@ export const products: Product[] = [
       {
         question: "What ships in Feather Wand 4.x?",
         answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. The 4.x series also adds Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, custom quick replies, and a headless daemon for IDE integrations. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
+      },
+      {
+        question: "What do I need to run a Chaos Test?",
+        answer: "A Kubernetes test cluster with Chaos Mesh installed, kubectl on your PATH, and permission to create, read, and delete Chaos Mesh experiments. Set jmeter.ai.chaos.enabled=true and list the allowed namespaces in jmeter.ai.chaos.namespaces, then restart JMeter. Feather Wand never installs anything in the cluster, and it refuses clusters and namespaces whose names look like production unless you allow them.",
       },
       {
         question: "Does Workload Preflight prove my plan is ready to run remotely?",

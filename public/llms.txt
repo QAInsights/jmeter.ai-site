@@ -44,10 +44,10 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse. Includes embedded AI CLI terminals
   (Claude Code, OpenAI Codex, OpenCode,
   Antigravity, Grok CLI), context-aware @commands (@this, @testplan, @optimize, @lint, @wrap,
-  @code, @usage), token-by-token streaming, and smart JSR223 refactoring.
+  @code, @usage, @chaos), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
-  Latest release: v4.1.1 (December 25, 2026) adds search, filters, and a richer inspector to
+  Latest release: v4.2.0 (December 26, 2026) adds Chaos Test and Enhanced UI. v4.1.1 added search, filters, and a richer inspector to
   Plan Peek, with the same details available to VS Code. v4.1.0 added a headless daemon for IDE integrations
   with authenticated REST, SSE, and Streamable MCP APIs, plus headless proxy and AI browser
   recording. v4.0.10 added customizable quick replies for completed answers. v4.0.9 added a
@@ -65,6 +65,15 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   provider and connector settings, quick replies, prompt library entries, spend limits, and manual
   proxy or AI browser recording. Startup prints one JSON handshake with the port, token, REST URL,
   MCP URL, and version.
+  Chaos Test (4.2.0, off by default) breaks an app in Kubernetes with Chaos Mesh while JMeter sends
+  load, then reports Passed, Failed, or Inconclusive against a p95 and error SLA without using AI.
+  Open it from Run > Chaos Test... or type @chaos. Faults: network delay, packet loss, CPU load, pod
+  failure, pod kill, or your own YAML file. It can search for the breaking point, run the load from
+  JMeter remote servers, and run from the command line with exit codes for CI. Explain optionally
+  asks the selected AI model for likely causes. Requires jmeter.ai.chaos.enabled=true, namespaces
+  listed in jmeter.ai.chaos.namespaces, kubectl, and Chaos Mesh in a test cluster.
+  Enhanced UI (4.2.0, off by default) gives JMeter light and dark modes, fonts, zoom, tree search,
+  and a Last run table.
   Workload Designer (shipped in 4.0) accepts sample/message rates, iteration rates, or concurrent
   users; previews load, endurance, step, spike, stress, and custom shapes; estimates threads and
   generator needs; applies the workload; and copies local or distributed JMeter commands for Bash,

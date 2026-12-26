@@ -37,8 +37,16 @@ describe("Feather Wand 4.x", () => {
     const defaultMethod = installMethods[0];
     expect(defaultMethod.id).toBe("plugins-manager");
     expect(defaultMethod.blocks.map(({ code }) => code).join(" ")).toContain("Apply Changes and Restart JMeter");
-    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.1\.1.*first run if no other chat provider is configured.*chat-only/s);
+    expect(defaultMethod.blocks.at(-1)?.code).toMatch(/25 free chat messages\/month, no API key required.*v4\.2\.0.*first run if no other chat provider is configured.*chat-only/s);
     expect(product.faqs?.find(({ question }) => question === "Is Feather Wand free?")?.answer).toContain("25 chat messages per month");
+  });
+
+  it("says Chaos Test is opt-in, needs Chaos Mesh, and keeps AI out of the verdict", () => {
+    const { description } = feature("Chaos Test");
+    expect(description).toContain("Off by default");
+    expect(description).toContain("Chaos Mesh in a test cluster");
+    expect(description).toContain("never uses AI");
+    expect(feature("Enhanced UI").description).toContain("Off by default");
   });
 
   it("documents the Windows daemon file-lock upgrade caveat", () => {
