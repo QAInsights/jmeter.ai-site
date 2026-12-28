@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 const root = resolve(import.meta.dirname, "../..");
 
 describe("Feather Wand demo video", () => {
-  it("renders Chat as the default homepage tab alongside Agent and defers both video sources", () => {
+  it("defaults to Chat, offers Agent and VS Code, and defers all video sources", () => {
     const component = readFileSync(resolve(root, "src/components/FeatherWandDemoVideoTabs.astro"), "utf-8");
-    expect(component).toMatch(/label: "Chat"[\s\S]*?label: "Agent"/);
+    expect(component).toMatch(/label: "Chat"[\s\S]*?label: "Agent"[\s\S]*?label: "VS Code"/);
     expect(component).not.toContain('label: "IDE"');
     expect(component).toContain('role="tablist"');
     expect(component).toContain('aria-selected={index === 0 ? "true" : "false"}');
