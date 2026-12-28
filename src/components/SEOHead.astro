@@ -187,12 +187,19 @@ const jsonLd = {
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 
-<!-- Fonts: non-render-blocking load -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" /></noscript>
+<!-- Request each family separately so both variable faces load from Fontshare. -->
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+{["cabinet-grotesk", "switzer"].map((family) => {
+  const href = `https://api.fontshare.com/v2/css?f[]=${family}@1&display=swap`;
+  return (
+    <>
+      <link rel="preload" as="style" href={href} />
+      <link rel="stylesheet" media="print" onload="this.media='all'" href={href} />
+      <noscript><link rel="stylesheet" href={href} /></noscript>
+    </>
+  );
+})}
 <!-- Preconnect for YouTube embeds -->
 <link rel="preconnect" href="https://www.youtube-nocookie.com" />
 <link rel="dns-prefetch" href="https://www.youtube.com" />
