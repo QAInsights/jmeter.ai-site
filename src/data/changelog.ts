@@ -19,13 +19,43 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.2.1",
+    date: "December 27, 2026",
+    major: "4.x",
+    url: release("v4.2.1"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.2.0...v4.2.1",
+    summary: "Feather Wand 4.2.1 polishes Enhanced UI: a smarter Last run table, Mac appearance fixes, accent-aware icons, and stronger auto-correlation.",
+    featured: true,
+    sections: [
+      {
+        title: "Improved",
+        items: [
+          "Last run table: the Enhanced UI footer clears or aggregates results, shows richer visuals, and lists Transaction Controllers alongside samplers.",
+          "Mac appearance: controls preview the JMeter theme live and stay at the top right above a docked chat, the full-width Mac toolbar hides while Agent View detaches the workspace, and native Add menu entries match the Enhanced UI tree icons.",
+          "Icons: settings and quick replies pick up the accent color, with a new Record pill.",
+          "Auto-correlation: handles numeric IDs, built-in patterns, JSON extractors, and reuse across headers or the raw body.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Footer layout: the expanded footer is capped relative to the workspace so its header stays visible, no longer overlaps on narrow widths, and scrolls horizontally when the table columns are wider.",
+          "Keyboard navigation: row navigation and the Shift+F10 context menu shortcut work in the Last run table again, and row actions keep table focus.",
+          "Fresh results: stale footer results clear when switching or closing test plans, redacted sampler and transaction labels locate correctly in the tree, and aggregate history survives the first save of an untitled plan.",
+          "Save handling: the saved TestPlanContext is captured synchronously, the active plan rebinds on Save As, and the context menu no longer erases results.",
+          "Theme refresh: Last run components pick up light or dark switches immediately, Appearance opens centered over Settings, and About recenters on opening.",
+          "Error detail: a soft-failure response code is no longer cited as the JMeter error detail.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.2.0",
     date: "December 26, 2026",
     major: "4.x",
     url: release("v4.2.0"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.1.1...v4.2.0",
     summary: "Feather Wand 4.2.0 adds Chaos Test, which breaks an app in Kubernetes while JMeter sends load and tells you whether the SLA held, and Enhanced UI, which restyles JMeter itself.",
-    featured: true,
     sections: [
       {
         title: "Added",
