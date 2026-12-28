@@ -73,13 +73,14 @@ describe("Horizon web design", () => {
     const css = read("src/styles/global.css");
     const head = read("src/components/SEOHead.astro");
     const manifest = JSON.parse(read("public/site.webmanifest"));
-    expect(head).toContain("IBM+Plex+Sans:wght@400;500;600;700");
-    expect(head).not.toContain("IBM+Plex+Mono");
-    expect(head).not.toContain("family=Inter");
-    expect(css).not.toContain('"Inter"');
-    expect(css).toContain('--font-sans: "IBM Plex Sans",');
-    expect(css).toContain('--font-mono: "Open Mono",');
-    expect(css).toContain("--font-display: var(--font-sans);");
+    expect(head).toContain("api.fontshare.com/v2/css");
+    expect(head).toContain("cabinet-grotesk");
+    expect(head).toContain("switzer");
+    expect(head).not.toContain("fonts.googleapis.com");
+    expect(css).toContain('--font-sans: "Switzer",');
+    expect(css).toContain('--font-mono: "Commit Mono",');
+    expect(css).toContain('--font-display: "Cabinet Grotesk",');
+    expect(css).toMatch(/h1, h2, h3, h4, h5, h6\s*\{\s*font-family: var\(--font-display\);/);
     expect(css).toMatch(/::selection\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/);
     expect(head).toContain('content="light dark"');
     expect(head).toContain('content="#02102f" media="not all" data-theme-color="dark"');
@@ -105,14 +106,12 @@ describe("Horizon web design", () => {
     expect(css).toMatch(/\.vf-focus:focus-visible::before,\s*\.vf-focus:focus-visible::after\s*\{\s*opacity: 1;/);
   });
 
-  it("self-hosts Open Mono in the site’s monospace weights", () => {
+  it("self-hosts the variable Commit Mono font and its license", () => {
     const css = read("src/styles/global.css");
-    for (const [style, weight] of [["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700]]) {
-      const path = `/fonts/open-mono/OpenMono-${style}-latin.woff2`;
-      expect(css).toContain(`src: url("${path}") format("woff2");\n  font-weight: ${weight};`);
-      expect(readFileSync(resolve(root, `public${path}`)).toString("ascii", 0, 4)).toBe("wOF2");
-    }
-    expect(read("public/fonts/open-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
+    const path = "/fonts/commit-mono/CommitMono.woff2";
+    expect(css).toContain(`src: url("${path}") format("woff2");\n  font-weight: 200 700;`);
+    expect(readFileSync(resolve(root, `public${path}`)).toString("ascii", 0, 4)).toBe("wOF2");
+    expect(read("public/fonts/commit-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
   });
 
   it("points the manifest and browser icon links at existing, versioned Horizon assets", () => {

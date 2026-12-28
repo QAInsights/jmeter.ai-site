@@ -2,30 +2,9 @@
 @plugin "@tailwindcss/typography";
 
 @font-face {
-  font-family: "Open Mono";
-  src: url("/fonts/open-mono/OpenMono-Regular-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Open Mono";
-  src: url("/fonts/open-mono/OpenMono-Medium-latin.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Open Mono";
-  src: url("/fonts/open-mono/OpenMono-SemiBold-latin.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Open Mono";
-  src: url("/fonts/open-mono/OpenMono-Bold-latin.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Commit Mono";
+  src: url("/fonts/commit-mono/CommitMono.woff2") format("woff2");
+  font-weight: 200 700;
   font-display: swap;
 }
 
@@ -87,9 +66,15 @@
   --color-jm-red: #ff5252;
   --color-jm-status-bg: #0b1120;
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Open Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: var(--font-sans);
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+  --font-display: "Cabinet Grotesk", var(--font-sans);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
 }
 
 /* ===== Graphify surfaces ===== */
