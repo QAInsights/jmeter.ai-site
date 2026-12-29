@@ -7,6 +7,7 @@ import {
   featherWandOneCommandUnix,
   featherWandOneCommandWin,
   featherWandVsCodeMarketplaceUrl,
+  featherWandVsCodeOpenVsxUrl,
 } from "../data/feather-wand-install";
 ---
 
@@ -40,6 +41,10 @@ import {
           </a>
         </div>
         <p class="text-sm text-(--muted)">{featherWandFreeSummary}</p>
+        <p class="text-xs text-(--muted)">
+          Using a VS Code-compatible editor? Get the extension on the
+          <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer" data-cta="open-vsx-extension" class="font-semibold text-(--accent) underline underline-offset-4">Open VSX Registry</a>.
+        </p>
       </div>
 
       <div class="rounded-md border border-(--rule) bg-(--panel) p-4 sm:p-5">

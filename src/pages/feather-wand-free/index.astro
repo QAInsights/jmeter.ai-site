@@ -1,6 +1,6 @@
 ---
 import JMeterLayout from "../../layouts/JMeterLayout.astro";
-import { featherWandOneCommandUnix, featherWandOneCommandWin, featherWandVsCodeMarketplaceUrl } from "../../data/feather-wand-install";
+import { featherWandOneCommandUnix, featherWandOneCommandWin, featherWandVsCodeMarketplaceUrl, featherWandVsCodeOpenVsxUrl } from "../../data/feather-wand-install";
 
 const commandWin = "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent";
 const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent";
@@ -173,7 +173,7 @@ const jsonLdExtra = [
             Requires Apache JMeter 5.6.3 or newer running on Java 17 or newer. If you already use Feather Wand, update it from the Plugins Manager Upgrades tab.
           </p>
           <p class="text-sm text-(--muted) leading-relaxed">
-            Prefer the editor? <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) underline underline-offset-4">Install Feather Wand for VS Code</a>; it can use an existing JMeter runtime or bootstrap one.
+            Prefer the editor? <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) underline underline-offset-4">Install Feather Wand for VS Code</a> or get it from the <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) underline underline-offset-4">Open VSX Registry</a>; it can use an existing JMeter runtime or bootstrap one.
           </p>
           <ol class="space-y-3 text-sm text-(--text) list-decimal list-inside">
             <li>Open <strong class="text-(--ink)">Options → Plugins Manager → Available Plugins</strong>.</li>

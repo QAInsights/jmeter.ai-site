@@ -48,7 +48,8 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
   Feather Wand for VS Code: install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace
-  (https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter) or run
+  (https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter), from the
+  Open VSX Registry (https://open-vsx.org/extension/qainsights/feather-wand-jmeter), or run
   `code --install-extension qainsights.feather-wand-jmeter`. It opens .jmx files in a three-pane
   Agent View with chat, a live test-plan tree, plan review before edits, AI fixing for broken JMX,
   native JSR223 editing, manual proxy or AI browser recording, correlation, headless smoke runs,

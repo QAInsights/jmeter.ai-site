@@ -1,7 +1,7 @@
 ---
 import JMeterLayout from "../layouts/JMeterLayout.astro";
 import { products, siteConfig } from "../data/products";
-import { featherWandVsCodeMarketplaceUrl } from "../data/feather-wand-install";
+import { featherWandVsCodeMarketplaceUrl, featherWandVsCodeOpenVsxUrl } from "../data/feather-wand-install";
 
 const jsonLdExtra = [
   {
@@ -51,7 +51,7 @@ const jsonLdExtra = [
       <ul class="space-y-2.5 text-(--text) list-disc pl-5">
         <li>
           <a href="/products/feather-wand/" class="text-(--accent) hover:underline font-medium">Feather Wand</a>
-          — MIT-licensed AI agent for JMeter, also available as a <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) hover:underline">VS Code extension</a>, supporting cloud and local LLM providers, Agent Mode test
+          — MIT-licensed AI agent for JMeter, also available as a <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) hover:underline">VS Code extension</a> and on the <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) hover:underline">Open VSX Registry</a>, supporting cloud and local LLM providers, Agent Mode test
           plan editing, Workload Designer, Workload Preflight, and JSR223 refactoring.
         </li>
         <li>

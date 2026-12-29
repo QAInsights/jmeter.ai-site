@@ -3,6 +3,7 @@ import {
   featherWandFreeSummary,
   featherWandVsCodeInstallCommand,
   featherWandVsCodeMarketplaceUrl,
+  featherWandVsCodeOpenVsxUrl,
 } from "./feather-wand-install";
 
 export interface Social {
@@ -282,8 +283,8 @@ export const products: Product[] = [
       },
       {
         title: "VS Code Extension",
-        description: "Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace to author, debug, correlate, record, and smoke test .jmx plans inside VS Code. Requires VS Code 1.96+ and Java 17+; the extension can use an existing JMeter runtime or bootstrap one.",
-        code: `${featherWandVsCodeInstallCommand}\n# ${featherWandVsCodeMarketplaceUrl}`,
+        description: "Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace or Open VSX Registry to author, debug, correlate, record, and smoke test .jmx plans inside VS Code or VS Code-compatible editors. Requires VS Code 1.96+ and Java 17+; the extension can use an existing JMeter runtime or bootstrap one.",
+        code: `${featherWandVsCodeInstallCommand}\n# Visual Studio Marketplace: ${featherWandVsCodeMarketplaceUrl}\n# Open VSX Registry: ${featherWandVsCodeOpenVsxUrl}`,
       },
       {
         title: "One-Command Installer (No Plugins Manager)",
@@ -340,7 +341,7 @@ export const products: Product[] = [
       },
       {
         question: "Is Feather Wand available for VS Code?",
-        answer: "Yes. Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace or run code --install-extension qainsights.feather-wand-jmeter. Open a .jmx file to use Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. The extension requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.",
+        answer: "Yes. Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace or Open VSX Registry, or run code --install-extension qainsights.feather-wand-jmeter. Open a .jmx file to use Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. The extension requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.",
       },
       {
         question: "Is Feather Wand free?",
@@ -1660,10 +1661,11 @@ export interface InstallMethod {
   id: string;
   label: string;
   description: string;
-  cta?: {
+  ctas?: {
+    id: string;
     label: string;
     url: string;
-  };
+  }[];
   blocks: InstallCodeBlock[];
 }
 
@@ -1692,11 +1694,19 @@ export const installMethods: InstallMethod[] = [
   {
     id: "vscode",
     label: "VS Code",
-    description: "Build, debug, correlate, record, and smoke test .jmx plans inside Visual Studio Code. The extension can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one for you.",
-    cta: {
-      label: "Open Visual Studio Marketplace",
-      url: featherWandVsCodeMarketplaceUrl,
-    },
+    description: "Build, debug, correlate, record, and smoke test .jmx plans inside Visual Studio Code or a VS Code-compatible editor. The extension can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one for you.",
+    ctas: [
+      {
+        id: "visual-studio-marketplace",
+        label: "Open Visual Studio Marketplace",
+        url: featherWandVsCodeMarketplaceUrl,
+      },
+      {
+        id: "open-vsx-registry",
+        label: "Open VSX Registry",
+        url: featherWandVsCodeOpenVsxUrl,
+      },
+    ],
     blocks: [
       {
         title: "Install from the command line",

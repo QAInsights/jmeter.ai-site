@@ -1,6 +1,6 @@
 ---
 import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
-import { featherWandVsCodeMarketplaceUrl } from "../../data/feather-wand-install";
+import { featherWandVsCodeMarketplaceUrl, featherWandVsCodeOpenVsxUrl } from "../../data/feather-wand-install";
 
 const faqs = [
   { question: "What can an MCP client do with the built-in JMeter server?", answer: "A client such as Claude Code, Cursor, or Codex can use Feather Wand’s Agent Mode tools to inspect and edit the live plan, run tests, and review results." },
@@ -41,7 +41,7 @@ const cursorConfig = JSON.stringify({
 
   <section class="bg-(--panel) border border-(--rule)">
     <h2>MCP inside the VS Code extension</h2>
-    <p><a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer">Feather Wand: JMeter AI Agent for VS Code</a> starts a loopback-only, bearer-token-authenticated daemon for .jmx files. It can register the Streamable HTTP endpoint with VS Code’s MCP provider and copy setup for VS Code, Cursor, and Claude Code. Use it when you want Agent View, plan review, recording, correlation, and headless smoke runs without opening the JMeter Swing UI.</p>
+    <p><a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer">Feather Wand: JMeter AI Agent for VS Code</a> starts a loopback-only, bearer-token-authenticated daemon for .jmx files. It can register the Streamable HTTP endpoint with VS Code’s MCP provider and copy setup for VS Code, Cursor, and Claude Code. Use it when you want Agent View, plan review, recording, correlation, and headless smoke runs without opening the JMeter Swing UI. VS Code-compatible editors can install it from the <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer">Open VSX Registry</a>.</p>
   </section>
 
   <section class="bg-(--panel) border border-(--rule)">

@@ -12,6 +12,7 @@ import {
   featherWandOneCommandWin,
   featherWandVsCodeInstallCommand,
   featherWandVsCodeMarketplaceUrl,
+  featherWandVsCodeOpenVsxUrl,
 } from "../data/feather-wand-install";
 
 const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual users with a 30-second ramp-up. What should I check before running it?";
@@ -101,20 +102,30 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
       <section id="vscode" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Use Feather Wand in VS Code</h2>
-          <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Visual Studio Marketplace</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Visual Studio Marketplace · Open VSX</span>
         </div>
         <p class="text-sm text-(--muted)">
-          Feather Wand: JMeter AI Agent opens .jmx files in a three-pane Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.
+          Feather Wand: JMeter AI Agent opens .jmx files in a three-pane Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one. VS Code-compatible editors can install the same verified extension from the Open VSX Registry.
         </p>
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <a
-            href={featherWandVsCodeMarketplaceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-(--action) px-4 text-sm font-bold text-(--on-action) transition hover:bg-(--hover)"
-          >
-            Open Visual Studio Marketplace <span aria-hidden="true" class="ml-1">↗</span>
-          </a>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <a
+              href={featherWandVsCodeMarketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-10 items-center justify-center rounded-lg bg-(--action) px-4 text-sm font-bold text-(--on-action) transition hover:bg-(--hover)"
+            >
+              Open Visual Studio Marketplace <span aria-hidden="true" class="ml-1">↗</span>
+            </a>
+            <a
+              href={featherWandVsCodeOpenVsxUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-10 items-center justify-center rounded-lg border border-(--rule) bg-(--page) px-4 text-sm font-bold text-(--accent) transition hover:border-(--accent)"
+            >
+              Open VSX Registry <span aria-hidden="true" class="ml-1">↗</span>
+            </a>
+          </div>
           <div class="flex min-w-0 flex-1 flex-col items-start gap-3 rounded-xl border border-(--rule) p-3 text-xs text-(--text) sm:flex-row sm:justify-between" style="background:var(--page)">
             <code class="min-w-0 w-full flex-1 wrap-anywhere pt-1 font-mono">{featherWandVsCodeInstallCommand}</code>
             <button
