@@ -23,10 +23,11 @@ describe("Horizon web design", () => {
     expect(css).not.toContain("--color-brand-purple: #7928ca");
   });
 
-  it("uses a feather-only home link and defaults to light before scripts run", () => {
+  it("uses the README feather as the home logo and defaults to light before scripts run", () => {
     const header = read("src/components/Header.astro");
     const layout = read("src/layouts/JMeterLayout.astro");
-    expect(header).toMatch(/<a href="\/" aria-label="JMeter\.ai home"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/a>/);
+    expect(header).toMatch(/<a href="\/" aria-label="JMeter\.ai home"[^>]*>\s*<img[\s\S]*?src="\/images\/feather-wand\.webp"[\s\S]*?\/>\s*<\/a>/);
+    expect(readFileSync(resolve(root, "public/images/feather-wand.webp")).length).toBeGreaterThan(0);
     expect(header).not.toContain("font-mono");
     expect(header).toContain("theme-toggle");
     expect(header).not.toContain("⚡");
@@ -114,7 +115,7 @@ describe("Horizon web design", () => {
     expect(read("public/fonts/commit-mono/OFL.txt")).toContain("SIL OPEN FONT LICENSE");
   });
 
-  it("points the manifest and browser icon links at existing, versioned Horizon assets", () => {
+  it("points the manifest and browser icon links at existing, versioned Feather Wand assets", () => {
     const head = read("src/components/SEOHead.astro");
     const { icons } = JSON.parse(read("public/site.webmanifest"));
     expect(icons.length).toBeGreaterThan(0);
@@ -122,7 +123,7 @@ describe("Horizon web design", () => {
     expect(browserLinks.length).toBeGreaterThan(0);
     for (const src of [...icons.map(({ src }: { src: string }) => src), ...browserLinks.map(([, href]) => href)]) {
       const url = new URL(src, "https://jmeter.ai");
-      expect(url.searchParams.get("v")).toBe("horizon");
+      expect(url.searchParams.get("v")).toBe("feather");
       expect(readFileSync(resolve(root, `public${url.pathname}`)).length).toBeGreaterThan(0);
     }
   });
