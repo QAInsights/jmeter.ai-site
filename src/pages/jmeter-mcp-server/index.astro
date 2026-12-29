@@ -1,11 +1,12 @@
 ---
 import FeatherWandGuide from "../../components/FeatherWandGuide.astro";
+import { featherWandVsCodeMarketplaceUrl } from "../../data/feather-wand-install";
 
 const faqs = [
   { question: "What can an MCP client do with the built-in JMeter server?", answer: "A client such as Claude Code, Cursor, or Codex can use Feather Wand’s Agent Mode tools to inspect and edit the live plan, run tests, and review results." },
   { question: "Do I need to configure an AI provider in Feather Wand?", answer: "No. The MCP client brings its own model and provider credentials. The built-in server requires its own local bearer token, not an AI provider API key." },
   { question: "Can I connect to the Feather Wand MCP server from another machine?", answer: "The built-in server binds to loopback (127.0.0.1) and is intended for a client on the same machine. The MCP connection is local; what your client sends to its model depends on that client and its provider." },
-  { question: "Which JMeter MCP server works for headless execution?", answer: "Use the standalone QAInsights/jmeter-mcp-server to launch non-GUI JMeter runs and analyze JTL results. Use the built-in Feather Wand server when you want tools for the plan that is open in JMeter’s desktop GUI." },
+  { question: "Which JMeter MCP server works for headless execution?", answer: "Use the Feather Wand VS Code extension when you want editor-driven plan editing, headless smoke runs, and a loopback MCP endpoint. Use the standalone QAInsights/jmeter-mcp-server to launch non-GUI JMeter runs and analyze JTL results. Use the built-in Feather Wand server when you want tools for the plan that is open in JMeter’s desktop GUI." },
 ];
 const cursorConfig = JSON.stringify({
   mcpServers: {
@@ -20,8 +21,8 @@ const cursorConfig = JSON.stringify({
 <FeatherWandGuide
   topic="JMeter MCP Server"
   title="JMeter MCP Server: Edit Live Plans or Run Headless Tests"
-  description="Connect Claude Code, Cursor, or Codex to Apache JMeter. Compare Feather Wand’s built-in MCP server for live plans with standalone JMeter MCP for CLI runs."
-  intro="Connect an AI assistant to Apache JMeter through Model Context Protocol (MCP). Use Feather Wand’s built-in server for the plan already open in your desktop GUI, or the standalone JMeter MCP server to run JMX files and analyze results."
+  description="Connect Claude Code, Cursor, or Codex to Apache JMeter. Compare Feather Wand’s built-in MCP server for live plans, the VS Code extension daemon, and standalone JMeter MCP for CLI runs."
+  intro="Connect an AI assistant to Apache JMeter through Model Context Protocol (MCP). Use Feather Wand’s built-in server for the plan already open in your desktop GUI, the VS Code extension for editor-driven headless work, or the standalone JMeter MCP server to run JMX files and analyze results."
   {faqs}
 >
   <section class="bg-(--panel) border border-(--rule)">
@@ -36,6 +37,11 @@ const cursorConfig = JSON.stringify({
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="bg-(--panel) border border-(--rule)">
+    <h2>MCP inside the VS Code extension</h2>
+    <p><a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer">Feather Wand: JMeter AI Agent for VS Code</a> starts a loopback-only, bearer-token-authenticated daemon for .jmx files. It can register the Streamable HTTP endpoint with VS Code’s MCP provider and copy setup for VS Code, Cursor, and Claude Code. Use it when you want Agent View, plan review, recording, correlation, and headless smoke runs without opening the JMeter Swing UI.</p>
   </section>
 
   <section class="bg-(--panel) border border-(--rule)">

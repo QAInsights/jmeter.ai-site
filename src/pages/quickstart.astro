@@ -10,6 +10,8 @@ import {
   featherWandLatestVersion,
   featherWandOneCommandUnix,
   featherWandOneCommandWin,
+  featherWandVsCodeInstallCommand,
+  featherWandVsCodeMarketplaceUrl,
 } from "../data/feather-wand-install";
 
 const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual users with a 30-second ramp-up. What should I check before running it?";
@@ -18,7 +20,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
 <JMeterLayout
   title="Install the Feather Wand AI Plugin for JMeter"
   titleSuffix="JMeter.AI"
-  description="Install Feather Wand for Apache JMeter in one command or via Plugins Manager, then get 25 free chat messages/month without an API key. ChatGPT/Codex setup is optional."
+  description="Install Feather Wand for Apache JMeter in one command, via Plugins Manager, or in VS Code, then get 25 free chat messages/month without an API key. ChatGPT/Codex setup is optional."
   jsonLdExtra={[featherWandInstallHowTo]}
 >
   <main class="px-6 py-12 md:py-16">
@@ -35,6 +37,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         <nav aria-label="Quickstart sections" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-(--accent)">
           <a class="underline underline-offset-4" href="#one-command">One-command install</a>
           <a class="underline underline-offset-4" href={`#${featherWandInstallAnchor}`}>Plugins Manager</a>
+          <a class="underline underline-offset-4" href="#vscode">VS Code extension</a>
           <a class="underline underline-offset-4" href="#upgrade">Upgrade to v{featherWandLatestVersion}</a>
           <a class="underline underline-offset-4" href="#chatgpt">Use ChatGPT/Codex</a>
           <a class="underline underline-offset-4" href="#install-alternatives">CLI or JAR</a>
@@ -95,6 +98,37 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         <p class="text-sm text-(--muted)">{featherWandFreeDetails}</p>
       </section>
 
+      <section id="vscode" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Use Feather Wand in VS Code</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Visual Studio Marketplace</span>
+        </div>
+        <p class="text-sm text-(--muted)">
+          Feather Wand: JMeter AI Agent opens .jmx files in a three-pane Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.
+        </p>
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <a
+            href={featherWandVsCodeMarketplaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-(--action) px-4 text-sm font-bold text-(--on-action) transition hover:bg-(--hover)"
+          >
+            Open Visual Studio Marketplace <span aria-hidden="true" class="ml-1">↗</span>
+          </a>
+          <div class="flex min-w-0 flex-1 flex-col items-start gap-3 rounded-xl border border-(--rule) p-3 text-xs text-(--text) sm:flex-row sm:justify-between" style="background:var(--page)">
+            <code class="min-w-0 w-full flex-1 wrap-anywhere pt-1 font-mono">{featherWandVsCodeInstallCommand}</code>
+            <button
+              type="button"
+              data-qs-copy={featherWandVsCodeInstallCommand}
+              data-copy-method="vscode_extension"
+              class="shrink-0 self-end rounded bg-(--panel) px-3 py-1 text-(--ink) transition hover:bg-(--rule) sm:self-start"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section id="upgrade" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Upgrade to Feather Wand v{featherWandLatestVersion}</h2>
         <p class="text-sm text-(--muted) leading-relaxed">
@@ -139,7 +173,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
       <section id="install-alternatives" class="space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Other install methods: CLI or JAR</h2>
         {
-          installMethods.filter((method) => method.id !== "plugins-manager" && method.id !== "one-command").map((method) => (
+          installMethods.filter((method) => !["plugins-manager", "one-command", "vscode"].includes(method.id)).map((method) => (
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-4">
               <div>
                 <h3 class="text-lg font-bold text-(--ink)">{method.label}</h3>

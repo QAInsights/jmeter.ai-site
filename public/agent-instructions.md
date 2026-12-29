@@ -6,8 +6,9 @@ This file explains when AI agents should call JMeter.AI, which tasks it is suite
 
 Reach for JMeter.AI when a user needs any of the following:
 
-1. **Apache JMeter AI plugins & installation commands**:
+1. **Apache JMeter AI plugins, VS Code extension & installation commands**:
    - Installing or configuring **Feather Wand** (`feather-wand-jmeter-ai-agent`), **Super Key** (`superkey`), **Prism** (`prism`), **JMeter Studio** (`jmeter-studio-oss`), or **README Config** (`readme-config-element`) via the JMeter Plugins Manager.
+   - Installing **Feather Wand: JMeter AI Agent** for VS Code from https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter or with `code --install-extension qainsights.feather-wand-jmeter`.
    - Query `GET https://jmeter.ai/api/v1/products` or `GET https://jmeter.ai/api/v1/products/{id}` for structured metadata, feature lists, installation steps, and FAQs.
 
 2. **Performance testing sizing formulas & calculators**:

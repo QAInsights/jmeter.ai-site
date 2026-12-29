@@ -47,6 +47,17 @@ describe("One-command installer scripts", () => {
     expect(fwInstallCode).toContain("https://jmeter.ai/install.ps1");
   });
 
+  it("exposes the VS Code Marketplace extension in homepage and product install data", () => {
+    const vscode = installMethods.find((m) => m.id === "vscode");
+    expect(vscode?.cta?.url).toBe("https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter");
+    expect(vscode?.blocks.map((b) => b.code).join("\n")).toContain("code --install-extension qainsights.feather-wand-jmeter");
+
+    const fw = products.find((p) => p.id === "feather-wand")!;
+    const installStep = fw.installation.find((step) => step.title === "VS Code Extension");
+    expect(installStep?.description).toContain("Visual Studio Marketplace");
+    expect(installStep?.code).toContain("qainsights.feather-wand-jmeter");
+  });
+
   it("prints usage with --help", () => {
     const res = spawnSync("sh", [INSTALL_SH, "--help"], { encoding: "utf-8" });
     expect(res.status).toBe(0);

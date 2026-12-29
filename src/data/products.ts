@@ -1,4 +1,9 @@
-import { featherWandFreeDetails, featherWandFreeSummary } from "./feather-wand-install";
+import {
+  featherWandFreeDetails,
+  featherWandFreeSummary,
+  featherWandVsCodeInstallCommand,
+  featherWandVsCodeMarketplaceUrl,
+} from "./feather-wand-install";
 
 export interface Social {
   name: string;
@@ -144,7 +149,7 @@ export const products: Product[] = [
     subtitleHighlight: "APACHE JMETER",
     subtitleSuffix: "",
     description:
-      "Feather Wand is the JMeter AI Agent. Go from workload targets to a tested plan inside Apache JMeter, or run Feather Wand headlessly from IDE integrations through its local daemon. Workload Designer models your load, Make it pass repairs failures with real JMeter checks, and Agent Mode reads and edits your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
+      "Feather Wand is the JMeter AI Agent. Go from workload targets to a tested plan inside Apache JMeter, or run Feather Wand headlessly from IDE integrations through its local daemon, including the Feather Wand VS Code extension. Workload Designer models your load, Make it pass repairs failures with real JMeter checks, and Agent Mode reads and edits your live test plan. Free and open source, with AI chat and embedded AI CLIs in the same workflow.",
     icon: "wand-sparkles",
     color: "#00e5ff",
     colorRgb: "0, 229, 255",
@@ -201,6 +206,11 @@ export const products: Product[] = [
         title: "Headless daemon for IDEs",
         description: "Run Feather Wand without the Swing UI through a loopback-only, token-authenticated REST, SSE, and Streamable MCP server. IDE integrations can inspect and edit plans, run Chat and Agent Mode, review diffs, execute smoke tests, correlate values, manage settings and connectors, and record proxy or AI browser traffic.",
         icon: "🧩",
+      },
+      {
+        title: "Feather Wand for VS Code",
+        description: "Open .jmx files in a three-pane Agent View inside Visual Studio Code. Build and edit plans with Chat and Agent Mode, inspect the live tree, review diffs before applying them, fix broken JMX with AI, edit JSR223 scripts in native editor tabs, record traffic, and run headless smoke tests. The extension can use an existing JMeter runtime or bootstrap JMeter 5.6.3 and the Feather Wand runtime for you.",
+        icon: "🧭",
       },
       {
         title: "Workload Preflight",
@@ -271,6 +281,11 @@ export const products: Product[] = [
         code: "# JMeter → Options → Plugins Manager → Available Plugins\n# Search \"Feather Wand\" → Apply Changes and Restart JMeter",
       },
       {
+        title: "VS Code Extension",
+        description: "Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace to author, debug, correlate, record, and smoke test .jmx plans inside VS Code. Requires VS Code 1.96+ and Java 17+; the extension can use an existing JMeter runtime or bootstrap one.",
+        code: `${featherWandVsCodeInstallCommand}\n# ${featherWandVsCodeMarketplaceUrl}`,
+      },
+      {
         title: "One-Command Installer (No Plugins Manager)",
         description: "Detects JMETER_HOME, checks Java 17+, downloads the latest verified JAR into lib/ext/, and prints the launch command.",
         code: "# macOS / Linux\ncurl -fsSL https://jmeter.ai/install.sh | sh\n\n# Windows PowerShell\nirm https://jmeter.ai/install.ps1 | iex",
@@ -322,6 +337,10 @@ export const products: Product[] = [
       {
         question: "Can I run JMeter while the Feather Wand daemon is running?",
         answer: "Yes. JMeter and the headless daemon can run side by side. Windows only blocks the upgrade step: any Java process that has loaded the plugin keeps its JAR locked, so close JMeter and stop the daemon before installing a new version. The daemon is normally started by the editor extension; closing the editor or ending that Java process releases the lock. Restart both after installation.",
+      },
+      {
+        question: "Is Feather Wand available for VS Code?",
+        answer: "Yes. Install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace or run code --install-extension qainsights.feather-wand-jmeter. Open a .jmx file to use Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. The extension requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.",
       },
       {
         question: "Is Feather Wand free?",
@@ -1623,7 +1642,7 @@ export const playlistConfig = {
 export const siteConfig = {
   title: "JMeter.AI",
   headline: "JMeter AI Agent, Plugins & Performance Testing Tools",
-  description: "Explore Feather Wand, the JMeter AI Agent, plus open-source Apache JMeter plugins, performance testing calculators, and practical guides.",
+  description: "Explore Feather Wand, the JMeter AI Agent for Apache JMeter and VS Code, plus open-source JMeter plugins, performance testing calculators, and practical guides.",
   url: "https://jmeter.ai",
   author: "NaveenKumar Namachivayam",
   authorUrl: "https://qainsights.com",
@@ -1641,6 +1660,10 @@ export interface InstallMethod {
   id: string;
   label: string;
   description: string;
+  cta?: {
+    label: string;
+    url: string;
+  };
   blocks: InstallCodeBlock[];
 }
 
@@ -1664,6 +1687,25 @@ export const installMethods: InstallMethod[] = [
         code: '# Search "Feather Wand" → Apply Changes and Restart JMeter',
       },
       openFeatherWand,
+    ],
+  },
+  {
+    id: "vscode",
+    label: "VS Code",
+    description: "Build, debug, correlate, record, and smoke test .jmx plans inside Visual Studio Code. The extension can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one for you.",
+    cta: {
+      label: "Open Visual Studio Marketplace",
+      url: featherWandVsCodeMarketplaceUrl,
+    },
+    blocks: [
+      {
+        title: "Install from the command line",
+        code: featherWandVsCodeInstallCommand,
+      },
+      {
+        title: "Open a test plan",
+        code: "# Open any .jmx file in VS Code\n# It opens in Feather Wand Agent View by default\n# Requires VS Code 1.96+ and Java 17+",
+      },
     ],
   },
   {

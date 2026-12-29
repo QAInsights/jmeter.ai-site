@@ -6,6 +6,7 @@ import {
   featherWandLatestVersion,
   featherWandOneCommandUnix,
   featherWandOneCommandWin,
+  featherWandVsCodeMarketplaceUrl,
 } from "../data/feather-wand-install";
 ---
 
@@ -25,7 +26,16 @@ import {
           >
             Install Feather Wand
           </a>
-          <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="text-sm font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
+          <a
+            href={featherWandVsCodeMarketplaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="vscode-extension"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-5 text-sm font-bold text-(--accent) transition hover:border-(--accent)"
+          >
+            Get VS Code extension
+          </a>
+          <a href="https://github.com/QAInsights/jmeter-ai" target="_blank" rel="noopener noreferrer" data-cta="github" class="inline-flex min-h-11 items-center text-sm font-semibold text-(--ink) underline decoration-1 underline-offset-4 hover:text-(--accent)">
             View on GitHub
           </a>
         </div>
