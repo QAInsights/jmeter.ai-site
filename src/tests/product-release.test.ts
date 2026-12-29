@@ -10,7 +10,7 @@ describe("Feather Wand 4.x", () => {
     expect(product.upcomingRelease).toBeUndefined();
     expect(product.tagline).toBe("Feather Wand: Build, Debug, and Fix JMeter Tests with AI.");
     expect(product.description).toContain("headlessly from IDE integrations");
-    for (const title of ["Workload Designer", "Make it pass", "Agent Mode", "Headless daemon for IDEs"]) {
+    for (const title of ["Workload Designer", "Make it pass", "Agent Mode", "Headless daemon for IDEs", "Feather Wand for VS Code"]) {
       expect(feature(title).description.length).toBeGreaterThan(0);
     }
     expect(JSON.stringify(product)).not.toMatch(/upcoming|coming in 4\.0|not the current published release/i);
@@ -53,6 +53,15 @@ describe("Feather Wand 4.x", () => {
     const faq = product.faqs?.find(({ question }) => question === "Can I run JMeter while the Feather Wand daemon is running?");
     expect(faq?.answer).toContain("run side by side");
     expect(faq?.answer).toContain("JAR locked");
+  });
+
+  it("documents the VS Code extension, requirements, and Marketplace install command", () => {
+    expect(feature("Feather Wand for VS Code").description).toContain("three-pane Agent View");
+    expect(feature("Feather Wand for VS Code").description).toContain("bootstrap JMeter 5.6.3");
+    const faq = product.faqs?.find(({ question }) => question === "Is Feather Wand available for VS Code?");
+    expect(faq?.answer).toContain("Visual Studio Marketplace");
+    expect(faq?.answer).toContain("code --install-extension qainsights.feather-wand-jmeter");
+    expect(faq?.answer).toContain("VS Code 1.96+ and Java 17+");
   });
 
   it("describes the same four ordered install steps in HowTo data", () => {

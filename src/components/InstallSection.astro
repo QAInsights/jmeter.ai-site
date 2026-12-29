@@ -9,7 +9,7 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
       Install <span class="text-(--accent)">Feather Wand</span>
     </h2>
     <p class="text-(--muted) max-w-2xl mx-auto">
-      Use JMeter Plugins Manager to get started, or choose a CLI or JAR install. {featherWandFreeSummary}
+      Use JMeter Plugins Manager to get started in JMeter, install the VS Code extension for editor workflows, or choose a CLI or JAR install. {featherWandFreeSummary}
     </p>
     <p class="text-xs text-(--muted)">
       Requires Apache JMeter 5.6.3+ on Java 17+. <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer" class="text-(--accent) hover:underline">Download JMeter</a> if you don't have it yet.
@@ -18,7 +18,7 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
 
   <div class="bg-(--panel) border border-(--rule) rounded-2xl overflow-hidden">
     <!-- Tab bar -->
-    <div class="flex border-b border-(--rule) bg-(--panel)" role="tablist" aria-label="Installation methods">
+    <div class="flex flex-wrap border-b border-(--rule) bg-(--panel) sm:flex-nowrap" role="tablist" aria-label="Installation methods">
       {
         installMethods.map((method, i) => (
           <button
@@ -28,7 +28,7 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
             aria-selected={i === 0 ? "true" : "false"}
             aria-controls={`install-panel-${method.id}`}
             data-install-tab={method.id}
-            class="install-tab flex-1 px-2 py-2.5 sm:px-4 sm:py-3 text-[11px] sm:text-xs md:text-sm transition border-b-2 -mb-px text-center"
+            class="install-tab min-w-24 flex-1 px-2 py-2.5 sm:min-w-0 sm:px-4 sm:py-3 text-[11px] sm:text-xs md:text-sm transition border-b-2 -mb-px text-center"
           >
             {method.label}
           </button>
@@ -47,16 +47,27 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
           class:list={["p-6 md:p-8 space-y-6", i > 0 && "hidden"]}
         >
           <p class="text-(--muted) text-sm">{method.description}</p>
+          {method.cta && (
+            <a
+              href={method.cta.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-install-cta={method.id}
+              class="inline-flex min-h-9 items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
+            >
+              {method.cta.label} <span aria-hidden="true" class="ml-1">↗</span>
+            </a>
+          )}
           {method.blocks.map((block) => (
             <div class="space-y-2">
               <div class="text-xs text-(--muted) uppercase tracking-wider">{block.title}</div>
-              <div class="bg-(--panel) rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4">
-                <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
+              <div class="bg-(--panel) rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <pre class="min-w-0 flex-1 whitespace-pre-wrap wrap-anywhere leading-relaxed">{block.code}</pre>
                 <button
                   type="button"
                   data-copy={block.code}
                   data-copy-method={method.id}
-                  class="copy-btn shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--muted) hover:text-(--ink) transition"
+                  class="copy-btn shrink-0 self-end px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--muted) hover:text-(--ink) transition sm:self-start"
                 >
                   Copy
                 </button>
@@ -92,17 +103,40 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-install-tab]");
   const panels = document.querySelectorAll<HTMLElement>("[data-install-panel]");
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.installTab;
-      trackEvent("install_tab_view", { method: target });
-      tabs.forEach((t) => {
-        const isActive = t === tab;
-        t.setAttribute("aria-selected", String(isActive));
-      });
-      panels.forEach((panel) => {
-        panel.classList.toggle("hidden", panel.dataset.installPanel !== target);
-      });
+  function activateInstallTab(tab: HTMLButtonElement, focus = false) {
+    const target = tab.dataset.installTab;
+    trackEvent("install_tab_view", { method: target });
+    tabs.forEach((t) => {
+      const isActive = t === tab;
+      t.setAttribute("aria-selected", String(isActive));
+      t.tabIndex = isActive ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.classList.toggle("hidden", panel.dataset.installPanel !== target);
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.addEventListener("click", () => activateInstallTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      let next: number;
+      switch (event.key) {
+        case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+        case "ArrowRight": next = (index + 1) % tabs.length; break;
+        case "Home": next = 0; break;
+        case "End": next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      activateInstallTab(tabs[next], true);
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-install-cta]").forEach((link) => {
+    link.addEventListener("click", () => {
+      trackEvent("install_cta_click", { method: link.dataset.installCta, location: "install_section" });
     });
   });
 

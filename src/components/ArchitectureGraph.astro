@@ -13,7 +13,7 @@ const jmeterTree = [
   { name: "OAuth2 Assertion", sub: "validator", y: 280 },
 ];
 
-const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI", "Local LLM via Ollama"];
+const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI", "VS Code Agent View", "Local LLM via Ollama"];
 ---
 
 <section id="architecture" class="py-10 md:py-12 px-6 max-w-7xl mx-auto scroll-mt-20">
@@ -22,7 +22,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
       How <span class="text-(--accent)">Feather Wand</span> Works
     </h2>
     <p class="text-(--muted) max-w-2xl mx-auto">
-      Feather Wand is a full AI agent inside Apache JMeter. Connect a cloud or local provider, run embedded AI CLI
+      Feather Wand is a full AI agent for Apache JMeter, available inside JMeter and in VS Code. Connect a cloud or local provider, run embedded AI CLI
       terminals, or enable Agent Mode with a supported provider: the AI reads your test plan, adds and configures elements, auto-correlates
       dynamic values, and runs the test, verifying every change as it goes.
     </p>
@@ -33,7 +33,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
       viewBox="0 0 960 340"
       class="w-full min-w-[640px] h-auto"
       role="img"
-      aria-label="Architecture graph: Feather Wand inside Apache JMeter sends natural-language prompts to cloud or local LLM providers and inserts the generated test elements into the JMeter test plan tree"
+      aria-label="Architecture graph: Feather Wand in Apache JMeter or VS Code sends natural-language prompts to cloud or local LLM providers and inserts the generated test elements into the JMeter test plan tree"
     >
       <!-- Provider → Router edges -->
       {
@@ -102,7 +102,7 @@ const badges = ["Agent Mode", "Cloud & Local Providers", "Runs Inside JMeter GUI
           AI Agent · 21 Tools
         </text>
         <text x="480" y="250" fill="var(--muted)" font-size="10" text-anchor="middle">
-          inside Apache JMeter
+          in JMeter or VS Code
         </text>
       </g>
 

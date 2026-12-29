@@ -1,5 +1,6 @@
 import { products, siteConfig } from "../data/products";
 import { calculators } from "../data/calculators";
+import { featherWandVsCodeInstallCommand, featherWandVsCodeMarketplaceUrl } from "../data/feather-wand-install";
 
 const SITE_URL = siteConfig.url.replace(/\/$/, "");
 
@@ -27,6 +28,12 @@ export function renderHomepageMarkdown(): string {
     "# Windows",
     "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent",
     "```",
+    "",
+    "## Feather Wand for VS Code",
+    "",
+    `- Install [Feather Wand: JMeter AI Agent](${featherWandVsCodeMarketplaceUrl}) from the Visual Studio Marketplace.`,
+    `- CLI: \`${featherWandVsCodeInstallCommand}\``,
+    "- Opens .jmx files in Agent View with chat, live plan review, JMX fixing, recording, correlation, headless smoke runs, and loopback MCP. Requires VS Code 1.96+ and Java 17+.",
     "",
     "## Products & Plugins",
     "",

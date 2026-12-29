@@ -1,5 +1,5 @@
 ---
-import { featherWandFreeDetails, featherWandFreeSummary, featherWandInstallUrl } from "../data/feather-wand-install";
+import { featherWandFreeDetails, featherWandFreeSummary, featherWandInstallUrl, featherWandVsCodeMarketplaceUrl } from "../data/feather-wand-install";
 
 interface Props {
   location: "hero" | "bottom";
@@ -25,6 +25,7 @@ const commandNix = "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agen
   <div class="flex flex-wrap gap-3">
     <a href={featherWandInstallUrl} data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)">See Plugins Manager install steps →</a>
     <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-(--rule) text-(--text) text-sm hover:bg-(--rule)">Download release JAR →</a>
+    <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" data-fw-install data-location={location} class="inline-flex px-4 py-2 rounded-lg border border-(--rule) text-(--accent) text-sm font-semibold hover:bg-(--rule)">Install VS Code extension →</a>
   </div>
   <p class="text-xs text-(--muted)">Prefer the terminal? Run the Plugins Manager CLI from your JMeter directory:</p>
   <div class="space-y-2">

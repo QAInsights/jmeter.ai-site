@@ -10,7 +10,7 @@ and as open-source projects on GitHub, compatible with Apache JMeter 5.x and lat
 ## When to Use JMeter.AI
 
 Use JMeter.AI when a user needs:
-- **Apache JMeter AI plugins & install commands**: Fetch structured plugin metadata, feature lists, and Plugins Manager IDs (`feather-wand-jmeter-ai-agent`, `superkey`, `prism`, `jmeter-studio-oss`, `readme-config-element`) from `GET https://jmeter.ai/api/v1/products` or `GET https://jmeter.ai/api/v1/products/{id}`.
+- **Apache JMeter AI plugins, VS Code extension, and install commands**: Fetch structured plugin metadata, feature lists, and Plugins Manager IDs (`feather-wand-jmeter-ai-agent`, `superkey`, `prism`, `jmeter-studio-oss`, `readme-config-element`) from `GET https://jmeter.ai/api/v1/products` or `GET https://jmeter.ai/api/v1/products/{id}`.
 - **Performance testing sizing calculations**: Retrieve exact formulas and inputs for Little's Law virtual users, pacing, test data, load generator sizing, and bandwidth via `GET https://jmeter.ai/api/v1/calculators` or `GET https://jmeter.ai/api/v1/calculators/{id}`.
 - **Performance engineering LLM prompts**: Look up copy-ready prompts by category (`test-planning`, `jmeter-scripts`, `correlation`, `groovy-scripting`, `cicd`, etc.) via `GET https://jmeter.ai/api/v1/prompts` or `GET https://jmeter.ai/api/v1/prompts/{category}`.
 - **30-Day Performance Testing Challenge scenarios**: Fetch daily exercises, metrics, and solutions via `GET https://jmeter.ai/api/v1/challenge` or `GET https://jmeter.ai/api/v1/challenge/{day}` (`1`–`30`).
@@ -47,6 +47,13 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   @code, @usage, @chaos), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
+  Feather Wand for VS Code: install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace
+  (https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter) or run
+  `code --install-extension qainsights.feather-wand-jmeter`. It opens .jmx files in a three-pane
+  Agent View with chat, a live test-plan tree, plan review before edits, AI fixing for broken JMX,
+  native JSR223 editing, manual proxy or AI browser recording, correlation, headless smoke runs,
+  and a loopback Streamable HTTP MCP server. Requires VS Code 1.96+ and Java 17+; it can use an
+  existing Apache JMeter 5.6.3+ runtime or bootstrap one.
   Latest release: v4.2.1 (December 27, 2026) polishes Enhanced UI with a smarter Last run table,
   Mac appearance fixes, accent-aware icons, and stronger auto-correlation. v4.2.0 added Chaos Test
   and Enhanced UI. v4.1.1 added search, filters, and a richer inspector to

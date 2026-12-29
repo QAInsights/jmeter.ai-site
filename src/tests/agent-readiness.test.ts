@@ -130,7 +130,17 @@ describe("Agent-friendly 404 Edge handler", () => {
 
   it("renders helpful Markdown helpers", () => {
     expect(renderHomepageMarkdown()).toContain("Feather Wand");
+    expect(renderHomepageMarkdown()).toContain("https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter");
     expect(renderNotFoundMarkdown("/missing")).toContain("# 404 Not Found");
+  });
+
+  it("ships the VS Code extension in machine-readable agent resources", () => {
+    const marketplaceUrl = "https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter";
+    expect(readFileSync(resolve(ROOT, "public/llms.txt"), "utf-8")).toContain(marketplaceUrl);
+    expect(readFileSync(resolve(ROOT, "public/skill.md"), "utf-8")).toContain(marketplaceUrl);
+    expect(readFileSync(resolve(ROOT, "public/agent-instructions.md"), "utf-8")).toContain(marketplaceUrl);
+    const manifest = JSON.parse(readFileSync(resolve(ROOT, "public/.well-known/ai-agent.json"), "utf-8"));
+    expect(manifest.tools[0].vscode_extension.marketplace_url).toBe(marketplaceUrl);
   });
 });
 
