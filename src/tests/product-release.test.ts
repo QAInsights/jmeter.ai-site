@@ -60,6 +60,7 @@ describe("Feather Wand 4.x", () => {
     expect(feature("Feather Wand for VS Code").description).toContain("bootstrap JMeter 5.6.3");
     const faq = product.faqs?.find(({ question }) => question === "Is Feather Wand available for VS Code?");
     expect(faq?.answer).toContain("Visual Studio Marketplace");
+    expect(faq?.answer).toContain("Open VSX Registry");
     expect(faq?.answer).toContain("code --install-extension qainsights.feather-wand-jmeter");
     expect(faq?.answer).toContain("VS Code 1.96+ and Java 17+");
   });

@@ -131,16 +131,22 @@ describe("Agent-friendly 404 Edge handler", () => {
   it("renders helpful Markdown helpers", () => {
     expect(renderHomepageMarkdown()).toContain("Feather Wand");
     expect(renderHomepageMarkdown()).toContain("https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter");
+    expect(renderHomepageMarkdown()).toContain("https://open-vsx.org/extension/qainsights/feather-wand-jmeter");
     expect(renderNotFoundMarkdown("/missing")).toContain("# 404 Not Found");
   });
 
   it("ships the VS Code extension in machine-readable agent resources", () => {
     const marketplaceUrl = "https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter";
+    const openVsxUrl = "https://open-vsx.org/extension/qainsights/feather-wand-jmeter";
     expect(readFileSync(resolve(ROOT, "public/llms.txt"), "utf-8")).toContain(marketplaceUrl);
+    expect(readFileSync(resolve(ROOT, "public/llms.txt"), "utf-8")).toContain(openVsxUrl);
     expect(readFileSync(resolve(ROOT, "public/skill.md"), "utf-8")).toContain(marketplaceUrl);
+    expect(readFileSync(resolve(ROOT, "public/skill.md"), "utf-8")).toContain(openVsxUrl);
     expect(readFileSync(resolve(ROOT, "public/agent-instructions.md"), "utf-8")).toContain(marketplaceUrl);
+    expect(readFileSync(resolve(ROOT, "public/agent-instructions.md"), "utf-8")).toContain(openVsxUrl);
     const manifest = JSON.parse(readFileSync(resolve(ROOT, "public/.well-known/ai-agent.json"), "utf-8"));
     expect(manifest.tools[0].vscode_extension.marketplace_url).toBe(marketplaceUrl);
+    expect(manifest.tools[0].vscode_extension.open_vsx_url).toBe(openVsxUrl);
   });
 });
 

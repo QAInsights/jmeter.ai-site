@@ -47,16 +47,20 @@ import { featherWandFreeSummary } from "../data/feather-wand-install";
           class:list={["p-6 md:p-8 space-y-6", i > 0 && "hidden"]}
         >
           <p class="text-(--muted) text-sm">{method.description}</p>
-          {method.cta && (
-            <a
-              href={method.cta.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-install-cta={method.id}
-              class="inline-flex min-h-9 items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
-            >
-              {method.cta.label} <span aria-hidden="true" class="ml-1">↗</span>
-            </a>
+          {method.ctas && (
+            <div class="flex flex-wrap gap-2">
+              {method.ctas.map((cta) => (
+                <a
+                  href={cta.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-install-cta={cta.id}
+                  class="inline-flex min-h-9 items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
+                >
+                  {cta.label} <span aria-hidden="true" class="ml-1">↗</span>
+                </a>
+              ))}
+            </div>
           )}
           {method.blocks.map((block) => (
             <div class="space-y-2">

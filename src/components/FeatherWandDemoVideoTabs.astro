@@ -1,5 +1,5 @@
 ---
-import { featherWandVsCodeMarketplaceUrl } from "../data/feather-wand-install";
+import { featherWandVsCodeMarketplaceUrl, featherWandVsCodeOpenVsxUrl } from "../data/feather-wand-install";
 
 const demos = [
   {
@@ -72,15 +72,26 @@ const demos = [
           <p class="text-sm leading-relaxed text-(--muted)">
             <strong class="font-semibold text-(--ink)">Feather Wand: JMeter AI Agent</strong> brings Agent View, live plan review, recording, correlation, and headless smoke runs to .jmx files in VS Code.
           </p>
-          <a
-            href={featherWandVsCodeMarketplaceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-vscode-marketplace
-            class="inline-flex min-h-9 shrink-0 items-center justify-center rounded-md border border-(--rule) bg-(--page) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
-          >
-            Open Visual Studio Marketplace <span aria-hidden="true" class="ml-1">↗</span>
-          </a>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <a
+              href={featherWandVsCodeMarketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-vscode-marketplace
+              class="inline-flex min-h-9 items-center justify-center rounded-md border border-(--rule) bg-(--page) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
+            >
+              Open Visual Studio Marketplace <span aria-hidden="true" class="ml-1">↗</span>
+            </a>
+            <a
+              href={featherWandVsCodeOpenVsxUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-vscode-open-vsx
+              class="inline-flex min-h-9 items-center justify-center rounded-md border border-(--rule) bg-(--page) px-4 text-xs font-bold text-(--accent) transition hover:border-(--accent)"
+            >
+              Open VSX Registry <span aria-hidden="true" class="ml-1">↗</span>
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -126,6 +137,12 @@ const demos = [
   document.querySelectorAll<HTMLAnchorElement>("[data-vscode-marketplace]").forEach((link) => {
     link.addEventListener("click", () => {
       trackEvent("cta_click", { target: "vscode_demo_marketplace" });
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-vscode-open-vsx]").forEach((link) => {
+    link.addEventListener("click", () => {
+      trackEvent("cta_click", { target: "vscode_demo_open_vsx" });
     });
   });
 

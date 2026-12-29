@@ -373,7 +373,7 @@ with open-source editions on GitHub.
 
 CLI install example: `bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 
-Feather Wand for VS Code is available as **Feather Wand: JMeter AI Agent** in the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter. Install it with `code --install-extension qainsights.feather-wand-jmeter`. It opens .jmx files in a three-pane Agent View with chat, live plan review, AI fixing for broken JMX, native JSR223 editing, recording, correlation, headless smoke runs, and a loopback Streamable HTTP MCP server. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.
+Feather Wand for VS Code is available as **Feather Wand: JMeter AI Agent** in the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter. VS Code-compatible editors can install it from the Open VSX Registry: https://open-vsx.org/extension/qainsights/feather-wand-jmeter. Install it with `code --install-extension qainsights.feather-wand-jmeter`. It opens .jmx files in a three-pane Agent View with chat, live plan review, AI fixing for broken JMX, native JSR223 editing, recording, correlation, headless smoke runs, and a loopback Streamable HTTP MCP server. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.
 
 In Feather Wand 4.2.1, Workload Designer
 turns rate or user targets into workload shapes, thread/generator estimates, plan changes,

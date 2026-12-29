@@ -17,7 +17,9 @@ describe("Feather Wand demo video", () => {
     expect(component).toContain('case "ArrowLeft"');
     expect(component).toContain('case "ArrowRight"');
     expect(component).toContain("featherWandVsCodeMarketplaceUrl");
+    expect(component).toContain("featherWandVsCodeOpenVsxUrl");
     expect(component).toContain("Open Visual Studio Marketplace");
+    expect(component).toContain("Open VSX Registry");
 
     for (const [, path] of component.matchAll(/"(\/videos\/[^"]+)"/g)) {
       expect(statSync(resolve(root, `public${path}`)).size).toBeGreaterThan(1_000);

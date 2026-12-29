@@ -3,6 +3,7 @@ export const featherWandInstallUrl = `/quickstart/#${featherWandInstallAnchor}`;
 export const featherWandOneCommandWin = "irm https://jmeter.ai/install.ps1 | iex";
 export const featherWandOneCommandUnix = "curl -fsSL https://jmeter.ai/install.sh | sh";
 export const featherWandVsCodeMarketplaceUrl = "https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter";
+export const featherWandVsCodeOpenVsxUrl = "https://open-vsx.org/extension/qainsights/feather-wand-jmeter";
 export const featherWandVsCodeInstallCommand = "code --install-extension qainsights.feather-wand-jmeter";
 
 export const featherWandLatestVersion = "4.2.1";
