@@ -1,3 +1,4 @@
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
@@ -126,6 +127,21 @@ describe("Horizon web design", () => {
       expect(url.searchParams.get("v")).toBe("feather");
       expect(readFileSync(resolve(root, `public${url.pathname}`)).length).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps standard webmanifest icons transparent and maskable or touch icons opaque", async () => {
+    const cornerAlpha = async (path: string) => {
+      const image = await loadImage(resolve(root, `public/${path}`));
+      const canvas = createCanvas(image.width, image.height);
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, 1, 1).data[3];
+    };
+
+    await expect(cornerAlpha("icon-192.png")).resolves.toBe(0);
+    await expect(cornerAlpha("icon-512.png")).resolves.toBe(0);
+    await expect(cornerAlpha("icon-maskable-512.png")).resolves.toBe(255);
+    await expect(cornerAlpha("apple-touch-icon.png")).resolves.toBe(255);
   });
 
   it("leads the hero with the Feather Wand demo video instead of the decorative animation", () => {

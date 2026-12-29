@@ -82,6 +82,13 @@ async function writePng(mark, fileName, size, options) {
   return buffer;
 }
 
+async function writeTransparentPng(mark, fileName, size) {
+  const canvas = drawTransparentMark(mark, size);
+  const buffer = await canvas.encode('png');
+  fs.writeFileSync(path.join(outputDirectory, fileName), buffer);
+  return buffer;
+}
+
 function writeIco(buffers, sizes) {
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0);
@@ -140,8 +147,8 @@ async function main() {
 
   await Promise.all([
     writePng(mark, 'apple-touch-icon.png', 180),
-    writePng(mark, 'icon-192.png', 192),
-    writePng(mark, 'icon-512.png', 512),
+    writeTransparentPng(mark, 'icon-192.png', 192),
+    writeTransparentPng(mark, 'icon-512.png', 512),
     writePng(mark, 'icon-maskable-512.png', 512, { maskable: true }),
     writeSvgFavicon(mark)
   ]);
