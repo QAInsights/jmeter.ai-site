@@ -1042,7 +1042,7 @@ jmeter -g artifacts/results.jtl -o artifacts/html-report
     elements: ["JTL CSV", "jmeter.log", "HTML Report"],
     skillMd: `---
 name: jtl-triage-and-bottleneck-analysis
-description: Diagnose JTL CSV and jmeter.log files: connect vs latency vs elapsed time, error bursts, and generator saturation vs SUT bottlenecks.
+description: "Diagnose JTL CSV and jmeter.log files: connect vs latency vs elapsed time, error bursts, and generator saturation vs SUT bottlenecks."
 ---
 
 # JTL Triage & Bottleneck Analysis

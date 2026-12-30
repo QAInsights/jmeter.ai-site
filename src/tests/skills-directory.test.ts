@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -10,6 +11,9 @@ import {
   getSkillsByCategory,
   skills,
 } from "../data/skills";
+
+const require = createRequire(import.meta.url);
+const yaml = require("js-yaml") as { load: (input: string) => unknown };
 
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf-8");
@@ -44,20 +48,27 @@ describe("JMeter Skills Directory data", () => {
     expect(getSkillBySlug("http-rest-api-testing")?.category).toBe("Samplers");
   });
 
-  it("validates YAML frontmatter, limits, and read_skill_file guidance on every skill", () => {
+  it("validates YAML frontmatter with a YAML parser, limits, and read_skill_file guidance on every skill", () => {
     for (const skill of skills) {
       expect(skill.description.length).toBeGreaterThan(0);
       expect(skill.description.length).toBeLessThanOrEqual(SKILL_DESCRIPTION_MAX_CHARS);
       expect(skill.skillMd.length).toBeLessThanOrEqual(SKILL_MAX_CHARS);
       expect(skill.elements.length).toBeGreaterThan(0);
 
-      const match = skill.skillMd.match(
-        /^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n\n([\s\S]+)$/,
-      );
-      expect(match, `Invalid frontmatter in ${skill.slug}`).not.toBeNull();
-      expect(match![1]).toBe(skill.slug);
-      expect(match![2]).toBe(skill.description);
-      expect(match![3].trim().length).toBeGreaterThan(0);
+      const match = skill.skillMd.match(/^---\n([\s\S]*?)\n---\n\n([\s\S]+)$/);
+      expect(match, `Missing frontmatter fences in ${skill.slug}`).not.toBeNull();
+
+      let parsed: unknown;
+      expect(() => {
+        parsed = yaml.load(match![1]);
+      }, `Invalid YAML frontmatter in ${skill.slug}`).not.toThrow();
+
+      expect(parsed).toBeTypeOf("object");
+      expect(parsed).not.toBeNull();
+      const frontmatter = parsed as Record<string, unknown>;
+      expect(frontmatter.name).toBe(skill.slug);
+      expect(frontmatter.description).toBe(skill.description);
+      expect(match![2].trim().length).toBeGreaterThan(0);
 
       expect(skill.skillMd).not.toMatch(/read_skill_file[^\n]*skill=/);
       expect(skill.skillMd).not.toContain('skill="');

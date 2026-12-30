@@ -200,22 +200,46 @@ const webPageSchema = {
                   <strong class="text-(--ink)">Included in Feather Wand.</strong> Invoke directly in Agent Mode with <code class="font-mono text-(--accent)">@skill:{skill.slug}</code>.
                 </p>
                 <p class="text-(--muted)">
-                  To customize, copy the content and save it under a new skill name in <strong>Settings &gt; Skills (SKILL.md)</strong>.
+                  To customize, select the skill in <strong>Settings &gt; Skills (SKILL.md)</strong> and click <strong>Duplicate...</strong> to copy <code class="font-mono">SKILL.md</code> and its references under a new skill name.
                 </p>
               </div>
             ) : (
               <ol class="list-decimal pl-4 space-y-2.5 text-xs leading-relaxed text-(--text)">
                 <li>
-                  Click <strong>Copy SKILL.md</strong> and paste into <strong>Settings &gt; Skills (SKILL.md) &gt; New Skill</strong>.
-                </li>
-                <li>
-                  Or <strong>Download</strong> and place in <code class="font-mono text-(--accent)">~/.jmeter-ai/skills/{skill.slug}/SKILL.md</code>
-                  {skill.references.length > 0 && (
+                  {skill.references.length > 0 ? (
                     <>
-                      {" "}and save <code class="font-mono text-(--accent)">{skill.references[0].filename}</code> under <code class="font-mono text-(--accent)">references/</code>
+                      <strong>Download</strong> <code class="font-mono text-(--accent)">SKILL.md</code> and each companion tab (
+                      {skill.references.map((ref, idx) => (
+                        <>
+                          {idx > 0 && ", "}
+                          <code class="font-mono text-(--accent)">{ref.filename}</code>
+                        </>
+                      ))}
+                      ), then save them to <code class="font-mono text-(--accent)">~/.jmeter-ai/skills/{skill.slug}/SKILL.md</code> and <code class="font-mono text-(--accent)">references/</code> (or click <strong>Open folder</strong> in <strong>Settings &gt; Skills (SKILL.md)</strong>).
+                    </>
+                  ) : (
+                    <>
+                      <strong>Download SKILL.md</strong> and save it to <code class="font-mono text-(--accent)">~/.jmeter-ai/skills/{skill.slug}/SKILL.md</code> (or click <strong>Open folder</strong> in <strong>Settings &gt; Skills (SKILL.md)</strong>).
                     </>
                   )}
-                  .
+                </li>
+                <li>
+                  {skill.references.length > 0 ? (
+                    <>
+                      Or use <strong>Copy</strong> with <strong>Settings &gt; Skills (SKILL.md) &gt; New skill</strong>: set name <code class="font-mono text-(--accent)">{skill.slug}</code>, paste the description and Markdown instructions, then copy each companion tab (
+                      {skill.references.map((ref, idx) => (
+                        <>
+                          {idx > 0 && ", "}
+                          <code class="font-mono text-(--accent)">{ref.filename}</code>
+                        </>
+                      ))}
+                      ) and attach it via <strong>References &gt; Add...</strong> using the same filename.
+                    </>
+                  ) : (
+                    <>
+                      Or use <strong>Copy SKILL.md</strong> with <strong>Settings &gt; Skills (SKILL.md) &gt; New skill</strong>: set name <code class="font-mono text-(--accent)">{skill.slug}</code>, then paste the description and Markdown instructions.
+                    </>
+                  )}
                 </li>
                 <li>
                   Invoke in Agent Mode with <code class="font-mono text-(--accent)">@skill:{skill.slug}</code> or let Feather Wand load it automatically.
