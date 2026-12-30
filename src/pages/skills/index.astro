@@ -1,0 +1,399 @@
+---
+import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import { SKILL_CATEGORIES, skills } from "../../data/skills";
+import { siteConfig } from "../../data/products";
+
+const totalSkills = skills.length;
+const importableCount = skills.filter((s) => s.status === "importable").length;
+const builtinCount = skills.filter((s) => s.status === "builtin").length;
+
+const categoryCounts = new Map<string, number>();
+for (const cat of SKILL_CATEGORIES) {
+  categoryCounts.set(cat, skills.filter((s) => s.category === cat).length);
+}
+
+const copyMap: Record<string, string> = {};
+for (const skill of skills) {
+  copyMap[skill.slug] = skill.skillMd;
+}
+const safeCopyJson = JSON.stringify(copyMap).replace(/</g, "\\u003c");
+
+const title = "JMeter Skills Directory";
+const description =
+  "Reusable SKILL.md playbooks for Apache JMeter samplers, configs, correlation, and performance best practices. Copy or download into ~/.jmeter-ai/skills/.";
+
+const itemListSchema = {
+  "@type": "ItemList",
+  itemListElement: skills.map((skill, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: skill.title,
+    url: `${siteConfig.url}/skills/${skill.slug}/`,
+  })),
+};
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+    { "@type": "ListItem", position: 2, name: "Skills", item: `${siteConfig.url}/skills/` },
+  ],
+};
+---
+
+<JMeterLayout
+  title={title}
+  titleSuffix="JMeter.AI"
+  description={description}
+  jsonLdExtra={[itemListSchema, breadcrumbSchema]}
+>
+  <main class="px-4 sm:px-6 py-10 md:py-16 relative">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <a href="/" class="vf-focus inline-flex items-center gap-2 rounded px-1 py-0.5 text-xs text-(--muted) hover:text-(--accent) transition">
+        ← Home
+      </a>
+
+      <header class="max-w-3xl space-y-3 text-left">
+        <p class="text-xs font-semibold tracking-widest text-(--accent) uppercase">Agent Skills · Feather Wand</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-(--ink) tracking-tight">
+          JMeter Skills Directory
+        </h1>
+        <p class="text-sm sm:text-base text-(--muted) leading-relaxed">
+          Reusable <code class="font-mono text-xs sm:text-sm text-(--ink)">SKILL.md</code> playbooks for Apache JMeter samplers, configs, correlation, and performance best practices. Copy or download into <code class="font-mono text-xs sm:text-sm text-(--ink)">~/.jmeter-ai/skills/</code>.
+        </p>
+      </header>
+
+      <section class="space-y-3 border-y border-(--rule) py-4" aria-label="Search and filter skills">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="relative flex-1 min-w-0">
+            <svg
+              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-(--muted)"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+              id="skills-search"
+              type="search"
+              placeholder="Search skills, samplers, elements..."
+              aria-label="Search skills, samplers, and JMeter elements"
+              class="vf-focus w-full rounded-lg border border-(--rule) bg-(--page) pl-9 pr-3 py-2 text-sm text-(--ink) placeholder:text-(--muted)"
+            />
+          </div>
+
+          <div
+            class="flex items-center gap-1 rounded-lg border border-(--rule) bg-(--panel) p-1 shrink-0 overflow-x-auto"
+            role="group"
+            aria-label="Filter by skill availability"
+          >
+            <button
+              type="button"
+              data-status-filter="all"
+              aria-pressed="true"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap bg-(--accent) text-(--page)"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-status-filter="importable"
+              aria-pressed="false"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
+            >
+              Importable ({importableCount})
+            </button>
+            <button
+              type="button"
+              data-status-filter="builtin"
+              aria-pressed="false"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
+            >
+              Built-in ({builtinCount})
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <div
+            id="skills-category-filters"
+            class="flex items-center gap-2 overflow-x-auto pb-0.5 min-w-0"
+            role="tablist"
+            aria-label="Skill categories"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-category-filter="All"
+              class="cat-pill vf-focus shrink-0 rounded-full border border-(--accent) bg-(--accent) px-3 py-1 text-xs font-semibold text-(--page) cursor-pointer whitespace-nowrap"
+            >
+              All <span class="opacity-80">({totalSkills})</span>
+            </button>
+            {SKILL_CATEGORIES.map((category) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-category-filter={category}
+                class="cat-pill vf-focus shrink-0 rounded-full border border-(--rule) bg-(--panel) px-3 py-1 text-xs text-(--text) hover:border-(--accent) cursor-pointer whitespace-nowrap"
+              >
+                {category} <span class="opacity-80">({categoryCounts.get(category) ?? 0})</span>
+              </button>
+            ))}
+          </div>
+
+          <span id="skills-count" class="hidden md:inline-block shrink-0 font-mono text-xs tabular-nums text-(--muted)" aria-live="polite">
+            {totalSkills} skills
+          </span>
+        </div>
+
+        <p id="skills-count-mobile" class="md:hidden font-mono text-xs tabular-nums text-(--muted)" aria-live="polite">
+          {totalSkills} skills
+        </p>
+      </section>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {skills.map((skill) => {
+          const isBuiltIn = skill.status === "builtin";
+          const refLabel = skill.references.length > 0
+            ? `${skill.references.length} ref`
+            : "SKILL.md";
+          const searchText = [
+            skill.slug,
+            skill.title,
+            skill.category,
+            skill.description,
+            ...skill.elements,
+          ].join(" ").toLowerCase();
+
+          return (
+            <article
+              data-skill-card
+              data-slug={skill.slug}
+              data-category={skill.category}
+              data-status={skill.status}
+              data-search={searchText}
+              class="flex flex-col rounded-xl border border-(--rule) bg-(--page) overflow-hidden"
+            >
+              <div class="flex items-start justify-between gap-2 border-b border-(--rule) bg-(--panel) px-4 py-3">
+                <div class="min-w-0">
+                  <a
+                    href={`/skills/${skill.slug}/`}
+                    class="vf-focus block min-w-0 rounded font-mono text-xs font-semibold text-(--ink) hover:underline underline-offset-4 truncate"
+                  >
+                    {skill.slug}
+                  </a>
+                  <p class="mt-0.5 text-xs text-(--muted) truncate">
+                    {skill.category} · {refLabel}
+                  </p>
+                </div>
+                <span
+                  class:list={[
+                    "shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium",
+                    isBuiltIn
+                      ? "border-(--accent) bg-(--panel) text-(--accent)"
+                      : "border-(--rule) bg-(--page) text-(--muted)",
+                  ]}
+                >
+                  {isBuiltIn ? "Built-in" : "Importable"}
+                </span>
+              </div>
+
+              <div class="flex-1 p-4 space-y-3">
+                <h2 class="text-sm font-bold text-(--ink)">
+                  <a
+                    href={`/skills/${skill.slug}/`}
+                    class="vf-focus rounded hover:underline underline-offset-4"
+                  >
+                    {skill.title}
+                  </a>
+                </h2>
+                <p class="text-xs leading-relaxed text-(--text)">
+                  {skill.description}
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {skill.elements.slice(0, 3).map((element) => (
+                    <span class="rounded border border-(--rule) bg-(--page) px-1.5 py-0.5 text-xs text-(--muted)">
+                      {element}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 border-t border-(--rule) px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-copy-skill={skill.slug}
+                    aria-label={`Copy ${skill.slug} SKILL.md`}
+                    class="vf-focus inline-flex items-center gap-1 rounded-md border border-(--rule) bg-(--panel) px-2.5 py-1 text-xs font-medium text-(--ink) hover:border-(--accent) cursor-pointer"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+
+                  <a
+                    href={`/skills/${skill.slug}/SKILL.md`}
+                    download={`${skill.slug}-SKILL.md`}
+                    aria-label={`Download ${skill.slug} SKILL.md`}
+                    class="vf-focus inline-flex items-center gap-1 rounded-md border border-(--rule) bg-(--page) px-2.5 py-1 text-xs font-medium text-(--ink) hover:border-(--accent)"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" x2="12" y1="15" y2="3"></line>
+                    </svg>
+                    <span>Download</span>
+                  </a>
+                </div>
+
+                <a
+                  href={`/skills/${skill.slug}/`}
+                  class="vf-focus rounded px-1.5 py-1 text-xs font-semibold text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
+                >
+                  Inspect →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="skills-empty" class="hidden rounded-xl border border-(--rule) bg-(--panel) p-8 text-center space-y-3">
+        <p class="text-sm font-semibold text-(--ink)">No skills match your filters</p>
+        <p class="text-xs text-(--muted)">
+          Try searching for a JMeter element like <code class="font-mono">CSV</code>, <code class="font-mono">JSON</code>, <code class="font-mono">Groovy</code>, or <code class="font-mono">HTTP</code>.
+        </p>
+        <button
+          id="skills-reset"
+          type="button"
+          class="vf-focus rounded-lg border border-(--rule) bg-(--page) px-3 py-1.5 text-xs font-medium text-(--accent) hover:underline cursor-pointer"
+        >
+          Reset filters
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script type="application/json" id="skills-copy-data" set:html={safeCopyJson}></script>
+
+  <script>
+    import { copyText } from "../../utils/copyText";
+
+    const searchInput = document.getElementById("skills-search") as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-skill-card]"));
+    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-category-filter]"));
+    const statusButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-status-filter]"));
+    const countDesktop = document.getElementById("skills-count");
+    const countMobile = document.getElementById("skills-count-mobile");
+    const emptyState = document.getElementById("skills-empty");
+    const resetBtn = document.getElementById("skills-reset");
+    const copyDataEl = document.getElementById("skills-copy-data");
+
+    let copyMap: Record<string, string> = {};
+    if (copyDataEl?.textContent) {
+      try {
+        copyMap = JSON.parse(copyDataEl.textContent) as Record<string, string>;
+      } catch {
+        copyMap = {};
+      }
+    }
+
+    let activeCategory = "All";
+    let activeStatus = "all";
+
+    function updateFilterStyles() {
+      for (const btn of catButtons) {
+        const selected = btn.dataset.categoryFilter === activeCategory;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.classList.toggle("bg-(--accent)", selected);
+        btn.classList.toggle("border-(--accent)", selected);
+        btn.classList.toggle("text-(--page)", selected);
+        btn.classList.toggle("font-semibold", selected);
+        btn.classList.toggle("bg-(--panel)", !selected);
+        btn.classList.toggle("border-(--rule)", !selected);
+        btn.classList.toggle("text-(--text)", !selected);
+      }
+
+      for (const btn of statusButtons) {
+        const selected = btn.dataset.statusFilter === activeStatus;
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        btn.classList.toggle("bg-(--accent)", selected);
+        btn.classList.toggle("text-(--page)", selected);
+        btn.classList.toggle("text-(--text)", !selected);
+        btn.classList.toggle("hover:underline", !selected);
+      }
+    }
+
+    function applyFilters() {
+      const query = (searchInput?.value ?? "").trim().toLowerCase();
+      let visible = 0;
+
+      for (const card of cards) {
+        const cat = card.dataset.category ?? "";
+        const status = card.dataset.status ?? "";
+        const text = card.dataset.search ?? "";
+        const matchCategory = activeCategory === "All" || cat === activeCategory;
+        const matchStatus = activeStatus === "all" || status === activeStatus;
+        const matchQuery = query === "" || text.includes(query);
+        const show = matchCategory && matchStatus && matchQuery;
+        card.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      }
+
+      const label = visible === 1 ? "1 skill" : `${visible} skills`;
+      if (countDesktop) countDesktop.textContent = label;
+      if (countMobile) countMobile.textContent = label;
+      emptyState?.classList.toggle("hidden", visible > 0);
+    }
+
+    searchInput?.addEventListener("input", applyFilters);
+
+    for (const btn of catButtons) {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.categoryFilter ?? "All";
+        updateFilterStyles();
+        applyFilters();
+      });
+    }
+
+    for (const btn of statusButtons) {
+      btn.addEventListener("click", () => {
+        activeStatus = btn.dataset.statusFilter ?? "all";
+        updateFilterStyles();
+        applyFilters();
+      });
+    }
+
+    resetBtn?.addEventListener("click", () => {
+      activeCategory = "All";
+      activeStatus = "all";
+      if (searchInput) searchInput.value = "";
+      updateFilterStyles();
+      applyFilters();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-skill]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const slug = btn.dataset.copySkill ?? "";
+        const content = copyMap[slug] ?? "";
+        const label = btn.querySelector("span");
+        const ok = await copyText(content);
+        if (label) {
+          label.textContent = ok ? "Copied!" : "Failed";
+          setTimeout(() => {
+            label.textContent = "Copy";
+          }, 1500);
+        }
+      });
+    });
+  </script>
+</JMeterLayout>
