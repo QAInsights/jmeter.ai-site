@@ -112,6 +112,13 @@
       ]
     },
     {
+      "source": "/skills/(.*).md",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    },
+    {
       "source": "/install.sh",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300" },

@@ -1,0 +1,360 @@
+---
+import JMeterLayout from "../../layouts/JMeterLayout.astro";
+import { SKILL_MAX_CHARS, getSkillsByCategory, skills } from "../../data/skills";
+import type { SkillEntry } from "../../data/skills";
+import { siteConfig } from "../../data/products";
+
+export function getStaticPaths() {
+  return skills.map((skill) => ({
+    params: { slug: skill.slug },
+    props: { skill },
+  }));
+}
+
+interface Props {
+  skill: SkillEntry;
+}
+
+const { skill } = Astro.props;
+const isBuiltIn = skill.status === "builtin";
+const pageUrl = `${siteConfig.url}/skills/${skill.slug}/`;
+const title = `${skill.title} | JMeter Skills`;
+
+const siblings = getSkillsByCategory(skill.category).filter((s) => s.slug !== skill.slug);
+
+const files = [
+  {
+    id: "SKILL.md",
+    tabLabel: "SKILL.md",
+    shortLabel: "SKILL.md",
+    href: `/skills/${skill.slug}/SKILL.md`,
+    downloadName: `${skill.slug}-SKILL.md`,
+    content: skill.skillMd,
+  },
+  ...skill.references.map((ref) => ({
+    id: ref.path,
+    tabLabel: ref.path,
+    shortLabel: ref.filename,
+    href: `/skills/${skill.slug}/${ref.path}`,
+    downloadName: ref.filename,
+    content: ref.content,
+  })),
+];
+
+const totalChars = files.reduce((sum, f) => sum + f.content.length, 0);
+const filesBadge =
+  skill.references.length > 0
+    ? `SKILL.md + ${skill.references.length} reference${skill.references.length > 1 ? "s" : ""}`
+    : "SKILL.md only";
+
+const copyMap: Record<string, string> = {};
+for (const file of files) {
+  copyMap[file.id] = file.content;
+}
+const safeCopyJson = JSON.stringify(copyMap).replace(/</g, "\\u003c");
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+    { "@type": "ListItem", position: 2, name: "Skills", item: `${siteConfig.url}/skills/` },
+    { "@type": "ListItem", position: 3, name: skill.title, item: pageUrl },
+  ],
+};
+
+const webPageSchema = {
+  "@type": "WebPage",
+  "@id": pageUrl,
+  name: title,
+  description: skill.description,
+  url: pageUrl,
+  isPartOf: { "@id": `${siteConfig.url}/#website` },
+};
+---
+
+<JMeterLayout
+  title={title}
+  titleSuffix="JMeter.AI"
+  description={skill.description}
+  jsonLdExtra={[breadcrumbSchema, webPageSchema]}
+>
+  <main class="px-4 sm:px-6 py-10 md:py-16 relative">
+    <article class="max-w-7xl mx-auto space-y-8">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-(--muted)" aria-label="Breadcrumb">
+        <a href="/skills/" class="vf-focus inline-flex items-center gap-1 rounded px-1 py-0.5 font-medium text-(--accent) hover:underline">
+          ← All Skills
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>{skill.category}</span>
+        <span aria-hidden="true">/</span>
+        <span class="font-mono text-(--ink)">{skill.slug}</span>
+      </nav>
+
+      <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-(--rule) pb-6">
+        <div class="space-y-2.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class:list={[
+                "rounded-full border px-2.5 py-0.5 text-xs font-medium",
+                isBuiltIn
+                  ? "border-(--accent) bg-(--panel) text-(--accent)"
+                  : "border-(--rule) bg-(--page) text-(--muted)",
+              ]}
+            >
+              {isBuiltIn ? "Built-in" : "Importable"}
+            </span>
+            <span class="rounded-full border border-(--rule) bg-(--panel) px-2.5 py-0.5 text-xs text-(--text)">
+              {skill.category}
+            </span>
+            <span class="rounded-full border border-(--rule) px-2.5 py-0.5 text-xs text-(--muted)">
+              {filesBadge}
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-(--ink) tracking-tight">
+            {skill.title}
+          </h1>
+          <p class="font-mono text-xs text-(--accent)">{skill.slug}</p>
+          <p class="max-w-2xl text-sm leading-relaxed text-(--muted)">{skill.description}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="detail-copy-btn"
+            type="button"
+            data-active-file={files[0].id}
+            data-short-label={files[0].shortLabel}
+            class="vf-focus inline-flex items-center gap-1.5 rounded-lg bg-(--action) px-4 py-2 text-xs font-bold text-(--on-action) hover:bg-(--hover) cursor-pointer whitespace-nowrap"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span id="detail-copy-label">Copy SKILL.md</span>
+          </button>
+
+          <a
+            id="detail-download-link"
+            href={files[0].href}
+            download={files[0].downloadName}
+            class="vf-focus inline-flex items-center gap-1.5 rounded-lg border border-(--rule) bg-(--page) px-4 py-2 text-xs font-semibold text-(--ink) hover:border-(--accent) whitespace-nowrap"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span id="detail-download-label">Download SKILL.md</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 min-w-0 rounded-xl border border-(--rule) bg-(--page) overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--rule) bg-(--panel) px-3 pt-2">
+            <div class="flex items-center gap-1 overflow-x-auto min-w-0" role="tablist" aria-label="Skill files">
+              {files.map((file, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={index === 0 ? "true" : "false"}
+                  data-file-tab={file.id}
+                  data-short-label={file.shortLabel}
+                  data-href={file.href}
+                  data-download={file.downloadName}
+                  data-char-count={`${file.content.length.toLocaleString()} / ${SKILL_MAX_CHARS.toLocaleString()} chars`}
+                  class:list={[
+                    "skill-file-tab vf-focus shrink-0 border-b-2 px-3 py-2 font-mono text-xs cursor-pointer whitespace-nowrap rounded-t-md",
+                    index === 0
+                      ? "border-(--accent) bg-(--page) font-semibold text-(--ink)"
+                      : "border-transparent text-(--muted) hover:text-(--ink)",
+                  ]}
+                >
+                  {file.tabLabel}
+                </button>
+              ))}
+            </div>
+            <span id="detail-char-count" class="pb-2 pr-1 font-mono text-xs tabular-nums text-(--muted) shrink-0">
+              {files[0].content.length.toLocaleString()} / {SKILL_MAX_CHARS.toLocaleString()} chars
+            </span>
+          </div>
+
+          <div class="overflow-x-auto p-4 sm:p-5">
+            {files.map((file, index) => (
+              <pre
+                data-file-panel={file.id}
+                class:list={[
+                  "font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-(--text)",
+                  index > 0 && "hidden",
+                ]}
+              >{file.content}</pre>
+            ))}
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="rounded-xl border border-(--rule) bg-(--panel) p-5 space-y-3">
+            <h2 class="text-sm font-bold text-(--ink)">Use in Feather Wand</h2>
+            {isBuiltIn ? (
+              <div class="space-y-3 text-xs leading-relaxed text-(--text)">
+                <p class="rounded-lg border border-(--rule) bg-(--page) p-3">
+                  <strong class="text-(--ink)">Included in Feather Wand.</strong> Invoke directly in Agent Mode with <code class="font-mono text-(--accent)">@skill:{skill.slug}</code>.
+                </p>
+                <p class="text-(--muted)">
+                  To customize, copy the content and save it under a new skill name in <strong>Settings &gt; Skills (SKILL.md)</strong>.
+                </p>
+              </div>
+            ) : (
+              <ol class="list-decimal pl-4 space-y-2.5 text-xs leading-relaxed text-(--text)">
+                <li>
+                  Click <strong>Copy SKILL.md</strong> and paste into <strong>Settings &gt; Skills (SKILL.md) &gt; New Skill</strong>.
+                </li>
+                <li>
+                  Or <strong>Download</strong> and place in <code class="font-mono text-(--accent)">~/.jmeter-ai/skills/{skill.slug}/SKILL.md</code>
+                  {skill.references.length > 0 && (
+                    <>
+                      {" "}and save <code class="font-mono text-(--accent)">{skill.references[0].filename}</code> under <code class="font-mono text-(--accent)">references/</code>
+                    </>
+                  )}
+                  .
+                </li>
+                <li>
+                  Invoke in Agent Mode with <code class="font-mono text-(--accent)">@skill:{skill.slug}</code> or let Feather Wand load it automatically.
+                </li>
+              </ol>
+            )}
+          </div>
+
+          <div class="rounded-xl border border-(--rule) bg-(--panel) p-5 space-y-3">
+            <h2 class="text-sm font-bold text-(--ink)">Skill Metadata</h2>
+            <dl class="divide-y divide-(--rule) text-xs">
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">Category</dt>
+                <dd class="font-medium text-(--ink)">{skill.category}</dd>
+              </div>
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">Status</dt>
+                <dd class="font-medium text-(--ink)">{isBuiltIn ? "Built-in" : "Importable"}</dd>
+              </div>
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">JMeter Elements</dt>
+                <dd class="font-medium text-(--ink)">{skill.elements.join(", ")}</dd>
+              </div>
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">Files</dt>
+                <dd class="font-mono font-medium text-(--ink)">
+                  {files.map((f) => f.tabLabel).join(", ")}
+                </dd>
+              </div>
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">SKILL.md Size</dt>
+                <dd class="font-mono font-medium tabular-nums text-(--ink)">
+                  {skill.skillMd.length.toLocaleString()} / {SKILL_MAX_CHARS.toLocaleString()} chars
+                </dd>
+              </div>
+              <div class="flex flex-col gap-0.5 py-2.5">
+                <dt class="text-(--muted)">Total Bundle</dt>
+                <dd class="font-mono font-medium tabular-nums text-(--ink)">
+                  {totalChars.toLocaleString()} chars
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      {siblings.length > 0 && (
+        <nav class="border-t border-(--rule) pt-6 space-y-3" aria-label={`More skills in ${skill.category}`}>
+          <h2 class="text-sm tracking-widest text-(--muted) uppercase">More in {skill.category}</h2>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {siblings.map((sibling) => (
+              <a
+                href={`/skills/${sibling.slug}/`}
+                class="vf-focus rounded-xl border border-(--rule) bg-(--panel) p-4 group"
+              >
+                <span class="block font-mono text-xs font-semibold text-(--accent) group-hover:underline underline-offset-4">
+                  {sibling.slug}
+                </span>
+                <span class="mt-1 block text-sm font-semibold text-(--ink)">
+                  {sibling.title}
+                </span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </article>
+  </main>
+
+  <script type="application/json" id="skill-detail-copy-data" set:html={safeCopyJson}></script>
+
+  <script>
+    import { copyText } from "../../utils/copyText";
+
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-file-tab]"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-file-panel]"));
+    const copyBtn = document.getElementById("detail-copy-btn") as HTMLButtonElement | null;
+    const copyLabel = document.getElementById("detail-copy-label");
+    const downloadLink = document.getElementById("detail-download-link") as HTMLAnchorElement | null;
+    const downloadLabel = document.getElementById("detail-download-label");
+    const charCount = document.getElementById("detail-char-count");
+    const copyDataEl = document.getElementById("skill-detail-copy-data");
+
+    let copyMap: Record<string, string> = {};
+    if (copyDataEl?.textContent) {
+      try {
+        copyMap = JSON.parse(copyDataEl.textContent) as Record<string, string>;
+      } catch {
+        copyMap = {};
+      }
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.fileTab ?? "";
+        const shortLabel = tab.dataset.shortLabel ?? "SKILL.md";
+        const href = tab.dataset.href ?? "";
+        const downloadName = tab.dataset.download ?? shortLabel;
+        const chars = tab.dataset.charCount ?? "";
+
+        for (const t of tabs) {
+          const active = t === tab;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.classList.toggle("border-(--accent)", active);
+          t.classList.toggle("bg-(--page)", active);
+          t.classList.toggle("font-semibold", active);
+          t.classList.toggle("text-(--ink)", active);
+          t.classList.toggle("border-transparent", !active);
+          t.classList.toggle("text-(--muted)", !active);
+        }
+
+        for (const panel of panels) {
+          panel.classList.toggle("hidden", panel.dataset.filePanel !== targetId);
+        }
+
+        if (copyBtn) {
+          copyBtn.dataset.activeFile = targetId;
+          copyBtn.dataset.shortLabel = shortLabel;
+        }
+        if (copyLabel) copyLabel.textContent = `Copy ${shortLabel}`;
+        if (downloadLink) {
+          downloadLink.href = href;
+          downloadLink.download = downloadName;
+        }
+        if (downloadLabel) downloadLabel.textContent = `Download ${shortLabel}`;
+        if (charCount) charCount.textContent = chars;
+      });
+    }
+
+    copyBtn?.addEventListener("click", async () => {
+      const fileId = copyBtn.dataset.activeFile ?? "";
+      const shortLabel = copyBtn.dataset.shortLabel ?? "SKILL.md";
+      const ok = await copyText(copyMap[fileId] ?? "");
+      if (copyLabel) {
+        copyLabel.textContent = ok ? "Copied!" : "Failed";
+        setTimeout(() => {
+          copyLabel.textContent = `Copy ${copyBtn.dataset.shortLabel ?? shortLabel}`;
+        }, 1500);
+      }
+    });
+  </script>
+</JMeterLayout>
