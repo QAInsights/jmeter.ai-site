@@ -121,4 +121,12 @@ describe("JMeter Skills Directory pages and Trace compliance", () => {
     expect(astroConfig).toContain("item.url.includes('/skills/') && item.url.endsWith('.md')");
     expect(astroConfig).toContain("challenge|calculators|prompts|skills");
   });
+
+  it("avoids overflow-x-auto around vf-focus controls so ghost scrollbars do not appear", () => {
+    expect(read("src/pages/skills/index.astro")).not.toContain("overflow-x-auto");
+    const detail = read("src/pages/skills/[slug].astro");
+    const tablistMatch = detail.match(/<div[^>]*role="tablist"[^>]*>/);
+    expect(tablistMatch).not.toBeNull();
+    expect(tablistMatch![0]).not.toContain("overflow-x-auto");
+  });
 });
