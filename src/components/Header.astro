@@ -26,7 +26,7 @@ const navLinks = [
       />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-8 text-sm font-medium text-(--text)" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-8 text-sm xl:text-base font-medium text-(--text)" aria-label="Primary">
       {
         navLinks.map((link) => (
           <a
@@ -60,9 +60,9 @@ const navLinks = [
         <div
           id="header-testimonial-tooltip"
           role="tooltip"
-          class="pointer-events-none fixed inset-x-4 top-(--jmai-header-bottom,65px) md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:pt-2 md:w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:visible group-data-[open=true]:pointer-events-auto group-data-[dismissed=true]:!opacity-0 group-data-[dismissed=true]:!invisible group-data-[dismissed=true]:!pointer-events-none"
+          class="pointer-events-none fixed inset-x-4 top-(--jmai-header-bottom,65px) md:absolute md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:top-full z-50 md:pt-2 md:w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-data-[open=true]:opacity-100 group-data-[open=true]:visible group-data-[open=true]:pointer-events-auto group-data-[dismissed=true]:!opacity-0 group-data-[dismissed=true]:!invisible group-data-[dismissed=true]:!pointer-events-none"
         >
-          <div class="rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-xs font-normal leading-snug text-(--ink) shadow-lg">
+          <div class="rounded-lg border border-(--rule) bg-(--panel) px-3 py-2 text-left text-sm font-normal leading-snug text-(--ink) shadow-lg">
             <p class="font-semibold text-(--ink)">Share a testimonial</p>
             <p class="mt-0.5 text-(--text)">Submit a testimonial to enter a raffle for a free 1-year JetBrains license.</p>
             <a
@@ -116,7 +116,7 @@ const navLinks = [
           href="/feather-wand-free/"
           data-fw-header-install
           data-location="header"
-          class="inline-flex items-center justify-center min-h-8 px-2 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-(--action) text-(--on-action) hover:bg-(--hover) transition whitespace-nowrap" style="background:var(--action);color:var(--on-action)"
+          class="inline-flex items-center justify-center min-h-8 px-2.5 sm:px-3.5 py-1.5 text-sm font-bold rounded-lg bg-(--action) text-(--on-action) hover:bg-(--hover) transition whitespace-nowrap" style="background:var(--action);color:var(--on-action)"
         >Install Free</a>
       )}
 

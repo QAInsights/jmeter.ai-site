@@ -65,16 +65,16 @@ const { product } = Astro.props;
     <div class="flex-1 border border-jm-border rounded-lg p-5 text-center bg-jm-surface">
       <h4 class="text-base font-bold text-jm-text mb-1">Open Source</h4>
       <div class="text-2xl font-bold font-mono mb-2" style={`color: ${product.color}`}>Free</div>
-      <p class="text-[11px] text-jm-text-muted mb-4">Community edition. MIT License.</p>
+      <p class="text-xs text-jm-text-muted mb-4">Community edition. MIT License.</p>
       <a href={product.github} target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 rounded-lg text-xs font-medium border transition-colors hover:bg-jm-surface-alt" style={`border-color: ${product.color}40; color: ${product.color};`}>
         Get Started
       </a>
     </div>
     <div class="flex-1 border rounded-lg p-5 text-center bg-jm-surface relative overflow-hidden" style={`border-color: ${product.color}40;`}>
-      <div class="absolute top-0 right-0 px-2 py-0.5 text-[9px] font-bold rounded-bl-lg bg-jm-amber text-jm-bg">COMING SOON</div>
+      <div class="absolute top-0 right-0 px-2 py-0.5 text-xs font-bold rounded-bl-lg bg-jm-amber text-jm-bg">COMING SOON</div>
       <h4 class="text-base font-bold text-jm-text mb-1">Pro</h4>
       <div class="text-2xl font-bold font-mono text-jm-amber mb-2">$$$</div>
-      <p class="text-[11px] text-jm-text-muted mb-4">Extended features. Priority support.</p>
+      <p class="text-xs text-jm-text-muted mb-4">Extended features. Priority support.</p>
       <a href={product.github} target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 rounded-lg text-xs font-medium bg-jm-amber/10 text-jm-amber border border-jm-amber/30 hover:bg-jm-amber/20 transition">
         Follow on GitHub for updates
       </a>

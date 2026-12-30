@@ -50,13 +50,13 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
           <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Install in one command (fastest)</h2>
           <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Windows · macOS · Linux</span>
         </div>
-        <p class="text-sm text-(--muted)">
+        <p class="text-base text-(--muted)">
           Automatically detects <code class="text-(--text)">JMETER_HOME</code>, verifies Java 17+ (and prints copy-paste install steps if Java is older), checks the JAR SHA-256 digest, and removes older <code class="text-(--text)">jmeter-agent-*.jar</code> releases in <code class="text-(--text)">lib/ext/</code>.
         </p>
         <div class="space-y-3">
           <div class="space-y-1.5">
             <div class="text-xs text-(--accent) font-semibold uppercase tracking-wider">Windows PowerShell</div>
-            <div class="rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
+            <div class="rounded-xl p-4 text-sm text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
               <pre class="whitespace-pre-wrap break-all leading-relaxed font-mono">{featherWandOneCommandWin}</pre>
               <button
                 type="button"
@@ -70,7 +70,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
           </div>
           <div class="space-y-1.5">
             <div class="text-xs text-(--muted) uppercase tracking-wider">macOS / Linux</div>
-            <div class="rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
+            <div class="rounded-xl p-4 text-sm text-(--text) border border-(--rule) flex items-start justify-between gap-4" style="background:var(--page)">
               <pre class="whitespace-pre-wrap break-all leading-relaxed font-mono">{featherWandOneCommandUnix}</pre>
               <button
                 type="button"
@@ -87,16 +87,16 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
 
       <section id={featherWandInstallAnchor} class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">{featherWandInstallHowTo.name}</h2>
-        <p class="text-sm text-(--muted)">
+        <p class="text-base text-(--muted)">
           You’ll need <a class="text-(--accent) underline" href="https://jmeter.apache.org/download_jmeter.cgi">Apache JMeter 5.6.3+</a> on Java 17+.
           If Plugins Manager is missing from the Options menu, <a class="text-(--accent) underline" href="https://jmeter-plugins.org/install/Install/">install Plugins Manager</a> and restart JMeter.
         </p>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--text)">
+        <ol class="space-y-2 list-decimal pl-5 text-base text-(--text)">
           {featherWandInstallSteps.map((step) => (
             <li><strong class="text-(--ink)">{step.name}:</strong> {step.text}</li>
           ))}
         </ol>
-        <p class="text-sm text-(--muted)">{featherWandFreeDetails}</p>
+        <p class="text-base text-(--muted)">{featherWandFreeDetails}</p>
       </section>
 
       <section id="vscode" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
@@ -104,7 +104,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
           <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Use Feather Wand in VS Code</h2>
           <span class="text-xs font-semibold uppercase tracking-wider text-(--accent)">Visual Studio Marketplace · Open VSX</span>
         </div>
-        <p class="text-sm text-(--muted)">
+        <p class="text-base text-(--muted)">
           Feather Wand: JMeter AI Agent opens .jmx files in a three-pane Agent View with chat, live plan review, JMX fixing, recording, correlation, and headless smoke runs. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one. VS Code-compatible editors can install the same verified extension from the Open VSX Registry.
         </p>
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -126,7 +126,7 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
               Open VSX Registry <span aria-hidden="true" class="ml-1">↗</span>
             </a>
           </div>
-          <div class="flex min-w-0 flex-1 flex-col items-start gap-3 rounded-xl border border-(--rule) p-3 text-xs text-(--text) sm:flex-row sm:justify-between" style="background:var(--page)">
+          <div class="flex min-w-0 flex-1 flex-col items-start gap-3 rounded-xl border border-(--rule) p-3 text-sm text-(--text) sm:flex-row sm:justify-between" style="background:var(--page)">
             <code class="min-w-0 w-full flex-1 wrap-anywhere pt-1 font-mono">{featherWandVsCodeInstallCommand}</code>
             <button
               type="button"
@@ -142,18 +142,18 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
 
       <section id="upgrade" class="bg-(--panel) border border-(--rule) rounded-2xl p-6 md:p-8 space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Upgrade to Feather Wand v{featherWandLatestVersion}</h2>
-        <p class="text-sm text-(--muted) leading-relaxed">
+        <p class="text-base text-(--muted) leading-relaxed">
           Upgrading from an earlier release unlocks the <strong class="text-(--text)">10-turn Guided First Run</strong>,{" "}
           <strong class="text-(--text)">Agent Plan Review</strong> before edits apply, <strong class="text-(--text)">Smoke Run Cards</strong>, the{" "}
           <strong class="text-(--text)">Sessions sidebar</strong>, the built-in live-GUI <strong class="text-(--text)">MCP server</strong>, and{" "}
           <strong class="text-(--text)">25 free chat messages/month</strong>.
         </p>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--text)">
+        <ol class="space-y-2 list-decimal pl-5 text-base text-(--text)">
           <li>
             <strong class="text-(--ink)">Via JMeter Plugins Manager:</strong> Open <strong class="text-(--ink)">Options → Plugins Manager → Upgrades</strong>, select <strong class="text-(--ink)">Feather Wand: JMeter AI Agent</strong>, then click <strong class="text-(--ink)">Apply Changes and Restart JMeter</strong>. If v{featherWandLatestVersion} is not listed yet, use the one-command installer below; the catalog can lag GitHub Releases.
           </li>
           <li>
-            <strong class="text-(--ink)">Via one-command installer:</strong> Re-run the Windows PowerShell or macOS/Linux command in <a class="text-(--accent) underline" href="#one-command">Install in one command</a> above — it automatically removes older <code class="text-(--accent)">jmeter-agent-*.jar</code> files and installs v{featherWandLatestVersion}.
+            <strong class="text-(--ink)">Via one-command installer:</strong> Re-run the Windows PowerShell or macOS/Linux command in <a class="text-(--accent) underline" href="#one-command">Install in one command</a> above - it automatically removes older <code class="text-(--accent)">jmeter-agent-*.jar</code> files and installs v{featherWandLatestVersion}.
           </li>
         </ol>
       </section>
@@ -162,19 +162,19 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Your first prompt in Feather Wand Free</h2>
         <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-4">
-            <blockquote class="text-(--accent) text-sm max-w-xl">{firstPrompt}</blockquote>
-            <button type="button" data-qs-copy={firstPrompt} data-copy-method="first_prompt" class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--accent) text-xs transition">Copy prompt</button>
+            <blockquote class="text-(--accent) text-base max-w-xl">{firstPrompt}</blockquote>
+            <button type="button" data-qs-copy={firstPrompt} data-copy-method="first_prompt" class="shrink-0 px-3 py-1 rounded bg-(--panel) hover:bg-(--rule) text-(--accent) text-sm transition">Copy prompt</button>
           </div>
-          <p class="text-sm text-(--muted)">Monthly Free chat explains the steps without changing your test plan; the separate Guided First Run Agent Mode allowance builds and runs a starter plan. Don’t include secrets in prompts.</p>
+          <p class="text-base text-(--muted)">Monthly Free chat explains the steps without changing your test plan; the separate Guided First Run Agent Mode allowance builds and runs a starter plan. Don’t include secrets in prompts.</p>
         </div>
       </section>
 
       <section id="chatgpt" class="space-y-4 scroll-mt-24">
         <h2 class="text-2xl font-bold text-(--ink) tracking-tight">Use ChatGPT with JMeter (optional)</h2>
-        <p class="text-sm text-(--muted) leading-relaxed">
+        <p class="text-base text-(--muted) leading-relaxed">
           Feather Wand can use your ChatGPT account via the local Codex CLI. This is separate from the OpenAI API provider and from Feather Wand Free. Check that your ChatGPT plan permits this use.
         </p>
-        <ol class="space-y-2 list-decimal pl-5 text-sm text-(--muted)">
+        <ol class="space-y-2 list-decimal pl-5 text-base text-(--muted)">
           <li>Install the <a class="text-(--accent) underline" href="https://github.com/openai/codex">Codex CLI</a>.</li>
           <li>Set <code class="text-(--accent)">jmeter.ai.codex.enabled=true</code> in JMeter’s <code>bin/user.properties</code> and restart JMeter.</li>
           <li>Open Feather Wand’s model picker. Under <strong class="text-(--text)">ChatGPT / Codex</strong>, choose <strong class="text-(--text)">Sign in with ChatGPT</strong>, complete sign-in, then select a Codex model.</li>
@@ -188,12 +188,12 @@ const firstPrompt = "Explain how to set up a JMeter Thread Group for 50 virtual 
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-6 space-y-4">
               <div>
                 <h3 class="text-lg font-bold text-(--ink)">{method.label}</h3>
-                <p class="text-sm text-(--muted)">{method.description}</p>
+                <p class="text-base text-(--muted)">{method.description}</p>
               </div>
               {method.blocks.map((block) => (
                 <div class="space-y-1.5">
                   <div class="text-xs text-(--muted) uppercase tracking-wider">{block.title}</div>
-                  <div class="bg-(--panel) rounded-xl p-4 text-xs text-(--text) border border-(--rule) flex items-start justify-between gap-4">
+                  <div class="bg-(--panel) rounded-xl p-4 text-sm text-(--text) border border-(--rule) flex items-start justify-between gap-4">
                     <pre class="whitespace-pre-wrap break-all leading-relaxed">{block.code}</pre>
                     <button
                       type="button"

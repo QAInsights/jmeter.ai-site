@@ -59,7 +59,7 @@ for (const d of challengeDays) {
         </div>
         <button
           id="challenge-reset"
-          class="text-[10px] text-jm-text-muted hover:text-jm-text transition-colors underline"
+          class="text-xs text-jm-text-muted hover:text-jm-text transition-colors underline"
           style="font-family: var(--font-mono);"
         >
           reset
@@ -73,7 +73,7 @@ for (const d of challengeDays) {
         style="width: 0%; background: linear-gradient(to right, #a78bfa, #7c3aed);"
       />
     </div>
-    <p id="challenge-milestone" class="mt-2 text-[10px] text-jm-text-muted" style="font-family: var(--font-mono);">
+    <p id="challenge-milestone" class="mt-2 text-xs text-jm-text-muted" style="font-family: var(--font-mono);">
       &nbsp;
     </p>
   </div>
@@ -95,14 +95,14 @@ for (const d of challengeDays) {
                 <div class="text-sm font-bold text-jm-text" style="font-family: var(--font-sans);">
                   {phase.label}
                 </div>
-                <div class="text-[10px] text-jm-text-muted" style="font-family: var(--font-mono);">
+                <div class="text-xs text-jm-text-muted" style="font-family: var(--font-mono);">
                   {phase.range}
                 </div>
               </div>
             </div>
             <div class="flex items-center gap-2">
               <span
-                class="phase-badge text-[10px] px-2 py-0.5 rounded-full border"
+                class="phase-badge text-xs px-2 py-0.5 rounded-full border"
                 style="font-family: var(--font-mono); color: #a78bfa; border-color: #a78bfa30; background: #a78bfa10;"
               >
                 <span class="phase-done-count">0</span>/{days.length}
@@ -148,13 +148,13 @@ for (const d of challengeDays) {
                         <h4 class="text-sm font-bold text-jm-text">
                           <span class="mr-1">{day.emoji}</span>{day.title}
                         </h4>
-                        <p class="text-[10px] text-jm-text-muted mt-0.5" style="font-family: var(--font-mono);">
+                        <p class="text-xs text-jm-text-muted mt-0.5" style="font-family: var(--font-mono);">
                           Day {day.day}  -  {phase.label}
                         </p>
                       </div>
                     </div>
                     <button
-                      class="day-toggle shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all duration-200 border"
+                      class="day-toggle shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 border"
                       style="font-family: var(--font-mono); border-color: #a78bfa40; color: #a78bfa; background: transparent;"
                       data-day-toggle={day.day}
                     >
@@ -171,7 +171,7 @@ for (const d of challengeDays) {
 
                   {/* Scenario */}
                   <div class="mb-3 p-3 rounded-lg bg-jm-bg/60 border border-jm-border/50">
-                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
+                    <p class="text-xs uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                       Scenario
                     </p>
                     <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
@@ -181,13 +181,13 @@ for (const d of challengeDays) {
 
                   {/* Metrics */}
                   <div class="mb-3">
-                    <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1.5" style="font-family: var(--font-mono);">
+                    <p class="text-xs uppercase tracking-wider text-jm-text-muted mb-1.5" style="font-family: var(--font-mono);">
                       Metrics to watch
                     </p>
                     <div class="flex flex-wrap gap-1.5">
                       {day.metrics.map((m) => (
                         <span
-                          class="inline-block px-2 py-0.5 rounded text-[10px] text-jm-text-dim border border-jm-border"
+                          class="inline-block px-2 py-0.5 rounded text-xs text-jm-text-dim border border-jm-border"
                           style="font-family: var(--font-mono);"
                         >
                           {m}
@@ -207,7 +207,7 @@ for (const d of challengeDays) {
                   {/* Reflection + Deliverable */}
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                     <div class="p-3 rounded-lg bg-jm-bg/40 border border-jm-border/40">
-                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
+                      <p class="text-xs uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                         📝 Reflection
                       </p>
                       <p class="text-xs text-jm-text-dim italic leading-relaxed" style="font-family: var(--font-mono);">
@@ -215,7 +215,7 @@ for (const d of challengeDays) {
                       </p>
                     </div>
                     <div class="p-3 rounded-lg bg-jm-bg/40 border border-jm-border/40">
-                      <p class="text-[10px] uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
+                      <p class="text-xs uppercase tracking-wider text-jm-text-muted mb-1" style="font-family: var(--font-mono);">
                         📦 Deliverable
                       </p>
                       <p class="text-xs text-jm-text-dim leading-relaxed" style="font-family: var(--font-mono);">
@@ -231,7 +231,7 @@ for (const d of challengeDays) {
                       style="font-family: var(--font-mono); border-color: #a78bfa20; background: #a78bfa08; color: #a78bfa;"
                       data-solution-toggle={day.day}
                     >
-                      <span class="text-[10px] font-semibold tracking-wider uppercase">Show solution</span>
+                      <span class="text-xs font-semibold tracking-wider uppercase">Show solution</span>
                       <svg
                         class="solution-chevron w-3.5 h-3.5 transition-transform duration-200"
                         viewBox="0 0 24 24"
@@ -245,7 +245,7 @@ for (const d of challengeDays) {
                       </svg>
                     </button>
                     <div class="solution-body hidden mt-2 p-3 rounded-lg border" style="border-color: #a78bfa20; background: #a78bfa06;">
-                      <p class="text-[10px] uppercase tracking-wider mb-2" style="font-family: var(--font-mono); color: #a78bfa;">
+                      <p class="text-xs uppercase tracking-wider mb-2" style="font-family: var(--font-mono); color: #a78bfa;">
                         One way to approach it
                       </p>
                       <p class="text-xs leading-relaxed" style="font-family: var(--font-mono); color: var(--color-jm-text-dim, #9ca3af);">

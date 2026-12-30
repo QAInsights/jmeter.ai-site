@@ -39,7 +39,7 @@ const categoryIcons: Record<string, string> = {
     aria-label="Prompt categories"
   >
     <div class="px-3 py-3 border-b border-(--rule)">
-      <p class="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">
+      <p class="text-xs uppercase tracking-widest text-(--muted) font-semibold">
         Categories
       </p>
     </div>
@@ -61,7 +61,7 @@ const categoryIcons: Record<string, string> = {
           set:html={categoryIcons[cat.icon] ?? ""}
         />
         <span class="leading-tight">{cat.label}</span>
-        <span class="ml-auto text-[10px] text-(--muted) shrink-0">{cat.prompts.length}</span>
+        <span class="ml-auto text-xs text-(--muted) shrink-0">{cat.prompts.length}</span>
       </button>
     ))}
   </div>
@@ -108,7 +108,7 @@ const categoryIcons: Record<string, string> = {
             >
               <div class="min-w-0">
                 <h4 class="text-sm font-semibold text-(--ink) group-hover:text-(--accent) transition-colors">{prompt.title}</h4>
-                <p class="mt-1 text-[10px] uppercase tracking-wider text-(--muted)">Open full prompt</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-(--muted)">Open full prompt</p>
               </div>
               <span class="shrink-0 text-xs text-(--muted) group-hover:text-(--accent) transition-colors" aria-hidden="true">→</span>
             </a>

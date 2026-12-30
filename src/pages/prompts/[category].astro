@@ -59,14 +59,14 @@ const collectionSchema = {
 <JMeterLayout title={title} titleSuffix={isJMeterScripts ? "JMeter.AI" : undefined} description={description} jsonLdExtra={[breadcrumbSchema, collectionSchema]}>
   <main class="px-6 py-12 md:py-16 relative">
     <article class="max-w-4xl mx-auto space-y-10">
-      <a href="/prompts/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
+      <a href="/prompts/" class="inline-flex items-center gap-2 text-sm text-(--muted) hover:text-(--accent) transition">
         ← All Prompt Categories
       </a>
 
       <header class="space-y-3">
         <p class="text-xs tracking-widest text-(--accent) uppercase">📚 LLM HUB · {category.prompts.length} PROMPTS</p>
         <h1 class="text-3xl md:text-4xl font-extrabold text-(--ink) tracking-tight">{category.label}</h1>
-        <p class="text-(--muted) leading-relaxed">{description}</p>
+        <p class="text-base text-(--muted) leading-relaxed">{description}</p>
       </header>
 
       <FeatherWandCallout
@@ -82,13 +82,13 @@ const collectionSchema = {
         {category.prompts.map((prompt) => (
           <section class="bg-(--panel) border border-(--rule) rounded-xl overflow-hidden">
             <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-(--rule)">
-              <h2 class="text-sm font-semibold text-(--ink)">{prompt.title}</h2>
+              <h2 class="text-base font-semibold text-(--ink)">{prompt.title}</h2>
               <button
-                class="copy-prompt shrink-0 text-[10px] px-2.5 py-1 rounded border border-(--rule) text-(--accent) hover:bg-(--rule) transition"
+                class="copy-prompt shrink-0 text-xs px-2.5 py-1 rounded border border-(--rule) text-(--accent) hover:bg-(--rule) transition"
                 data-prompt-id={prompt.id}
               >Copy</button>
             </div>
-            <pre id={`prompt-${prompt.id}`} class="px-5 py-4 text-xs text-(--text) leading-relaxed whitespace-pre-wrap overflow-x-auto">{prompt.body}</pre>
+            <pre id={`prompt-${prompt.id}`} class="px-5 py-4 text-sm text-(--text) leading-relaxed whitespace-pre-wrap overflow-x-auto">{prompt.body}</pre>
           </section>
         ))}
       </div>
