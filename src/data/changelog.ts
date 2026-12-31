@@ -19,13 +19,46 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.3.0",
+    date: "December 31, 2026",
+    major: "4.x",
+    url: release("v4.3.0"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.2.2...v4.3.0",
+    summary: "Feather Wand 4.3.0 adds Super Key for all of JMeter, 27 free color themes, a new Settings window, and read-only chat switching during a run.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Super Key: press Ctrl+K (Cmd+K on macOS) anywhere in JMeter to add elements, run menu actions, jump around the test plan, run Git commands, or start a Feather Wand workflow.",
+          "Time saved: Super Key estimates the time it saves against using the mouse, with a breakdown by category. The figures stay on your machine.",
+          "Color themes: 27 JMeter Studio themes, including the nine that used to be Pro, are free under Enhanced UI > Appearance. Light and dark mode each remember their own theme.",
+          "Settings gear: with Enhanced UI on, open Settings in one click from the JMeter header.",
+          "Chat switching during a run: read another chat while the agent or a request is still working, then return to the running chat.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Settings: a wider window groups preferences into Interface, Chat, Agent, Spend limits, and Privacy, with search across all of them.",
+          "Theme readability: text, selections, buttons, checkboxes, and code editors keep enough contrast in every theme.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Agent Mode deletes: deleting several elements in one plan review removes the right ones, even when earlier deletes shift their positions.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.2.2",
     date: "December 30, 2026",
     major: "4.x",
     url: release("v4.2.2"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.2.1...v4.2.2",
     summary: "Feather Wand 4.2.2 adds Agent Skills, AGENTS.md custom instructions, read-only variable dependency inspection, and a smoother guided first-run demo.",
-    featured: true,
     sections: [
       {
         title: "Added",

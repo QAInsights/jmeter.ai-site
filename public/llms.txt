@@ -57,7 +57,9 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   native JSR223 editing, manual proxy or AI browser recording, correlation, headless smoke runs,
   and a loopback Streamable HTTP MCP server. Requires VS Code 1.96+ and Java 17+; it can use an
   existing Apache JMeter 5.6.3+ runtime or bootstrap one.
-  Latest release: v4.2.2 (December 30, 2026) adds Agent Skills, AGENTS.md custom instructions,
+  Latest release: v4.3.0 (December 31, 2026) adds Super Key (Ctrl+K or Cmd+K) for all of JMeter,
+  27 free color themes from JMeter Studio, a new Settings window, and read-only chat switching
+  during a run. v4.2.2 added Agent Skills, AGENTS.md custom instructions,
   read-only variable dependency inspection, and a smoother guided first-run demo. v4.2.1 polished
   Enhanced UI with a smarter Last run table, Mac appearance fixes, accent-aware icons, and stronger
   auto-correlation. v4.2.0 added Chaos Test
@@ -87,7 +89,7 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   asks the selected AI model for likely causes. Requires jmeter.ai.chaos.enabled=true, namespaces
   listed in jmeter.ai.chaos.namespaces, kubectl, and Chaos Mesh in a test cluster.
   Enhanced UI (4.2.0, off by default) gives JMeter light and dark modes, fonts, zoom, tree search,
-  and a Last run table.
+  and a Last run table. 4.3.0 adds 27 color themes, including the former JMeter Studio Pro themes.
   Workload Designer (shipped in 4.0) accepts sample/message rates, iteration rates, or concurrent
   users; previews load, endurance, step, spike, stress, and custom shapes; estimates threads and
   generator needs; applies the workload; and copies local or distributed JMeter commands for Bash,

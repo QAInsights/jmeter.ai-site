@@ -211,8 +211,13 @@ export const products: Product[] = [
       },
       {
         title: "Enhanced UI",
-        description: "Give JMeter itself light and dark modes, an accent color, bundled fonts, zoom, tree search, a ramp-up preview, and a Last run table. Turn it on from the wand icon in the menu bar without a restart. Off by default, and it does not change your test plans.",
+        description: "Give JMeter itself light and dark modes, 27 free color themes, an accent color, bundled fonts, zoom, tree search, a ramp-up preview, and a Last run table. Turn it on from the wand icon in the menu bar without a restart. Off by default, and it does not change your test plans.",
         icon: "🎨",
+      },
+      {
+        title: "Super Key",
+        description: "Press Ctrl+K (Cmd+K on macOS) anywhere in JMeter to add elements, run menu actions, jump around the test plan, run Git commands, or start a Feather Wand workflow. Built in since 4.3.0 and on by default.",
+        icon: "⌨️",
       },
       {
         title: "Headless daemon for IDEs",
