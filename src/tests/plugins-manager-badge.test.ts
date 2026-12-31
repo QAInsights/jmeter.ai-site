@@ -21,7 +21,7 @@ describe("Plugins Manager badge", () => {
     const badge = read("src/components/PluginsManagerBadge.astro");
     expect(badge.match(/width="280"/g)).toHaveLength(2);
     expect(badge.match(/height="56"/g)).toHaveLength(2);
-    expect(badge).toContain("width: min(100%, 14rem);");
+    expect(badge).toContain("width: min(100%, 11rem);");
     expect(badge).toContain("border-radius: 0.75rem;");
     expect(badge).toContain("height: auto;");
     expect(badge).toContain(':global(:root[data-theme="dark"]) .plugins-manager-badge .plugins-manager-badge-light');
