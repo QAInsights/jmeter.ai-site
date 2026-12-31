@@ -1,0 +1,63 @@
+---
+const badgeHref = "https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage";
+const badgeBase = "https://jmeter-plugins.org/img/badges";
+---
+
+<a
+  href={badgeHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-cta="plugins-manager-badge"
+  class="plugins-manager-badge"
+>
+  <span class="sr-only">Download Feather Wand from JMeter Plugins Manager</span>
+  <img
+    class="plugins-manager-badge-light"
+    src={`${badgeBase}/jmeter-plugins-manager-store-light.svg`}
+    alt=""
+    aria-hidden="true"
+    width="280"
+    height="56"
+  />
+  <img
+    class="plugins-manager-badge-dark"
+    src={`${badgeBase}/jmeter-plugins-manager-store-dark.svg`}
+    alt=""
+    aria-hidden="true"
+    width="280"
+    height="56"
+  />
+</a>
+
+<style>
+  .plugins-manager-badge {
+    display: inline-flex;
+    width: min(100%, 13.75rem);
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 0.75rem;
+  }
+
+  .plugins-manager-badge:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .plugins-manager-badge img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .plugins-manager-badge .plugins-manager-badge-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .plugins-manager-badge .plugins-manager-badge-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .plugins-manager-badge .plugins-manager-badge-dark {
+    display: block;
+  }
+</style>
