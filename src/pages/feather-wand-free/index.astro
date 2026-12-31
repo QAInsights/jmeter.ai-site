@@ -102,7 +102,7 @@ const jsonLdExtra = [
 >
   <main class="px-6 py-12 md:py-16 relative">
     <div class="max-w-7xl mx-auto space-y-16">
-      <a href="/products/feather-wand/" class="inline-flex items-center gap-2 text-xs text-(--muted) hover:text-(--accent) transition">
+      <a href="/products/feather-wand/" class="inline-flex items-center gap-2 text-sm text-(--muted) hover:text-(--accent) transition">
         ← Back to Feather Wand
       </a>
 
@@ -120,10 +120,10 @@ const jsonLdExtra = [
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <a href="#install" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover) transition">
+            <a href="#install" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl bg-(--action) text-(--on-action) font-bold text-base hover:bg-(--hover) transition">
               Install Feather Wand Free
             </a>
-            <a href="/products/feather-wand/" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl border border-(--rule) text-(--text) text-sm hover:bg-(--rule) transition">
+            <a href="/products/feather-wand/" data-fw-install data-location="free_hero" class="inline-flex px-5 py-3 rounded-xl border border-(--rule) text-(--text) text-base hover:bg-(--rule) transition">
               Explore the full AI agent
             </a>
           </div>
@@ -131,15 +131,15 @@ const jsonLdExtra = [
           <div class="grid grid-cols-3 gap-3 max-w-2xl">
             <div class="bg-(--panel) border border-(--rule) rounded-xl p-4">
               <div class="text-3xl font-extrabold text-(--accent)">25/mo</div>
-              <div class="text-[10px] tracking-widest text-(--muted) mt-1">FREE MESSAGES</div>
+              <div class="text-xs tracking-widest text-(--muted) mt-1">FREE MESSAGES</div>
             </div>
             <div class="bg-(--panel) border border-(--rule) rounded-xl p-4">
               <div class="text-3xl font-extrabold text-(--ink)">0</div>
-              <div class="text-[10px] tracking-widest text-(--muted) mt-1">API KEYS NEEDED</div>
+              <div class="text-xs tracking-widest text-(--muted) mt-1">API KEYS NEEDED</div>
             </div>
             <div class="bg-(--panel) border border-(--rule) rounded-xl p-4">
               <div class="text-3xl font-extrabold text-(--ink)">1 min</div>
-              <div class="text-[10px] tracking-widest text-(--muted) mt-1">TO FIRST ANSWER</div>
+              <div class="text-xs tracking-widest text-(--muted) mt-1">TO FIRST ANSWER</div>
             </div>
           </div>
         </div>
@@ -148,18 +148,18 @@ const jsonLdExtra = [
           <div class="relative space-y-4">
             <div class="flex items-center gap-3 border-b border-(--rule) pb-4">
               <div>
-                <p class="text-sm font-bold text-(--ink)">Feather Wand</p>
+                <p class="text-base font-bold text-(--ink)">Feather Wand</p>
                 <p class="text-xs text-(--accent)">Free · NVIDIA Nemotron</p>
               </div>
             </div>
             <div class="rounded-xl bg-(--panel) border border-(--rule) p-4 space-y-3">
               <p class="text-xs text-(--muted)">You</p>
-              <p class="text-sm text-(--text)">@testplan Review this test plan before I run it.</p>
+              <p class="text-base text-(--text)">@testplan Review this test plan before I run it.</p>
             </div>
             <div class="rounded-xl bg-(--panel) border border-(--rule) p-4 space-y-3">
               <p class="text-xs text-(--accent)">Feather Wand Free</p>
-              <p class="text-sm text-(--text) leading-relaxed">I found three risks: no response assertion on login, a hard-coded token in the next request, and a results tree listener that can consume memory at scale.</p>
-              <p class="text-[11px] text-(--muted)">24 free messages remaining this month · Connect a provider</p>
+              <p class="text-base text-(--text) leading-relaxed">I found three risks: no response assertion on login, a hard-coded token in the next request, and a results tree listener that can consume memory at scale.</p>
+              <p class="text-xs text-(--muted)">24 free messages remaining this month · Connect a provider</p>
             </div>
           </div>
         </div>
@@ -169,17 +169,17 @@ const jsonLdExtra = [
         <div class="space-y-4">
           <p class="text-xs tracking-widest text-(--accent) uppercase">Install in minutes</p>
           <h2 class="text-2xl md:text-4xl font-extrabold text-(--ink) tracking-tight">From Plugins Manager to first answer</h2>
-          <p class="text-(--muted) leading-relaxed">
+          <p class="text-base text-(--muted) leading-relaxed">
             Requires Apache JMeter 5.6.3 or newer running on Java 17 or newer. If you already use Feather Wand, update it from the Plugins Manager Upgrades tab.
           </p>
-          <p class="text-sm text-(--muted) leading-relaxed">
+          <p class="text-base text-(--muted) leading-relaxed">
             Prefer the editor? <a href={featherWandVsCodeMarketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) underline underline-offset-4">Install Feather Wand for VS Code</a> or get it from the <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer" class="text-(--accent) underline underline-offset-4">Open VSX Registry</a>; it can use an existing JMeter runtime or bootstrap one.
           </p>
-          <ol class="space-y-3 text-sm text-(--text) list-decimal list-inside">
+          <ol class="space-y-3 text-base text-(--text) list-decimal list-inside">
             <li>Open <strong class="text-(--ink)">Options → Plugins Manager → Available Plugins</strong>.</li>
             <li>Search <strong class="text-(--ink)">feather wand</strong> and select <strong class="text-(--ink)">Feather Wand: JMeter AI Agent</strong>.</li>
             <li>Click <strong class="text-(--ink)">Apply Changes and Restart JMeter</strong>.</li>
-            <li>Open Feather Wand with the toolbar wand button, <kbd class="px-1.5 py-0.5 rounded bg-(--panel) text-xs">Ctrl+Shift+A</kbd>, or <strong class="text-(--ink)">Run → AI</strong>.</li>
+            <li>Open Feather Wand with the toolbar wand button, <kbd class="px-1.5 py-0.5 rounded bg-(--panel) text-sm">Ctrl+Shift+A</kbd>, or <strong class="text-(--ink)">Run → AI</strong>.</li>
             <li>Send your first message. <strong class="text-(--ink)">Feather Wand Free</strong> is selected automatically when no other chat provider is configured.</li>
           </ol>
         </div>
@@ -187,39 +187,39 @@ const jsonLdExtra = [
         <div class="bg-(--panel) border border-(--rule) rounded-2xl p-5 md:p-6 space-y-4">
           <div class="flex items-center justify-between gap-4">
             <h3 class="text-lg font-bold text-(--ink)">One-command install</h3>
-            <span class="text-[10px] tracking-widest text-(--accent) uppercase">No Plugins Manager</span>
+            <span class="text-xs tracking-widest text-(--accent) uppercase">No Plugins Manager</span>
           </div>
-          <p class="text-xs text-(--muted)">Detects JMETER_HOME, checks Java 17+, and downloads the latest verified JAR into <code class="text-(--text)">lib/ext/</code>.</p>
+          <p class="text-sm text-(--muted)">Detects JMETER_HOME, checks Java 17+, and downloads the latest verified JAR into <code class="text-(--text)">lib/ext/</code>.</p>
           <div class="space-y-2">
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--accent) shrink-0 uppercase">PowerShell</span>
-              <code class="text-xs sm:text-sm text-(--accent) break-all flex-1">{featherWandOneCommandWin}</code>
-              <button type="button" data-fw-copy={featherWandOneCommandWin} data-copy-method="one_command_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--accent) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-xs text-(--accent) shrink-0 uppercase">PowerShell</span>
+              <code class="text-sm text-(--accent) break-all flex-1">{featherWandOneCommandWin}</code>
+              <button type="button" data-fw-copy={featherWandOneCommandWin} data-copy-method="one_command_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--accent) hover:bg-(--rule) text-sm">Copy</button>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--muted) shrink-0 uppercase">macOS / Linux</span>
-              <code class="text-xs sm:text-sm text-(--text) break-all flex-1">{featherWandOneCommandUnix}</code>
-              <button type="button" data-fw-copy={featherWandOneCommandUnix} data-copy-method="one_command_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-xs text-(--muted) shrink-0 uppercase">macOS / Linux</span>
+              <code class="text-sm text-(--text) break-all flex-1">{featherWandOneCommandUnix}</code>
+              <button type="button" data-fw-copy={featherWandOneCommandUnix} data-copy-method="one_command_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-sm">Copy</button>
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-4 pt-2 border-t border-(--rule)">
             <h4 class="text-sm font-semibold text-(--text)">Plugins Manager CLI</h4>
-            <span class="text-[10px] tracking-widest text-(--muted) uppercase">CI friendly</span>
+            <span class="text-xs tracking-widest text-(--muted) uppercase">CI friendly</span>
           </div>
           <div class="space-y-2">
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--muted) shrink-0 uppercase">Windows</span>
-              <code class="text-xs sm:text-sm text-(--text) break-all flex-1">{commandWin}</code>
-              <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-xs text-(--muted) shrink-0 uppercase">Windows</span>
+              <code class="text-sm text-(--text) break-all flex-1">{commandWin}</code>
+              <button type="button" data-fw-copy={commandWin} data-copy-method="cli_windows" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-sm">Copy</button>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center rounded-xl bg-(--panel) border border-(--rule) px-3.5 py-2.5">
-              <span class="text-[11px] text-(--muted) shrink-0 uppercase">macOS / Linux</span>
-              <code class="text-xs sm:text-sm text-(--text) break-all flex-1">{commandNix}</code>
-              <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-xs">Copy</button>
+              <span class="text-xs text-(--muted) shrink-0 uppercase">macOS / Linux</span>
+              <code class="text-sm text-(--text) break-all flex-1">{commandNix}</code>
+              <button type="button" data-fw-copy={commandNix} data-copy-method="cli_unix" class="shrink-0 px-3 py-1.5 rounded-lg border border-(--rule) text-(--text) hover:bg-(--rule) text-sm">Copy</button>
             </div>
           </div>
-          <p data-fw-status aria-live="polite" class="text-xs text-(--accent) min-h-[1rem]"></p>
+          <p data-fw-status aria-live="polite" class="text-sm text-(--accent) min-h-[1rem]"></p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="https://github.com/QAInsights/jmeter-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-fw-install data-location="free_install" class="inline-flex px-4 py-2 rounded-lg bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)">Download latest release →</a>
             <a href="/quickstart/" data-fw-install data-location="free_install" class="inline-flex px-4 py-2 rounded-lg border border-(--rule) text-(--text) text-sm hover:bg-(--rule)">Full quickstart →</a>
@@ -231,7 +231,7 @@ const jsonLdExtra = [
         <div class="space-y-3 max-w-3xl">
           <p class="text-xs tracking-widest text-(--accent) uppercase">What you get</p>
           <h2 class="text-2xl md:text-4xl font-extrabold text-(--ink) tracking-tight">A real test drive, not a demo video</h2>
-          <p class="text-(--muted) leading-relaxed">Use your monthly allowance against the JMeter plan already open on your desktop. The value is in the context: assertions, samplers, variables, extractors, listeners, and workload settings.</p>
+          <p class="text-base text-(--muted) leading-relaxed">Use your monthly allowance against the JMeter plan already open on your desktop. The value is in the context: assertions, samplers, variables, extractors, listeners, and workload settings.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {included.map((item) => (
@@ -269,9 +269,9 @@ const jsonLdExtra = [
             <table class="w-full min-w-[520px] text-sm">
               <thead>
                 <tr class="border-b border-(--rule) text-left">
-                  <th class="px-5 py-3 text-[10px] tracking-widest text-(--muted) uppercase">Capability</th>
-                  <th class="px-5 py-3 text-[10px] tracking-widest text-(--accent) uppercase">Free</th>
-                  <th class="px-5 py-3 text-[10px] tracking-widest text-(--muted) uppercase">Your provider</th>
+                  <th class="px-5 py-3 text-xs tracking-widest text-(--muted) uppercase">Capability</th>
+                  <th class="px-5 py-3 text-xs tracking-widest text-(--accent) uppercase">Free</th>
+                  <th class="px-5 py-3 text-xs tracking-widest text-(--muted) uppercase">Your provider</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-(--rule)">
@@ -306,7 +306,7 @@ const jsonLdExtra = [
           <p class="text-xs tracking-widest text-(--accent) uppercase">Privacy posture</p>
           <h2 class="text-2xl md:text-3xl font-extrabold text-(--ink) tracking-tight mt-2">What happens to your prompts?</h2>
         </div>
-        <div class="space-y-4 text-sm text-(--muted) leading-relaxed">
+        <div class="space-y-4 text-base text-(--muted) leading-relaxed">
           <p>
             Free messages pass through jmeter.ai to DeepInfra paid NVIDIA Nemotron inference. DeepInfra states that inference prompts are not used for training or retained; requests are processed in memory and request metadata is logged. The jmeter.ai worker stores quota and usage counts, not message content.
           </p>
@@ -324,11 +324,11 @@ const jsonLdExtra = [
         <div class="grid gap-3 md:grid-cols-2">
           {faqs.map((faq) => (
             <details class="bg-(--panel) border border-(--rule) rounded-xl group">
-              <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer list-none select-none text-sm font-semibold text-(--ink)">
+              <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer list-none select-none text-base font-semibold text-(--ink)">
                 {faq.question}
                 <span class="ml-auto text-(--muted) text-xs transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
               </summary>
-              <p class="px-5 pb-5 text-sm text-(--muted) leading-relaxed">{faq.answer}</p>
+              <p class="px-5 pb-5 text-base text-(--muted) leading-relaxed">{faq.answer}</p>
             </details>
           ))}
         </div>
@@ -339,11 +339,11 @@ const jsonLdExtra = [
           <div class="flex-1 space-y-2">
             <p class="text-xs tracking-widest text-(--accent) uppercase">Ready when you are</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-(--ink) tracking-tight">Install it. Open your plan. Ask the first question.</h2>
-            <p class="text-sm text-(--muted) leading-relaxed max-w-2xl">When your monthly free messages run out, wait for next month’s reset or connect your own provider for unlimited chat and Agent Mode — or keep a fully local workflow with Ollama.</p>
+            <p class="text-base text-(--muted) leading-relaxed max-w-2xl">When your monthly free messages run out, wait for next month’s reset or connect your own provider for unlimited chat and Agent Mode, or keep a fully local workflow with Ollama.</p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
-            <a href="#install" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl bg-(--action) text-(--on-action) font-bold text-sm hover:bg-(--hover)">Install Free</a>
-            <a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" target="_blank" rel="noopener noreferrer" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl border border-(--rule) text-(--text) text-sm hover:bg-(--rule)">Read the announcement ↗</a>
+            <a href="#install" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl bg-(--action) text-(--on-action) font-bold text-base hover:bg-(--hover)">Install Free</a>
+            <a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" target="_blank" rel="noopener noreferrer" data-fw-install data-location="free_bottom" class="inline-flex px-5 py-3 rounded-xl border border-(--rule) text-(--text) text-base hover:bg-(--rule)">Read the announcement ↗</a>
           </div>
         </div>
       </section>

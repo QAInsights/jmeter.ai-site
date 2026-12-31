@@ -79,7 +79,7 @@ const scenes = [
 
 <style>
   #feather-story {
-    --header: 65px;
+    --header: var(--jmai-header-height, 65px);
     --screen: calc(100svh - var(--header));
     --step: clamp(260px, 60svh, 680px);
     overflow-anchor: none;
@@ -129,7 +129,7 @@ const scenes = [
     align-self: flex-end;
     margin-inline-end: max(12px, (100% - 1240px) / 2);
     padding: 8px;
-    font-size: 14px;
+    font-size: 0.9375rem;
     color: var(--muted);
   }
   .skip:hover {
@@ -142,7 +142,7 @@ const scenes = [
     text-wrap: balance;
   }
   h2 {
-    font-size: clamp(30px, 3.4vw, 40px);
+    font-size: clamp(1.875rem, 1.25rem + 1.5vw, 2.5rem);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.046em;
@@ -165,22 +165,22 @@ const scenes = [
     overflow: visible;
   }
   p {
-    font-size: clamp(15px, 1.3vw, 17px);
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
     color: var(--muted);
     margin: 17px auto 0;
     max-width: 47em;
   }
   @media (max-width: 1023px) {
     #feather-story {
-      --header: 71px;
+      --header: var(--jmai-header-height, 71px);
     }
   }
   @media (max-width: 680px) {
     h2 {
-      font-size: clamp(23px, 6.6vw, 30px);
+      font-size: clamp(1.5rem, 1rem + 2.5vw, 1.875rem);
     }
     p {
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.35;
       margin-top: 14px;
       max-width: 29em;
@@ -188,7 +188,7 @@ const scenes = [
   }
   @media (max-height: 480px) {
     h2 {
-      font-size: 24px;
+      font-size: 1.5rem;
     }
     p {
       display: none;
@@ -317,11 +317,27 @@ const scenes = [
 
   const capabilities = story.querySelector<HTMLElement>("#capabilities")!;
   const captions = story.querySelector<HTMLElement>(".captions")!;
+  const siteHeader = document.querySelector<HTMLElement>("header");
+  function measureHeader() {
+    if (!siteHeader) return;
+    story.style.setProperty("--header", `${Math.round(siteHeader.getBoundingClientRect().height)}px`);
+  }
   function measureCaptions() {
     stage.style.setProperty("--captions-height", captions.getBoundingClientRect().height + "px");
   }
-  const sizeObserver = new ResizeObserver(measureCaptions);
+  const sizeObserver = new ResizeObserver((entries) => {
+    let headerChanged = false;
+    for (const entry of entries) {
+      if (entry.target === siteHeader) headerChanged = true;
+      if (entry.target === captions) measureCaptions();
+    }
+    if (headerChanged) {
+      measureHeader();
+      updateScene();
+    }
+  });
   sizeObserver.observe(captions, { box: "border-box" });
+  if (siteHeader) sizeObserver.observe(siteHeader, { box: "border-box" });
 
   story.querySelector(".skip")!.addEventListener("click", finishStory);
   capabilities.addEventListener("focusin", (event) => {
@@ -362,8 +378,12 @@ const scenes = [
   );
   story.dataset.scene = "";
   // Set the final layout before the browser positions an incoming fragment link.
+  measureHeader();
   measureCaptions();
   updateScene();
-  window.addEventListener("resize", updateScene);
+  window.addEventListener("resize", () => {
+    measureHeader();
+    updateScene();
+  });
   observer.observe(story);
 </script>

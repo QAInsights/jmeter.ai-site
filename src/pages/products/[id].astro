@@ -87,7 +87,7 @@ const jsonLdExtra =
               href={product.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs font-medium rounded-lg bg-(--panel) border border-(--rule) hover:bg-(--rule) transition text-(--text)"
+              class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm font-medium rounded-lg bg-(--panel) border border-(--rule) hover:bg-(--rule) transition text-(--text)"
             >
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -97,7 +97,7 @@ const jsonLdExtra =
             {product.id === "feather-wand" && (
               <a
                 href="/products/feather-wand/changelog/"
-                class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs font-medium rounded-lg border border-(--rule) bg-(--panel) text-(--accent) hover:bg-(--rule) transition"
+                class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm font-medium rounded-lg border border-(--rule) bg-(--panel) text-(--accent) hover:bg-(--rule) transition"
               >
                 Changelog
               </a>
@@ -111,13 +111,13 @@ const jsonLdExtra =
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-5 flex flex-col md:flex-row md:items-center gap-4 max-w-4xl">
               <div class="flex-1">
                 <p class="text-xs tracking-widest text-(--accent) uppercase">Feather Wand Free</p>
-                <p class="text-sm text-(--text) mt-1">
+                <p class="text-base text-(--text) mt-1">
                   Start with 25 free AI chat messages/month in JMeter (resets monthly): no account, credit card, or API key.
                 </p>
               </div>
               <a
                 href="/feather-wand-free/"
-                class="shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-(--panel) hover:bg-(--rule) text-(--accent) border border-(--rule) transition"
+                class="shrink-0 inline-flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-(--panel) hover:bg-(--rule) text-(--accent) border border-(--rule) transition"
               >
                 Try without an API key →
               </a>
@@ -136,21 +136,21 @@ const jsonLdExtra =
                   <span class="text-4xl md:text-5xl font-extrabold text-(--accent) leading-none">
                     {featherWandDownloads.display}
                   </span>
-                  <span class="text-[10px] tracking-widest text-(--muted) mt-1">DOWNLOADS</span>
+                  <span class="text-xs tracking-widest text-(--muted) mt-1">DOWNLOADS</span>
                 </div>
                 <div class="h-12 w-px bg-(--rule)" />
                 <div>
-                  <p class="text-sm md:text-base font-semibold text-(--ink)">
+                  <p class="text-base font-semibold text-(--ink)">
                     {featherWandDownloads.full} Feather Wand downloads from GitHub Releases
                   </p>
-                  <p class="text-xs text-(--muted) mt-0.5">
+                  <p class="text-sm text-(--muted) mt-0.5">
                     Installed via JMeter Plugins Manager across CI/CD pipelines, QA labs, and production environments.
                   </p>
                 </div>
               </div>
               <a
                 href="#installation"
-                class="sm:ml-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-(--panel) hover:bg-(--rule) text-(--accent) border border-(--rule) transition"
+                class="sm:ml-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-(--panel) hover:bg-(--rule) text-(--accent) border border-(--rule) transition"
               >
                 Install now →
               </a>
@@ -163,7 +163,7 @@ const jsonLdExtra =
             <div class="flex flex-wrap gap-2">
               {product.badges.map((badge) => (
                 <span
-                  class="inline-flex px-3 py-1 rounded-md text-[11px] font-semibold tracking-wider border border-(--rule) bg-(--panel) text-(--text)"
+                  class="inline-flex px-3 py-1 rounded-md text-xs font-semibold tracking-wider border border-(--rule) bg-(--panel) text-(--text)"
                 >
                   {badge.label}
                 </span>
@@ -177,7 +177,7 @@ const jsonLdExtra =
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
               {product.infoCards.map((card) => (
                 <div class="bg-(--panel) border border-(--rule) rounded-xl p-4 relative overflow-hidden">
-                  <div class="text-[10px] tracking-widest text-(--muted) mb-1">{card.label}</div>
+                  <div class="text-xs tracking-widest text-(--muted) mb-1">{card.label}</div>
                   <div class="text-sm font-semibold" style={`color: ${card.color}`}>
                     {card.value}
                   </div>
@@ -260,20 +260,20 @@ const jsonLdExtra =
                   <code>{product.agentMode.enableProperty}</code>
                 </span>
               </div>
-              <p class="text-xs text-(--muted) leading-relaxed max-w-3xl">{product.agentMode.providersNote}</p>
+              <p class="text-sm text-(--muted) leading-relaxed max-w-3xl">{product.agentMode.providersNote}</p>
             </div>
 
             <!-- Tool groups -->
             <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {product.agentMode.toolGroups.map((group) => (
                 <div class="bg-(--panel) border border-(--rule) rounded-xl p-5">
-                  <h3 class="text-sm font-bold text-(--ink) mb-3 flex items-center gap-2">
+                  <h3 class="text-base font-bold text-(--ink) mb-3 flex items-center gap-2">
                     <span aria-hidden="true">{group.emoji}</span> {group.label}
-                    <span class="ml-auto text-[10px] text-(--muted)">{group.tools.length} tools</span>
+                    <span class="ml-auto text-xs text-(--muted)">{group.tools.length} tools</span>
                   </h3>
                   <ul class="space-y-2">
                     {group.tools.map((tool) => (
-                      <li class="text-xs">
+                      <li class="text-sm">
                         <code class="text-(--accent)">{tool.name}</code>
                         <span class="text-(--muted)">: {tool.description}</span>
                       </li>
@@ -284,12 +284,12 @@ const jsonLdExtra =
 
               <!-- Safety card -->
               <div class="bg-(--panel) border border-(--rule) rounded-xl p-5">
-                <h3 class="text-sm font-bold text-(--ink) mb-3 flex items-center gap-2">
+                <h3 class="text-base font-bold text-(--ink) mb-3 flex items-center gap-2">
                   <span aria-hidden="true">🛡️</span> Safety Gates
                 </h3>
                 <ul class="space-y-2">
                   {product.agentMode.safety.map((s) => (
-                    <li class="text-xs text-(--muted) leading-relaxed flex gap-2">
+                    <li class="text-sm text-(--muted) leading-relaxed flex gap-2">
                       <span class="text-(--accent) shrink-0" aria-hidden="true">▪</span>
                       {s}
                     </li>
@@ -304,8 +304,8 @@ const jsonLdExtra =
               <div class="grid gap-3 md:grid-cols-2">
                 {product.agentMode.examples.map((ex) => (
                   <div class="bg-(--panel) border border-(--rule) rounded-xl p-4 space-y-2">
-                    <p class="text-sm text-(--text) italic">"{ex.request}"</p>
-                    <p class="text-[11px] text-(--muted) flex flex-wrap items-center gap-1">
+                    <p class="text-base text-(--text) italic">"{ex.request}"</p>
+                    <p class="text-sm text-(--muted) flex flex-wrap items-center gap-1">
                       {ex.chain.map((tool, i) => (
                         <>
                           {i > 0 && <span class="text-(--muted)" aria-hidden="true">→</span>}
@@ -333,7 +333,7 @@ const jsonLdExtra =
                 {product.toolComparison.headingPrefix}{" "}
                 <span style="color: var(--accent);">{product.toolComparison.headingHighlight}</span>
               </h2>
-              <p class="text-(--muted) leading-relaxed max-w-3xl">{product.toolComparison.subtitle}</p>
+              <p class="text-base text-(--muted) leading-relaxed max-w-3xl">{product.toolComparison.subtitle}</p>
             </div>
 
             <div class="bg-(--panel) border border-(--rule) rounded-xl overflow-hidden">
@@ -341,7 +341,7 @@ const jsonLdExtra =
                 <table class="w-full min-w-[760px] text-sm">
                   <thead>
                     <tr class="border-b border-(--rule)">
-                      <th class="text-left px-5 py-4 text-[10px] tracking-widest text-(--muted) uppercase align-bottom">
+                      <th class="text-left px-5 py-4 text-xs tracking-widest text-(--muted) uppercase align-bottom">
                         Capability
                       </th>
                       {product.toolComparison.columns.map((col, ci) => (
@@ -391,7 +391,7 @@ const jsonLdExtra =
               </div>
             </div>
 
-            <p class="text-xs text-(--muted) leading-relaxed max-w-3xl">
+            <p class="text-sm text-(--muted) leading-relaxed max-w-3xl">
               Feather Wand is not a replacement for a general coding agent: it embeds Codex, Claude Code, and other
               CLIs so you can reach for them when the job outgrows the JMeter GUI.
             </p>
@@ -422,11 +422,11 @@ const jsonLdExtra =
               <div class="space-y-3">
                 {product.faqs.map((faq) => (
                   <details class="bg-(--panel) border border-(--rule) rounded-xl group">
-                    <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer list-none select-none text-sm font-semibold text-(--ink)">
+                    <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer list-none select-none text-base font-semibold text-(--ink)">
                       {faq.question}
                       <span class="ml-auto text-(--muted) text-xs transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
                     </summary>
-                    <p class="px-5 pb-5 text-sm text-(--muted) leading-relaxed">{faq.answer}</p>
+                    <p class="px-5 pb-5 text-base text-(--muted) leading-relaxed">{faq.answer}</p>
                   </details>
                 ))}
               </div>

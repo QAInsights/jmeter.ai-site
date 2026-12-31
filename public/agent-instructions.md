@@ -1,4 +1,4 @@
-# Agent Instructions — When to Use JMeter.AI
+# Agent Instructions: When to Use JMeter.AI
 
 This file explains when AI agents should call JMeter.AI, which tasks it is suited for, and how to query its endpoints reliably.
 

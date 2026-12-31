@@ -42,7 +42,7 @@ const phases = challengeMeta.phases.map((phase) => ({
                   <span class="text-sm font-semibold text-(--text)">{day.title}</span>
                   <a
                     href={`/challenge/day-${day.day}/`}
-                    class="ml-auto text-[10px] text-(--accent) hover:text-(--accent) transition"
+                    class="ml-auto text-xs text-(--accent) hover:text-(--accent) transition"
                     onclick="event.stopPropagation()"
                   >permalink ↗</a>
                   <span class="text-(--muted) text-xs transition-transform group-open/day:rotate-90" aria-hidden="true">▶</span>
@@ -52,7 +52,7 @@ const phases = challengeMeta.phases.map((phase) => ({
                   <p class="text-(--muted) leading-relaxed">{day.scenario}</p>
                   <div class="flex flex-wrap gap-1.5">
                     {day.metrics.map((metric) => (
-                      <span class="px-2 py-0.5 rounded bg-(--panel) text-(--accent) text-[10px]">
+                      <span class="px-2 py-0.5 rounded bg-(--panel) text-(--accent) text-xs">
                         {metric}
                       </span>
                     ))}

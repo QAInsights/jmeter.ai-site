@@ -31,7 +31,7 @@ const { themes } = Astro.props;
         {/* Theme name */}
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold tracking-wide" style={`font-family: var(--font-sans); color: ${theme.colors.text};`}>{theme.name}</span>
-          {!theme.dark && <span class="text-[9px] px-1.5 py-0.5 rounded font-bold" style={`font-family: var(--font-mono); background: ${theme.colors.accent}20; color: ${theme.colors.accent};`}>LIGHT</span>}
+          {!theme.dark && <span class="text-xs px-1.5 py-0.5 rounded font-bold" style={`font-family: var(--font-mono); background: ${theme.colors.accent}20; color: ${theme.colors.accent};`}>LIGHT</span>}
         </div>
 
         {/* Color swatches */}
@@ -58,7 +58,7 @@ const { themes } = Astro.props;
         </div>
 
         {/* LaF class */}
-        <div class="mt-2 text-[9px] truncate opacity-60" style={`font-family: var(--font-mono); color: ${theme.colors.textMuted};`}>{theme.lafClass}</div>
+        <div class="mt-2 text-xs truncate opacity-60" style={`font-family: var(--font-mono); color: ${theme.colors.textMuted};`}>{theme.lafClass}</div>
       </button>
     ))}
   </div>
@@ -68,6 +68,6 @@ const { themes } = Astro.props;
     <button id="theme-reset" class="text-xs px-4 py-2 rounded-lg border border-jm-border text-jm-text-muted hover:text-jm-text hover:border-jm-border-light transition-colors" style="font-family: var(--font-mono);">
       Reset to Default
     </button>
-    <span class="text-[10px] text-jm-text-muted" style="font-family: var(--font-mono);" id="theme-active-label">Active: JMeter Dark</span>
+    <span class="text-xs text-jm-text-muted" style="font-family: var(--font-mono);" id="theme-active-label">Active: JMeter Dark</span>
   </div>
 </div>

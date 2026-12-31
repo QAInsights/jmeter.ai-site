@@ -44,6 +44,6 @@ describe("Feather Wand changelog data", () => {
   });
 
   it("keeps public copy free of em dashes", () => {
-    expect(JSON.stringify(changelogEntries)).not.toContain("—");
+    expect(JSON.stringify(changelogEntries)).not.toContain("\u2014");
   });
 });

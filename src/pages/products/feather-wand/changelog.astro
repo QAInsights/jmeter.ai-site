@@ -84,15 +84,15 @@ const jsonLdExtra = [
 
           <dl class="grid grid-cols-3 gap-3 min-w-full sm:min-w-[430px]">
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-4">
-              <dt class="text-[10px] tracking-widest text-(--muted) uppercase">Releases</dt>
+              <dt class="text-xs tracking-widest text-(--muted) uppercase">Releases</dt>
               <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-(--ink)">{changelogStats.releaseCount}</dd>
             </div>
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-4">
-              <dt class="text-[10px] tracking-widest text-(--muted) uppercase">Latest</dt>
+              <dt class="text-xs tracking-widest text-(--muted) uppercase">Latest</dt>
               <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-(--accent)">v{changelogStats.latestVersion}</dd>
             </div>
             <div class="bg-(--panel) border border-(--rule) rounded-2xl p-4">
-              <dt class="text-[10px] tracking-widest text-(--muted) uppercase">First</dt>
+              <dt class="text-xs tracking-widest text-(--muted) uppercase">First</dt>
               <dd class="mt-2 text-2xl md:text-3xl font-extrabold text-(--ink)">v{changelogStats.firstVersion}</dd>
             </div>
           </dl>
@@ -148,13 +148,13 @@ const jsonLdExtra = [
         <div class="grid gap-8 lg:grid-cols-[220px_1fr]">
           <aside class="hidden lg:block">
             <nav class="sticky top-28 bg-(--panel) border border-(--rule) rounded-2xl p-4" aria-label="Release groups">
-              <p class="text-[10px] tracking-widest text-(--muted) uppercase mb-3">Versions</p>
+              <p class="text-xs tracking-widest text-(--muted) uppercase mb-3">Versions</p>
               <ul class="space-y-1">
                 {changelogMajors.map((major) => (
                   <li>
                     <a href={`#major-${major.replace(".", "-").replace("Initial", "initial")}`} class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-(--muted) hover:text-(--accent) hover:bg-(--rule) transition">
                       <span>{major}</span>
-                      <span class="text-[10px] text-(--muted)">{entriesFor(major).length + (major === latest.major ? 1 : 0)}</span>
+                      <span class="text-xs text-(--muted)">{entriesFor(major).length + (major === latest.major ? 1 : 0)}</span>
                     </a>
                   </li>
                 ))}

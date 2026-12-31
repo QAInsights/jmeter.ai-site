@@ -558,7 +558,7 @@ main() {
   fi
   info ""
   info "Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A (Cmd+Shift+A on macOS), or Run -> AI."
-  info "Includes 25 free messages/month with Feather Wand Free — no API key required."
+  info "Includes 25 free messages/month with Feather Wand Free: no API key required."
 }
 
 main "$@"

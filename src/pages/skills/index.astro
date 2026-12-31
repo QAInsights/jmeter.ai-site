@@ -49,7 +49,7 @@ const breadcrumbSchema = {
 >
   <main class="px-4 sm:px-6 py-10 md:py-16 relative">
     <div class="max-w-7xl mx-auto space-y-8">
-      <a href="/" class="vf-focus inline-flex items-center gap-2 rounded px-1 py-0.5 text-xs text-(--muted) hover:text-(--accent) transition">
+      <a href="/" class="vf-focus inline-flex items-center gap-2 rounded px-1 py-0.5 text-sm text-(--muted) hover:text-(--accent) transition">
         ← Home
       </a>
 
@@ -58,8 +58,8 @@ const breadcrumbSchema = {
         <h1 class="text-3xl md:text-5xl font-extrabold text-(--ink) tracking-tight">
           JMeter Skills Directory
         </h1>
-        <p class="text-sm sm:text-base text-(--muted) leading-relaxed">
-          Reusable <code class="font-mono text-xs sm:text-sm text-(--ink)">SKILL.md</code> playbooks for Apache JMeter samplers, configs, correlation, and performance best practices. Copy or download into <code class="font-mono text-xs sm:text-sm text-(--ink)">~/.jmeter-ai/skills/</code>.
+        <p class="text-base sm:text-lg text-(--muted) leading-relaxed max-w-[65ch]">
+          Reusable <code class="font-mono text-sm sm:text-base text-(--ink)">SKILL.md</code> playbooks for Apache JMeter samplers, configs, correlation, and performance best practices. Copy or download into <code class="font-mono text-sm sm:text-base text-(--ink)">~/.jmeter-ai/skills/</code>.
         </p>
       </header>
 
@@ -82,7 +82,7 @@ const breadcrumbSchema = {
               type="search"
               placeholder="Search skills, samplers, elements..."
               aria-label="Search skills, samplers, and JMeter elements"
-              class="vf-focus w-full rounded-lg border border-(--rule) bg-(--page) pl-9 pr-3 py-2 text-sm text-(--ink) placeholder:text-(--muted)"
+              class="vf-focus w-full rounded-lg border border-(--rule) bg-(--page) pl-9 pr-3 py-2 text-base text-(--ink) placeholder:text-(--muted)"
             />
           </div>
 
@@ -95,7 +95,7 @@ const breadcrumbSchema = {
               type="button"
               data-status-filter="all"
               aria-pressed="true"
-              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap bg-(--accent) text-(--page)"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-sm font-medium cursor-pointer whitespace-nowrap bg-(--accent) text-(--page)"
             >
               All
             </button>
@@ -103,7 +103,7 @@ const breadcrumbSchema = {
               type="button"
               data-status-filter="importable"
               aria-pressed="false"
-              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-sm font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
             >
               Importable ({importableCount})
             </button>
@@ -111,7 +111,7 @@ const breadcrumbSchema = {
               type="button"
               data-status-filter="builtin"
               aria-pressed="false"
-              class="status-pill vf-focus rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
+              class="status-pill vf-focus rounded-md px-2.5 py-1 text-sm font-medium cursor-pointer whitespace-nowrap text-(--text) hover:underline underline-offset-4"
             >
               Built-in ({builtinCount})
             </button>
@@ -130,7 +130,7 @@ const breadcrumbSchema = {
               role="tab"
               aria-selected="true"
               data-category-filter="All"
-              class="cat-pill vf-focus shrink-0 rounded-full border border-(--accent) bg-(--accent) px-3 py-1 text-xs font-semibold text-(--page) cursor-pointer whitespace-nowrap"
+              class="cat-pill vf-focus shrink-0 rounded-full border border-(--accent) bg-(--accent) px-3 py-1 text-sm font-semibold text-(--page) cursor-pointer whitespace-nowrap"
             >
               All <span class="opacity-80">({totalSkills})</span>
             </button>
@@ -140,19 +140,19 @@ const breadcrumbSchema = {
                 role="tab"
                 aria-selected="false"
                 data-category-filter={category}
-                class="cat-pill vf-focus shrink-0 rounded-full border border-(--rule) bg-(--panel) px-3 py-1 text-xs text-(--text) hover:border-(--accent) cursor-pointer whitespace-nowrap"
+                class="cat-pill vf-focus shrink-0 rounded-full border border-(--rule) bg-(--panel) px-3 py-1 text-sm text-(--text) hover:border-(--accent) cursor-pointer whitespace-nowrap"
               >
                 {category} <span class="opacity-80">({categoryCounts.get(category) ?? 0})</span>
               </button>
             ))}
           </div>
 
-          <span id="skills-count" class="hidden md:inline-block shrink-0 font-mono text-xs tabular-nums text-(--muted)" aria-live="polite">
+          <span id="skills-count" class="hidden md:inline-block shrink-0 font-mono text-sm tabular-nums text-(--muted)" aria-live="polite">
             {totalSkills} skills
           </span>
         </div>
 
-        <p id="skills-count-mobile" class="md:hidden font-mono text-xs tabular-nums text-(--muted)" aria-live="polite">
+        <p id="skills-count-mobile" class="md:hidden font-mono text-sm tabular-nums text-(--muted)" aria-live="polite">
           {totalSkills} skills
         </p>
       </section>
@@ -205,7 +205,7 @@ const breadcrumbSchema = {
               </div>
 
               <div class="flex-1 p-4 space-y-3">
-                <h2 class="text-sm font-bold text-(--ink)">
+                <h2 class="text-base font-bold text-(--ink)">
                   <a
                     href={`/skills/${skill.slug}/`}
                     class="vf-focus rounded hover:underline underline-offset-4"
@@ -213,7 +213,7 @@ const breadcrumbSchema = {
                     {skill.title}
                   </a>
                 </h2>
-                <p class="text-xs leading-relaxed text-(--text)">
+                <p class="text-sm leading-relaxed text-(--text)">
                   {skill.description}
                 </p>
                 <div class="flex flex-wrap gap-1.5 pt-1">
@@ -231,7 +231,7 @@ const breadcrumbSchema = {
                     type="button"
                     data-copy-skill={skill.slug}
                     aria-label={`Copy ${skill.slug} SKILL.md`}
-                    class="vf-focus inline-flex items-center gap-1 rounded-md border border-(--rule) bg-(--panel) px-2.5 py-1 text-xs font-medium text-(--ink) hover:border-(--accent) cursor-pointer"
+                    class="vf-focus inline-flex items-center gap-1.5 rounded-md border border-(--rule) bg-(--panel) px-2.5 py-1.5 text-sm font-medium text-(--ink) hover:border-(--accent) cursor-pointer"
                   >
                     <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                       <rect width="14" height="14" x="8" y="8" rx="2"></rect>
@@ -244,7 +244,7 @@ const breadcrumbSchema = {
                     href={`/skills/${skill.slug}/SKILL.md`}
                     download={`${skill.slug}-SKILL.md`}
                     aria-label={`Download ${skill.slug} SKILL.md`}
-                    class="vf-focus inline-flex items-center gap-1 rounded-md border border-(--rule) bg-(--page) px-2.5 py-1 text-xs font-medium text-(--ink) hover:border-(--accent)"
+                    class="vf-focus inline-flex items-center gap-1.5 rounded-md border border-(--rule) bg-(--page) px-2.5 py-1.5 text-sm font-medium text-(--ink) hover:border-(--accent)"
                   >
                     <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -257,7 +257,7 @@ const breadcrumbSchema = {
 
                 <a
                   href={`/skills/${skill.slug}/`}
-                  class="vf-focus rounded px-1.5 py-1 text-xs font-semibold text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
+                  class="vf-focus rounded px-1.5 py-1 text-sm font-semibold text-(--accent) hover:underline underline-offset-4 whitespace-nowrap"
                 >
                   Inspect →
                 </a>
@@ -268,14 +268,14 @@ const breadcrumbSchema = {
       </div>
 
       <div id="skills-empty" class="hidden rounded-xl border border-(--rule) bg-(--panel) p-8 text-center space-y-3">
-        <p class="text-sm font-semibold text-(--ink)">No skills match your filters</p>
-        <p class="text-xs text-(--muted)">
+        <p class="text-base font-semibold text-(--ink)">No skills match your filters</p>
+        <p class="text-sm text-(--muted)">
           Try searching for a JMeter element like <code class="font-mono">CSV</code>, <code class="font-mono">JSON</code>, <code class="font-mono">Groovy</code>, or <code class="font-mono">HTTP</code>.
         </p>
         <button
           id="skills-reset"
           type="button"
-          class="vf-focus rounded-lg border border-(--rule) bg-(--page) px-3 py-1.5 text-xs font-medium text-(--accent) hover:underline cursor-pointer"
+          class="vf-focus rounded-lg border border-(--rule) bg-(--page) px-3.5 py-2 text-sm font-medium text-(--accent) hover:underline cursor-pointer"
         >
           Reset filters
         </button>

@@ -16,7 +16,7 @@ Use JMeter.AI when a user needs:
 - **30-Day Performance Testing Challenge scenarios**: Fetch daily exercises, metrics, and solutions via `GET https://jmeter.ai/api/v1/challenge` or `GET https://jmeter.ai/api/v1/challenge/{day}` (`1`–`30`).
 - **Canonical JMeter scripting guidance**: Read `https://jmeter.ai/skill.md` for JMX structure, correlation, Groovy scripting, and CI/CD patterns.
 
-Do not use JMeter.AI to run live cloud load tests against external targets or to mutate state — the public JSON API is strictly read-only (`GET`, `HEAD`, `OPTIONS`).
+Do not use JMeter.AI to run live cloud load tests against external targets or to mutate state: the public JSON API is strictly read-only (`GET`, `HEAD`, `OPTIONS`).
 
 ### How Agents Should Call JMeter.AI
 - Request `https://jmeter.ai/` with `Accept: text/markdown` for a Markdown homepage (returns `Vary: Accept`).
@@ -185,10 +185,10 @@ JMeter.AI is maintained by NaveenKumar Namachivayam, a performance engineering e
 contributor, and content creator.
 
 - **About Page**: https://jmeter.ai/about/
-- **Trace Design System**: https://jmeter.ai/design/ — Horizon colors and design rules for the website; see the [H3 spec](https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md) for the Feather Wand plugin.
+- **Trace Design System**: https://jmeter.ai/design/: Horizon colors and design rules for the website; see the [H3 spec](https://github.com/QAInsights/jmeter-ai/blob/main/docs/design/H3.md) for the Feather Wand plugin.
 - **Contact Page**: https://jmeter.ai/contact/
 - **Privacy Policy**: https://jmeter.ai/privacy/
-- **Feather Wand Security & Enterprise Approval**: https://jmeter.ai/security/ — deployment
+- **Feather Wand Security & Enterprise Approval**: https://jmeter.ai/security/: deployment
   and data residency options, admin controls, and a print-friendly InfoSec review checklist.
 - **Author**: NaveenKumar Namachivayam
 - **Website**: https://qainsights.com
