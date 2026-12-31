@@ -16,10 +16,10 @@ describe("Feather Wand changelog data", () => {
   });
 
   it("starts with the latest stable release and ends with the initial release", () => {
-    expect(changelogEntries[0].version).toBe("4.2.2");
+    expect(changelogEntries[0].version).toBe("4.3.0");
     expect(changelogEntries[0].featured).toBe(true);
-    expect(changelogEntries.filter((entry) => entry.featured).map((entry) => entry.version)).toEqual(["4.2.2"]);
-    expect(changelogEntries.slice(0, 4).map((entry) => entry.version)).toEqual(["4.2.2", "4.2.1", "4.2.0", "4.1.1"]);
+    expect(changelogEntries.filter((entry) => entry.featured).map((entry) => entry.version)).toEqual(["4.3.0"]);
+    expect(changelogEntries.slice(0, 4).map((entry) => entry.version)).toEqual(["4.3.0", "4.2.2", "4.2.1", "4.2.0"]);
     expect(changelogEntries.at(-1)?.version).toBe("0.0.1");
   });
 
@@ -28,6 +28,7 @@ describe("Feather Wand changelog data", () => {
     expect(latest.highlights).toBeUndefined();
     expect(changelogNoteCount(latest)).toBe(7);
 
+    expect(changelogNoteCount(changelogEntries.find((entry) => entry.version === "4.3.0")!)).toBe(8);
     expect(changelogNoteCount(changelogEntries.find((entry) => entry.version === "4.2.2")!)).toBe(8);
     expect(changelogNoteCount(changelogEntries.find((entry) => entry.version === "4.2.1")!)).toBe(10);
     expect(changelogNoteCount(changelogEntries.find((entry) => entry.version === "4.2.0")!)).toBe(8);
