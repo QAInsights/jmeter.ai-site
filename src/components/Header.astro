@@ -13,7 +13,7 @@ const navLinks = [
 ---
 
 <header class="sticky top-0 z-50 bg-(--page) border-b border-(--rule) px-4 sm:px-6 py-4">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
     <a href="/" aria-label="JMeter.ai home" class="flex min-h-8 min-w-8 items-center justify-center">
       <img
         src="/images/feather-wand.webp"
@@ -41,7 +41,7 @@ const navLinks = [
       }
     </nav>
 
-    <div class="flex items-center gap-1 sm:gap-3">
+    <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-3 min-w-0">
       <div class="relative group flex items-center" data-testimonial-tooltip-wrap>
         <a
           href="https://forms.gle/gEMZ2w3MRYvMSNmD9"
@@ -116,7 +116,7 @@ const navLinks = [
           href="/feather-wand-free/"
           data-fw-header-install
           data-location="header"
-          class="inline-flex items-center justify-center min-h-8 px-2.5 sm:px-3.5 py-1.5 text-sm font-bold rounded-lg bg-(--action) text-(--on-action) hover:bg-(--hover) transition whitespace-nowrap" style="background:var(--action);color:var(--on-action)"
+          class="hidden sm:inline-flex items-center justify-center min-h-8 px-2.5 sm:px-3.5 py-1.5 text-sm font-bold rounded-lg bg-(--action) text-(--on-action) hover:bg-(--hover) transition whitespace-nowrap" style="background:var(--action);color:var(--on-action)"
         >Install Free</a>
       )}
 
@@ -202,9 +202,14 @@ const navLinks = [
   const header = document.querySelector<HTMLElement>("header");
   const syncHeaderOffset = () => {
     if (!header) return;
+    const rect = header.getBoundingClientRect();
     document.documentElement.style.setProperty(
       "--jmai-header-bottom",
-      `${Math.round(header.getBoundingClientRect().bottom)}px`,
+      `${Math.round(rect.bottom)}px`,
+    );
+    document.documentElement.style.setProperty(
+      "--jmai-header-height",
+      `${Math.round(rect.height)}px`,
     );
   };
   let headerOffsetFrame = 0;
@@ -219,6 +224,9 @@ const navLinks = [
   window.addEventListener("load", syncHeaderOffset, { once: true });
   window.addEventListener("scroll", scheduleHeaderOffset, { passive: true });
   window.addEventListener("resize", scheduleHeaderOffset, { passive: true });
+  if (header && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(scheduleHeaderOffset).observe(header);
+  }
 
   const toggleBtn = document.getElementById("mobile-menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");

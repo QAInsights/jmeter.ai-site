@@ -31,7 +31,7 @@
 
 ## 1. TEST PLANNING & STRATEGY
 
-### 1.1 — Generate a Performance Test Strategy Document
+### 1.1: Generate a Performance Test Strategy Document
 ```
 Act as a senior performance engineer. Generate a comprehensive performance test strategy document for a [REST API / web application / microservices system] that handles [describe the system briefly]. 
 
@@ -48,7 +48,7 @@ Include:
 Format as a professional document with sections and tables where appropriate.
 ```
 
-### 1.2 — Define SLA Targets from Business Requirements
+### 1.2: Define SLA Targets from Business Requirements
 ```
 I have the following business requirements for my application:
 [Paste business requirements or NFRs here]
@@ -63,7 +63,7 @@ Convert these into measurable SLA targets for performance testing. Define:
 Explain the rationale behind each threshold.
 ```
 
-### 1.3 — Performance Test Scope Definition
+### 1.3: Performance Test Scope Definition
 ```
 I am testing [application name] which has the following user journeys:
 [List top 3–5 user journeys]
@@ -77,7 +77,7 @@ Help me define the performance test scope:
 - Entry and exit criteria
 ```
 
-### 1.4 — Test Type Selection
+### 1.4: Test Type Selection
 ```
 My application is [describe: e-commerce / banking API / streaming platform / etc.].
 Expected peak concurrent users: [N]
@@ -92,7 +92,7 @@ Which performance test types should I run and in what order? For each test type,
 - What to watch for
 ```
 
-### 1.5 — NFR Review Checklist
+### 1.5: NFR Review Checklist
 ```
 Review the following Non-Functional Requirements (NFRs) for completeness and testability:
 [Paste NFR document or list]
@@ -110,7 +110,7 @@ Output as a table: NFR | Measurable | Testable | Gap | Recommendation
 
 ## 2. WORKLOAD DESIGN & CONCURRENCY MODELING
 
-### 2.1 — Workload Model from Production Metrics
+### 2.1: Workload Model from Production Metrics
 ```
 Here is my production traffic data from the last 30 days:
 [Paste Datadog / Grafana / CloudWatch metrics or describe: peak RPS, average RPS, peak concurrent users]
@@ -124,7 +124,7 @@ Design a realistic workload model for performance testing:
 - Load profile diagram (ASCII or table)
 ```
 
-### 2.2 — Little's Law Calculation
+### 2.2: Little's Law Calculation
 ```
 Help me calculate the required virtual users using Little's Law.
 
@@ -136,7 +136,7 @@ Given:
 Show the full calculation, explain each variable, and tell me what VU count to configure in JMeter / k6.
 ```
 
-### 2.3 — Transaction Mix Design
+### 2.3: Transaction Mix Design
 ```
 My application has the following user actions based on analytics:
 - [Action 1]: [% of traffic]
@@ -152,7 +152,7 @@ Design a transaction mix for performance testing that:
 Show the mix as a table and provide the JMeter / k6 configuration approach.
 ```
 
-### 2.4 — Ramp-Up Profile Generator
+### 2.4: Ramp-Up Profile Generator
 ```
 Design a ramp-up profile for the following test scenario:
 
@@ -173,16 +173,16 @@ Provide:
 
 ## 3. JMETER SCRIPT GENERATION
 
-### 3.1 — Generate JMeter Test Plan (JMX) for REST API
+### 3.1: Generate JMeter Test Plan (JMX) for REST API
 ```
 Generate a complete JMeter test plan (.jmx XML) for the following REST API:
 
 Base URL: [https://api.example.com]
 Authentication: [Bearer token / Basic Auth / OAuth2 / API Key]
 Endpoints to test:
-  1. [GET /endpoint1] — [description]
-  2. [POST /endpoint2] — request body: [JSON body]
-  3. [PUT /endpoint3] — [description]
+  1. [GET /endpoint1]: [description]
+  2. [POST /endpoint2]: request body: [JSON body]
+  3. [PUT /endpoint3]: [description]
 
 Requirements:
 - Thread Group: [N] users, [N]s ramp-up, [N] loops
@@ -196,7 +196,7 @@ Requirements:
 Output valid JMX XML with proper indentation.
 ```
 
-### 3.2 — JMeter Thread Group Configuration
+### 3.2: JMeter Thread Group Configuration
 ```
 Help me configure JMeter Thread Groups for the following scenario:
 
@@ -214,7 +214,7 @@ Provide configurations for:
 Include XML snippets and explain the difference between each approach.
 ```
 
-### 3.3 — HTTP Request Sampler with Headers
+### 3.3: HTTP Request Sampler with Headers
 ```
 Generate a JMeter HTTP Request sampler with the following specification:
 
@@ -235,20 +235,20 @@ Include:
 - Timeout configuration (connect: 5000ms, response: 30000ms)
 ```
 
-### 3.4 — JMeter Config Element Setup
+### 3.4: JMeter Config Element Setup
 ```
 Generate JMeter config elements for the following test plan:
 
-1. HTTP Request Defaults — Base URL: [URL], connection timeout: 5000, response timeout: 30000
-2. HTTP Cookie Manager — clear each iteration: yes
-3. HTTP Cache Manager — clear each iteration: yes
-4. User Defined Variables — define: [list variables and values]
-5. CSV Data Set Config — file: testdata.csv, variables: [names], delimiter: comma, recycle: true, stop on EOF: false
+1. HTTP Request Defaults: Base URL: [URL], connection timeout: 5000, response timeout: 30000
+2. HTTP Cookie Manager: clear each iteration: yes
+3. HTTP Cache Manager: clear each iteration: yes
+4. User Defined Variables: define: [list variables and values]
+5. CSV Data Set Config: file: testdata.csv, variables: [names], delimiter: comma, recycle: true, stop on EOF: false
 
 Output each as a valid JMX XML snippet.
 ```
 
-### 3.5 — JMeter Distributed Testing Setup
+### 3.5: JMeter Distributed Testing Setup
 ```
 I need to run JMeter in distributed mode with:
 - 1 master node
@@ -264,7 +264,7 @@ Provide:
 - Common issues and fixes (firewall, RMI, SSL)
 ```
 
-### 3.6 — Backend Listener Configuration (InfluxDB / Grafana)
+### 3.6: Backend Listener Configuration (InfluxDB / Grafana)
 ```
 Configure JMeter Backend Listener to send metrics to InfluxDB for Grafana dashboards.
 
@@ -285,16 +285,16 @@ Provide:
 
 ## 4. K6 SCRIPT GENERATION
 
-### 4.1 — k6 Load Test Script for REST API
+### 4.1: k6 Load Test Script for REST API
 ```
 Generate a complete k6 load test script in JavaScript/TypeScript for:
 
 Base URL: [https://api.example.com]
 Authentication: [Bearer token / API Key in header]
 Scenarios to test:
-  1. [GET /endpoint] — [description]
-  2. [POST /endpoint] — body: [JSON]
-  3. [PUT /endpoint] — [description]
+  1. [GET /endpoint]: [description]
+  2. [POST /endpoint]: body: [JSON]
+  3. [PUT /endpoint]: [description]
 
 Requirements:
 - Use k6 scenarios with executor: ramping-vus
@@ -306,7 +306,7 @@ Requirements:
 - handleSummary to export JSON report
 ```
 
-### 4.2 — k6 Scenarios Configuration
+### 4.2: k6 Scenarios Configuration
 ```
 I need k6 scenarios for a mixed workload with different user behaviors:
 
@@ -321,7 +321,7 @@ Generate the k6 options object with:
 - Console output explanation
 ```
 
-### 4.3 — k6 to JMeter Comparison
+### 4.3: k6 to JMeter Comparison
 ```
 I have this k6 script:
 [Paste k6 script]
@@ -340,7 +340,7 @@ Also highlight any k6 features that have no direct JMeter equivalent and suggest
 
 ## 5. GATLING SCRIPT GENERATION
 
-### 5.1 — Gatling Simulation for HTTP API
+### 5.1: Gatling Simulation for HTTP API
 ```
 Generate a Gatling simulation in Java DSL for:
 
@@ -365,7 +365,7 @@ Include:
 
 ## 6. CORRELATION & DYNAMIC VALUES
 
-### 6.1 — Identify Correlation Candidates
+### 6.1: Identify Correlation Candidates
 ```
 I have the following HTTP response from my application:
 [Paste response headers and body]
@@ -380,7 +380,7 @@ Identify all values that need to be correlated (extracted and reused in subseque
 Output as a table: Field | Location | Extractor Type | Expression | Used In
 ```
 
-### 6.2 — JMeter Extractor Configuration
+### 6.2: JMeter Extractor Configuration
 ```
 Generate JMeter extractor configurations for the following dynamic values:
 
@@ -397,13 +397,13 @@ For each, provide:
 - Scope (main sample only vs sub-samples)
 ```
 
-### 6.3 — OAuth2 / JWT Token Handling
+### 6.3: OAuth2 / JWT Token Handling
 ```
 My application uses OAuth2 with JWT tokens. The flow is:
 1. POST /oauth/token with client_id, client_secret, grant_type
 2. Extract access_token from response
 3. Use Bearer ${access_token} in all subsequent requests
-4. Token expires every [N] minutes — needs refresh
+4. Token expires every [N] minutes: needs refresh
 
 Implement this in JMeter:
 - Login request with token extraction
@@ -417,7 +417,7 @@ Implement this in JMeter:
 
 ## 7. TEST DATA & PARAMETERIZATION
 
-### 7.1 — Test Data Strategy
+### 7.1: Test Data Strategy
 ```
 My performance test requires the following data:
 
@@ -436,7 +436,7 @@ Design a test data strategy covering:
 Provide sample CSV header rows and a data generation SQL or script snippet.
 ```
 
-### 7.2 — CSV Data Set Config Best Practices
+### 7.2: CSV Data Set Config Best Practices
 ```
 I am using a CSV file with [N] rows for [N] virtual users in JMeter.
 
@@ -454,7 +454,7 @@ For each scenario provide:
 - Gotchas with thread count vs row count mismatch
 ```
 
-### 7.3 — Dynamic Test Data Generation with Groovy
+### 7.3: Dynamic Test Data Generation with Groovy
 ```
 Generate a JSR223 PreProcessor Groovy script that creates dynamic test data per iteration:
 
@@ -472,7 +472,7 @@ Store each as a JMeter variable accessible via ${varName}. Add comments explaini
 
 ## 8. ASSERTIONS & VALIDATIONS
 
-### 8.1 — Comprehensive Assertion Setup
+### 8.1: Comprehensive Assertion Setup
 ```
 Generate a complete set of JMeter assertions for an HTTP request that:
 - Returns HTTP 200 OK
@@ -486,14 +486,14 @@ Provide XML for:
 1. Response Assertion (status code)
 2. Response Assertion (content type header)
 3. JSON Assertion (body content)
-4. Response Assertion (negative — must not contain)
+4. Response Assertion (negative: must not contain)
 5. Duration Assertion (SLA enforcement)
 6. Size Assertion
 
 Include scope and failure message for each.
 ```
 
-### 8.2 — JSON Schema Validation
+### 8.2: JSON Schema Validation
 ```
 I need to validate that my API response matches an expected JSON schema. The expected structure is:
 [Paste expected JSON response]
@@ -509,7 +509,7 @@ Generate:
 
 ## 9. CI/CD PIPELINE INTEGRATION
 
-### 9.1 — JMeter in Jenkins Pipeline
+### 9.1: JMeter in Jenkins Pipeline
 ```
 Generate a Jenkins declarative pipeline (Jenkinsfile) that:
 1. Checks out the JMeter test plan from Git
@@ -525,7 +525,7 @@ Generate a Jenkins declarative pipeline (Jenkinsfile) that:
 Include the JMeter command, threshold-checking script (bash or Groovy), and pipeline triggers.
 ```
 
-### 9.2 — k6 in GitHub Actions
+### 9.2: k6 in GitHub Actions
 ```
 Generate a GitHub Actions workflow file that:
 1. Triggers on push to main and on schedule (daily at 2am UTC)
@@ -538,7 +538,7 @@ Generate a GitHub Actions workflow file that:
 Include secrets handling for API_KEY and the full YAML workflow.
 ```
 
-### 9.3 — Performance Gate in CI/CD
+### 9.3: Performance Gate in CI/CD
 ```
 I want to implement a performance quality gate in my CI/CD pipeline. Our thresholds are:
 - p95 response time < [N]ms
@@ -560,7 +560,7 @@ Include error handling for missing or empty results files.
 
 ## 10. RESULTS ANALYSIS & BOTTLENECK IDENTIFICATION
 
-### 10.1 — JTL Analysis and Interpretation
+### 10.1: JTL Analysis and Interpretation
 ```
 Analyze the following JMeter JTL (CSV) summary data:
 
@@ -569,13 +569,13 @@ Analyze the following JMeter JTL (CSV) summary data:
 Provide:
 - Overall assessment: Pass / Fail / Warning against typical SLAs
 - Identification of slowest transactions and likely causes
-- Error rate analysis — which transactions are failing?
-- Throughput analysis — are we hitting the target?
+- Error rate analysis: which transactions are failing?
+- Throughput analysis: are we hitting the target?
 - Recommendations for optimization
 - Whether the test was resource-limited or application-limited based on these numbers
 ```
 
-### 10.2 — Percentile Analysis Deep Dive
+### 10.2: Percentile Analysis Deep Dive
 ```
 Explain and analyze the following response time distribution for [endpoint name]:
 
@@ -595,7 +595,7 @@ Interpret:
 - Recommended investigation steps for outlier transactions
 ```
 
-### 10.3 — Bottleneck Identification Framework
+### 10.3: Bottleneck Identification Framework
 ```
 My load test results show the following symptoms:
 [Describe: slow response times / high error rate / throughput plateau / GC pauses / connection pool exhaustion / etc.]
@@ -610,7 +610,7 @@ Walk me through a systematic bottleneck identification process:
 7. Recommended APM queries (Datadog / Dynatrace / Grafana Loki/Tempo)
 ```
 
-### 10.4 — Throughput vs Response Time Analysis
+### 10.4: Throughput vs Response Time Analysis
 ```
 I ran a step-load test and collected the following data:
 
@@ -629,7 +629,7 @@ Analyze:
 
 ## 11. OBSERVABILITY & APM INTEGRATION
 
-### 11.1 — Correlating JMeter Results with APM
+### 11.1: Correlating JMeter Results with APM
 ```
 During my load test, I observed the following in JMeter:
 - Spike in p99 response time at [time] during [VU count]
@@ -646,7 +646,7 @@ Guide me on:
 - How to set up APM alerts triggered during load tests
 ```
 
-### 11.2 — JMeter + InfluxDB + Grafana Stack Setup
+### 11.2: JMeter + InfluxDB + Grafana Stack Setup
 ```
 Set up a complete real-time monitoring stack for JMeter:
 
@@ -662,7 +662,7 @@ Provide:
 6. How to annotate the Grafana dashboard with test start/end events
 ```
 
-### 11.3 — Prometheus Metrics from Application During Load Test
+### 11.3: Prometheus Metrics from Application During Load Test
 ```
 My Spring Boot application exposes Prometheus metrics via /actuator/prometheus.
 
@@ -683,7 +683,7 @@ Generate:
 
 ## 12. API PERFORMANCE TESTING
 
-### 12.1 — REST API Full CRUD Load Test
+### 12.1: REST API Full CRUD Load Test
 ```
 Generate a JMeter test plan for full CRUD operations on a REST API:
 
@@ -702,7 +702,7 @@ Requirements:
 - Think time: 1–3 seconds (Gaussian Random Timer)
 ```
 
-### 12.2 — GraphQL Performance Testing
+### 12.2: GraphQL Performance Testing
 ```
 I need to performance test a GraphQL API at [endpoint: /graphql].
 
@@ -718,7 +718,7 @@ Generate:
 - How to identify expensive resolvers using APM
 ```
 
-### 12.3 — gRPC Load Testing
+### 12.3: gRPC Load Testing
 ```
 I need to load test a gRPC service with the following proto definition:
 [Paste proto snippet or describe service methods]
@@ -740,7 +740,7 @@ Include:
 
 ## 13. DATABASE & JDBC TESTING
 
-### 13.1 — JMeter JDBC Load Test
+### 13.1: JMeter JDBC Load Test
 ```
 Generate a JMeter JDBC test plan for database performance testing:
 
@@ -763,7 +763,7 @@ Include:
 - Full JMX XML output
 ```
 
-### 13.2 — Connection Pool Exhaustion Diagnosis
+### 13.2: Connection Pool Exhaustion Diagnosis
 ```
 During my load test, I'm seeing errors like:
 "Cannot get a connection, pool error: Timeout waiting for connection"
@@ -783,7 +783,7 @@ Diagnose and fix:
 
 ## 14. WEBSOCKET & GRPC TESTING
 
-### 14.1 — WebSocket Load Test in JMeter
+### 14.1: WebSocket Load Test in JMeter
 ```
 Generate a JMeter test plan for WebSocket load testing:
 
@@ -808,7 +808,7 @@ Requirements:
 
 ## 15. DISTRIBUTED & CLOUD EXECUTION
 
-### 15.1 — JMeter on Kubernetes
+### 15.1: JMeter on Kubernetes
 ```
 Deploy and run JMeter distributed tests on Kubernetes:
 
@@ -827,7 +827,7 @@ Provide:
 - How to scale workers horizontally with kubectl
 ```
 
-### 15.2 — Grafana k6 Cloud Configuration
+### 15.2: Grafana k6 Cloud Configuration
 ```
 Configure k6 to run tests on Grafana Cloud k6:
 
@@ -849,7 +849,7 @@ Provide:
 
 ## 16. REPORTING & STAKEHOLDER COMMUNICATION
 
-### 16.1 — Executive Performance Test Summary
+### 16.1: Executive Performance Test Summary
 ```
 I ran a load test with the following results:
 [Paste JMeter summary or k6 output]
@@ -865,7 +865,7 @@ Write an executive summary (non-technical) covering:
 Keep it under 300 words. Avoid technical jargon. Use plain business language.
 ```
 
-### 16.2 — Technical Performance Test Report
+### 16.2: Technical Performance Test Report
 ```
 Generate a detailed technical performance test report based on:
 
@@ -892,7 +892,7 @@ Report should include:
 - Appendix: Raw data reference
 ```
 
-### 16.3 — Performance Regression Comparison
+### 16.3: Performance Regression Comparison
 ```
 Compare these two performance test runs to identify regression:
 
@@ -916,7 +916,7 @@ Analyze:
 
 ## 17. TROUBLESHOOTING & DEBUGGING
 
-### 17.1 — JMeter Out of Memory / Heap Issues
+### 17.1: JMeter Out of Memory / Heap Issues
 ```
 My JMeter test is crashing with OutOfMemoryError or GC overhead limit exceeded after [N] minutes with [N] VUs.
 
@@ -930,7 +930,7 @@ Diagnose and fix:
 - Recommended JVM flags for JMeter at [N] VUs
 ```
 
-### 17.2 — Debug JMeter HTTP Request
+### 17.2: Debug JMeter HTTP Request
 ```
 My JMeter HTTP request is failing with:
 [Paste error: Connection refused / 401 / 403 / 500 / SSL handshake / etc.]
@@ -945,7 +945,7 @@ Help me debug step by step:
 - How to use View Results Tree effectively without memory issues
 ```
 
-### 17.3 — High Error Rate Root Cause Analysis
+### 17.3: High Error Rate Root Cause Analysis
 ```
 My load test has a [N]% error rate. The errors are:
 [Paste error messages from JMeter or describe them]
@@ -964,7 +964,7 @@ Provide a systematic RCA:
 
 ## 18. PRODUCTION TESTING & OBSERVABILITY
 
-### 18.1 — Synthetic Monitoring Design
+### 18.1: Synthetic Monitoring Design
 ```
 Design a synthetic monitoring strategy for production using [k6 Cloud / Grafana Synthetic / Catchpoint]:
 
@@ -984,7 +984,7 @@ Provide:
 - Runbook: What to do when synthetic alert fires
 ```
 
-### 18.2 — Shadow Load Testing
+### 18.2: Shadow Load Testing
 ```
 Explain how to implement shadow load testing for my production system:
 
@@ -1004,7 +1004,7 @@ Cover:
 
 ## 19. GROOVY & JSR223 SCRIPTING
 
-### 19.1 — Groovy Pre/Post Processor Templates
+### 19.1: Groovy Pre/Post Processor Templates
 ```
 Generate Groovy scripts for the following JSR223 use cases in JMeter:
 
@@ -1022,7 +1022,7 @@ Generate Groovy scripts for the following JSR223 use cases in JMeter:
 Include error handling and use JMeter API (vars, props, log) correctly.
 ```
 
-### 19.2 — Groovy HTTP Client in JSR223
+### 19.2: Groovy HTTP Client in JSR223
 ```
 I need to make a secondary HTTP call inside a JSR223 Groovy script (not as a separate JMeter sampler) to:
 - GET [URL] to fetch a lookup value
@@ -1040,7 +1040,7 @@ Show all three approaches and recommend the best one for JMeter performance.
 
 ## 20. PERFORMANCE ENGINEERING BEST PRACTICES
 
-### 20.1 — Performance Testing Checklist
+### 20.1: Performance Testing Checklist
 ```
 Generate a comprehensive performance testing checklist covering all phases:
 
@@ -1060,7 +1060,7 @@ Phase 9: Post-Test Cleanup
 Output as a detailed, actionable Markdown checklist.
 ```
 
-### 20.2 — Common Performance Anti-Patterns
+### 20.2: Common Performance Anti-Patterns
 ```
 List the top 20 performance testing anti-patterns that engineers make with JMeter / k6, covering:
 
@@ -1080,7 +1080,7 @@ Categories to cover:
 - Reporting mistakes
 ```
 
-### 20.3 — Performance Testing Maturity Assessment
+### 20.3: Performance Testing Maturity Assessment
 ```
 Assess the performance testing maturity of my team based on the following current state:
 [Describe: when do you test, what tools, how automated, what metrics you track, how results are used]
@@ -1098,7 +1098,7 @@ Provide:
 - Quick wins achievable in the first 30 days
 ```
 
-### 20.4 — Performance KPIs Dashboard Design
+### 20.4: Performance KPIs Dashboard Design
 ```
 Design a performance engineering KPIs dashboard for a development team.
 

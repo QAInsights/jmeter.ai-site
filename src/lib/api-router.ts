@@ -208,7 +208,7 @@ function routeGet(
     if (!rawId) {
       return jsonResponse(
         {
-          title: `${challengeMeta.heading} — ${challengeMeta.highlight}`,
+          title: `${challengeMeta.heading}: ${challengeMeta.highlight}`,
           count: challengeDays.length,
           phases: challengeMeta.phases.map(({ key, label, range }) => ({ key, label, range })),
           items: challengeDays.map((d) => ({

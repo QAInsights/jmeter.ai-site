@@ -79,7 +79,7 @@ const scenes = [
 
 <style>
   #feather-story {
-    --header: 65px;
+    --header: var(--jmai-header-height, 65px);
     --screen: calc(100svh - var(--header));
     --step: clamp(260px, 60svh, 680px);
     overflow-anchor: none;
@@ -172,7 +172,7 @@ const scenes = [
   }
   @media (max-width: 1023px) {
     #feather-story {
-      --header: 71px;
+      --header: var(--jmai-header-height, 71px);
     }
   }
   @media (max-width: 680px) {
@@ -317,11 +317,27 @@ const scenes = [
 
   const capabilities = story.querySelector<HTMLElement>("#capabilities")!;
   const captions = story.querySelector<HTMLElement>(".captions")!;
+  const siteHeader = document.querySelector<HTMLElement>("header");
+  function measureHeader() {
+    if (!siteHeader) return;
+    story.style.setProperty("--header", `${Math.round(siteHeader.getBoundingClientRect().height)}px`);
+  }
   function measureCaptions() {
     stage.style.setProperty("--captions-height", captions.getBoundingClientRect().height + "px");
   }
-  const sizeObserver = new ResizeObserver(measureCaptions);
+  const sizeObserver = new ResizeObserver((entries) => {
+    let headerChanged = false;
+    for (const entry of entries) {
+      if (entry.target === siteHeader) headerChanged = true;
+      if (entry.target === captions) measureCaptions();
+    }
+    if (headerChanged) {
+      measureHeader();
+      updateScene();
+    }
+  });
   sizeObserver.observe(captions, { box: "border-box" });
+  if (siteHeader) sizeObserver.observe(siteHeader, { box: "border-box" });
 
   story.querySelector(".skip")!.addEventListener("click", finishStory);
   capabilities.addEventListener("focusin", (event) => {
@@ -362,8 +378,12 @@ const scenes = [
   );
   story.dataset.scene = "";
   // Set the final layout before the browser positions an incoming fragment link.
+  measureHeader();
   measureCaptions();
   updateScene();
-  window.addEventListener("resize", updateScene);
+  window.addEventListener("resize", () => {
+    measureHeader();
+    updateScene();
+  });
   observer.observe(story);
 </script>

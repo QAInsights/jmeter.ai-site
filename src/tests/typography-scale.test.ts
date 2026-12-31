@@ -66,7 +66,33 @@ describe("Site-wide typography scale and accessibility", () => {
     expect(hits).toEqual([]);
   });
 
-  it("contains zero em-dashes in this test file", () => {
-    expect(read("src/tests/typography-scale.test.ts")).not.toContain("\u2014");
+  it("contains zero em-dashes across site content, source, and scripts", () => {
+    const files = [
+      ...walkFiles(resolve(root, "src"), /\.(astro|ts|css|md)$/),
+      ...walkFiles(resolve(root, "public"), /\.(txt|md|sh|ps1|webmanifest)$/),
+      resolve(root, "prompts.md"),
+      resolve(root, "skills/jmeter.agent.md"),
+    ];
+    const hits: string[] = [];
+    for (const file of files) {
+      const content = readFileSync(file, "utf-8");
+      if (content.includes("\u2014")) {
+        hits.push(file.replace(root + "/", ""));
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("reflows the mobile header and publishes measured header height for FeatherWandStory", () => {
+    const header = read("src/components/Header.astro");
+    expect(header).toContain("flex-wrap items-center justify-between");
+    expect(header).toContain("hidden sm:inline-flex");
+    expect(header).toContain('"--jmai-header-height"');
+    expect(header).toContain("new ResizeObserver(scheduleHeaderOffset).observe(header)");
+
+    const story = read("src/components/FeatherWandStory.astro");
+    expect(story).toContain("--header: var(--jmai-header-height, 65px)");
+    expect(story).toContain("--header: var(--jmai-header-height, 71px)");
+    expect(story).toContain("sizeObserver.observe(siteHeader");
   });
 });

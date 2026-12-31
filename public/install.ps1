@@ -370,7 +370,7 @@ Need JMeter? Download Apache JMeter 5.6.3+ at https://jmeter.apache.org/download
         }
         Write-Host ''
         Write-Host 'Then open Feather Wand via the toolbar wand icon, Ctrl+Shift+A, or Run -> AI.'
-        Write-Host 'Includes 25 free messages/month with Feather Wand Free — no API key required.'
+        Write-Host 'Includes 25 free messages/month with Feather Wand Free: no API key required.'
     } finally {
         if (Test-Path -LiteralPath $tmpFile) {
             Remove-Item -LiteralPath $tmpFile -Force -ErrorAction SilentlyContinue
