@@ -15,15 +15,16 @@ import {
 <section class="horizon-hero border-b border-(--rule)">
   <div class="mx-auto max-w-7xl space-y-6 px-4 pt-6 pb-14 sm:px-6 md:pt-8 md:pb-20">
     <div class="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-14">
-      <div class="flex flex-col items-start gap-4 text-left">
+      <div class="flex flex-col items-start gap-4 text-left min-w-0">
         <h1 class="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-(--ink) sm:text-4xl lg:text-5xl">
           Feather Wand: Build, Debug, and Fix JMeter Tests with AI.
         </h1>
-        <div class="flex flex-wrap items-center gap-5">
+        <p class="text-base text-(--muted)">{featherWandFreeSummary}</p>
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={featherWandInstallUrl}
             data-cta="installation"
-            class="inline-flex min-h-11 items-center justify-center rounded-md px-5 text-base font-bold transition"
+            class="inline-flex min-h-11 w-full items-center justify-center rounded-md px-5 text-base font-bold transition sm:w-auto"
             style="background:var(--action);color:var(--on-action)"
           >
             Install Feather Wand
@@ -33,20 +34,18 @@ import {
             target="_blank"
             rel="noopener noreferrer"
             data-cta="vscode-extension"
-            class="inline-flex min-h-11 items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-5 text-base font-bold text-(--accent) transition hover:border-(--accent)"
+            class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-(--rule) bg-(--panel) px-5 text-base font-bold text-(--accent) transition hover:border-(--accent) sm:w-auto"
           >
             Get VS Code extension
           </a>
-          <PluginsManagerBadge />
         </div>
-        <p class="text-base text-(--muted)">{featherWandFreeSummary}</p>
         <p class="text-sm text-(--muted)">
-          Using a VS Code-compatible editor? Get the extension on the
+          Using Grok Build, Devin, or VSCodium? Get the extension on the
           <a href={featherWandVsCodeOpenVsxUrl} target="_blank" rel="noopener noreferrer" data-cta="open-vsx-extension" class="font-semibold text-(--accent) underline underline-offset-4">Open VSX Registry</a>.
         </p>
       </div>
 
-      <div class="rounded-md border border-(--rule) bg-(--panel) p-4 sm:p-5">
+      <div class="min-w-0 rounded-md border border-(--rule) bg-(--panel) p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-(--muted)">One-command install</span>
           <div class="flex gap-1.5 text-xs font-semibold" role="group" aria-label="Installer platform">
@@ -80,11 +79,12 @@ import {
             Copy
           </button>
         </div>
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <a href="/quickstart/#upgrade" data-cta="upgrade" class="font-semibold text-(--accent) underline underline-offset-4">
-            Upgrading from an older version? See v{featherWandLatestVersion} upgrade steps →
+        <p id="hero-copy-status" class="mt-2 text-sm text-(--accent) empty:mt-0" role="status" aria-live="polite"></p>
+        <div class="mt-4 flex flex-col items-start gap-3 border-t border-(--rule) pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <PluginsManagerBadge />
+          <a href="/quickstart/#upgrade" data-cta="upgrade" class="text-sm font-semibold text-(--accent) underline underline-offset-4">
+            v{featherWandLatestVersion} upgrade steps →
           </a>
-          <span id="hero-copy-status" class="text-(--accent)" aria-live="polite"></span>
         </div>
       </div>
     </div>

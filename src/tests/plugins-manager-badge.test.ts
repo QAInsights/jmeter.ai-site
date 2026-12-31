@@ -29,10 +29,10 @@ describe("Plugins Manager badge", () => {
     expect(badge).not.toContain('loading="lazy"');
   });
 
-  it("renders in the hero install action row", () => {
+  it("renders in the hero install card footer alongside the upgrade link", () => {
     const hero = read("src/components/Hero.astro");
     expect(hero).toContain('import PluginsManagerBadge from "./PluginsManagerBadge.astro";');
-    expect(hero).toMatch(/data-cta="vscode-extension"[\s\S]*?<PluginsManagerBadge \/>\s*<\/div>/);
+    expect(hero).toMatch(/id="hero-install-cmd"[\s\S]*?<PluginsManagerBadge \/>[\s\S]*?data-cta="upgrade"/);
     expect(hero).not.toContain('data-cta="github"');
   });
 });
