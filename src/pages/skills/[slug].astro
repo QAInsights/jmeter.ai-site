@@ -121,6 +121,7 @@ const webPageSchema = {
           <button
             id="detail-copy-btn"
             type="button"
+            data-skill-slug={skill.slug}
             data-active-file={files[0].id}
             data-short-label={files[0].shortLabel}
             class="vf-focus inline-flex items-center gap-1.5 rounded-lg bg-(--action) px-4 py-2 text-sm font-bold text-(--on-action) hover:bg-(--hover) cursor-pointer whitespace-nowrap"
@@ -136,6 +137,7 @@ const webPageSchema = {
             id="detail-download-link"
             href={files[0].href}
             download={files[0].downloadName}
+            data-skill-slug={skill.slug}
             class="vf-focus inline-flex items-center gap-1.5 rounded-lg border border-(--rule) bg-(--page) px-4 py-2 text-sm font-semibold text-(--ink) hover:border-(--accent) whitespace-nowrap"
           >
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -312,6 +314,7 @@ const webPageSchema = {
   <script type="application/json" id="skill-detail-copy-data" set:html={safeCopyJson}></script>
 
   <script>
+    import { trackEvent } from "../../utils/analytics";
     import { copyText } from "../../utils/copyText";
 
     const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-file-tab]"));
@@ -370,15 +373,31 @@ const webPageSchema = {
     }
 
     copyBtn?.addEventListener("click", async () => {
+      const slug = copyBtn.dataset.skillSlug ?? "";
       const fileId = copyBtn.dataset.activeFile ?? "";
       const shortLabel = copyBtn.dataset.shortLabel ?? "SKILL.md";
       const ok = await copyText(copyMap[fileId] ?? "");
+      if (ok) {
+        trackEvent("skill_copy", {
+          target: `${slug}:${shortLabel}`,
+          location: "skill_detail",
+        });
+      }
       if (copyLabel) {
         copyLabel.textContent = ok ? "Copied!" : "Failed";
         setTimeout(() => {
           copyLabel.textContent = `Copy ${copyBtn.dataset.shortLabel ?? shortLabel}`;
         }, 1500);
       }
+    });
+
+    downloadLink?.addEventListener("click", () => {
+      const slug = downloadLink.dataset.skillSlug ?? "";
+      const file = downloadLink.download || "SKILL.md";
+      trackEvent("skill_download", {
+        target: `${slug}:${file}`,
+        location: "skill_detail",
+      });
     });
   </script>
 </JMeterLayout>

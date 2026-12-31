@@ -243,6 +243,7 @@ const breadcrumbSchema = {
                   <a
                     href={`/skills/${skill.slug}/SKILL.md`}
                     download={`${skill.slug}-SKILL.md`}
+                    data-download-skill={skill.slug}
                     aria-label={`Download ${skill.slug} SKILL.md`}
                     class="vf-focus inline-flex items-center gap-1.5 rounded-md border border-(--rule) bg-(--page) px-2.5 py-1.5 text-sm font-medium text-(--ink) hover:border-(--accent)"
                   >
@@ -286,6 +287,7 @@ const breadcrumbSchema = {
   <script type="application/json" id="skills-copy-data" set:html={safeCopyJson}></script>
 
   <script>
+    import { trackEvent } from "../../utils/analytics";
     import { copyText } from "../../utils/copyText";
 
     const searchInput = document.getElementById("skills-search") as HTMLInputElement | null;
@@ -387,12 +389,24 @@ const breadcrumbSchema = {
         const content = copyMap[slug] ?? "";
         const label = btn.querySelector("span");
         const ok = await copyText(content);
+        if (ok) {
+          trackEvent("skill_copy", { target: slug, location: "skills_directory" });
+        }
         if (label) {
           label.textContent = ok ? "Copied!" : "Failed";
           setTimeout(() => {
             label.textContent = "Copy";
           }, 1500);
         }
+      });
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-download-skill]").forEach((link) => {
+      link.addEventListener("click", () => {
+        trackEvent("skill_download", {
+          target: link.dataset.downloadSkill ?? "",
+          location: "skills_directory",
+        });
       });
     });
   </script>
