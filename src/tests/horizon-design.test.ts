@@ -148,6 +148,7 @@ describe("Horizon web design", () => {
     const hero = read("src/components/Hero.astro");
     expect(hero).toContain("FeatherWandDemoVideo");
     expect(hero).toContain("aria-live=\"polite\"");
+    expect(hero).not.toMatch(/id="hero-copy-status"[^>]*empty:hidden/);
     expect(hero).not.toContain("CreationHeroAnimation");
     expect(hero).not.toContain("Workload preview");
   });
