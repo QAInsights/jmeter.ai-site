@@ -38,9 +38,15 @@ export interface ToolComparison {
   rows: ToolComparisonRow[];
 }
 
+export interface InstallCommand {
+  label: string;
+  code: string;
+}
+
 export interface InstallStep {
   title: string;
   code?: string;
+  commands?: InstallCommand[];
   description: string;
 }
 
@@ -294,12 +300,18 @@ export const products: Product[] = [
       {
         title: "One-Command Installer (No Plugins Manager)",
         description: "Detects JMETER_HOME, checks Java 17+, downloads the latest verified JAR into lib/ext/, and prints the launch command.",
-        code: "# macOS / Linux\ncurl -fsSL https://jmeter.ai/install.sh | sh\n\n# Windows PowerShell\nirm https://jmeter.ai/install.ps1 | iex",
+        commands: [
+          { label: "macOS / Linux", code: "curl -fsSL https://jmeter.ai/install.sh | sh" },
+          { label: "Windows PowerShell", code: "irm https://jmeter.ai/install.ps1 | iex" },
+        ],
       },
       {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
-        code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent\n\n# Windows\nbin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent",
+        commands: [
+          { label: "Linux / macOS", code: "bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent" },
+          { label: "Windows", code: "bin\\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent" },
+        ],
       },
       {
         title: "Manual JAR Install",
@@ -583,7 +595,10 @@ export const products: Product[] = [
       {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
-        code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install superkey\n\n# Windows\nbin\\PluginsManagerCMD.bat install superkey",
+        commands: [
+          { label: "Linux / macOS", code: "bin/PluginsManagerCMD.sh install superkey" },
+          { label: "Windows", code: "bin\\PluginsManagerCMD.bat install superkey" },
+        ],
       },
       {
         title: "Manual JAR Install",
@@ -692,7 +707,10 @@ export const products: Product[] = [
       {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
-        code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install readme-config-element\n\n# Windows\nbin\\PluginsManagerCMD.bat install readme-config-element",
+        commands: [
+          { label: "Linux / macOS", code: "bin/PluginsManagerCMD.sh install readme-config-element" },
+          { label: "Windows", code: "bin\\PluginsManagerCMD.bat install readme-config-element" },
+        ],
       },
       {
         title: "Manual JAR Install",
@@ -799,7 +817,10 @@ export const products: Product[] = [
       {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
-        code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install jmeter-studio-oss\n\n# Windows\nbin\\PluginsManagerCMD.bat install jmeter-studio-oss",
+        commands: [
+          { label: "Linux / macOS", code: "bin/PluginsManagerCMD.sh install jmeter-studio-oss" },
+          { label: "Windows", code: "bin\\PluginsManagerCMD.bat install jmeter-studio-oss" },
+        ],
       },
       {
         title: "Manual JAR Install",
@@ -912,7 +933,10 @@ export const products: Product[] = [
       {
         title: "Plugins Manager CLI",
         description: "Headless and CI-friendly install via the Plugins Manager command line.",
-        code: "# Linux / macOS\nbin/PluginsManagerCMD.sh install prism\n\n# Windows\nbin\\PluginsManagerCMD.bat install prism",
+        commands: [
+          { label: "Linux / macOS", code: "bin/PluginsManagerCMD.sh install prism" },
+          { label: "Windows", code: "bin\\PluginsManagerCMD.bat install prism" },
+        ],
       },
       {
         title: "Manual JAR Install",

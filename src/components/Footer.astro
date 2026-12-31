@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
           <li><a href="/products/prism/" class="hover:text-(--ink) transition">Prism</a></li>
           <li><a href="/products/jmeter-studio/" class="hover:text-(--ink) transition">JMeter Studio</a></li>
           <li><a href="/products/readme-config/" class="hover:text-(--ink) transition">README Config</a></li>
-          <li><a href="https://www.npmjs.com/package/perf-skills" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">perf-skills</a></li>
+          <li><a href="https://www.npmjs.com/package/perf-skills" target="_blank" rel="noopener noreferrer" data-skill-link="perf-skills" class="hover:text-(--ink) transition">perf-skills</a></li>
           <li><a href="https://hub.docker.com/r/qainsights/jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">JMeter Docker Image</a></li>
           <li><a href="https://github.com/marketplace/actions/perfaction-for-jmeter" target="_blank" rel="noopener noreferrer" class="hover:text-(--ink) transition">PerfAction for GitHub Actions</a></li>
         </ul>
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
           <li><a href="/challenge/" class="hover:text-(--ink) transition">30-Day Challenge</a></li>
           <li><a href="/products/academy/" class="hover:text-(--ink) transition">Academy</a></li>
           <li><a href="/prompts/" class="hover:text-(--ink) transition">LLM Prompts</a></li>
-          <li><a href="/skills/" class="hover:text-(--ink) transition">Agent Skills</a></li>
+          <li><a href="/skills/" data-skill-link="skills_directory" class="hover:text-(--ink) transition">Agent Skills</a></li>
         </ul>
       </div>
       <div class="space-y-2">
@@ -60,7 +60,7 @@ const year = new Date().getFullYear();
           <li><a href="/security/" class="hover:text-(--ink) transition">Security &amp; Enterprise</a></li>
           <li><a href="/openapi.json" class="hover:text-(--ink) transition">OpenAPI</a></li>
           <li><a href="/llms.txt" class="hover:text-(--ink) transition">llms.txt</a></li>
-          <li><a href="/skill.md" class="hover:text-(--ink) transition">skill.md</a></li>
+          <li><a href="/skill.md" data-skill-link="skill.md" class="hover:text-(--ink) transition">skill.md</a></li>
           <li><a href="/rss.xml" class="hover:text-(--ink) transition">RSS</a></li>
           <li><a href="/sitemap-index.xml" class="hover:text-(--ink) transition">Sitemap</a></li>
         </ul>
@@ -94,3 +94,18 @@ const year = new Date().getFullYear();
     </p>
   </div>
 </footer>
+
+<script>
+  import { trackEvent } from "../utils/analytics";
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-skill-link]").forEach((link) => {
+    if (link.dataset.bound) return;
+    link.dataset.bound = "1";
+    link.addEventListener("click", () => {
+      trackEvent("skill_click", {
+        target: link.dataset.skillLink,
+        location: "footer",
+      });
+    });
+  });
+</script>
