@@ -6,9 +6,9 @@ const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf-8");
 
 describe("Plugins Manager badge", () => {
-  it("links to the official installation guide with the store light and dark badges", () => {
+  it("links to the searchable Feather Wand catalogue entry with the store light and dark badges", () => {
     const badge = read("src/components/PluginsManagerBadge.astro");
-    expect(badge).toContain("https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage");
+    expect(badge).toContain("https://jmeter-plugins.org/?search=feather-wand-jmeter-ai-agent");
     expect(badge).toContain("jmeter-plugins-manager-store-light.svg");
     expect(badge).toContain("jmeter-plugins-manager-store-dark.svg");
     expect(badge).toContain('data-cta="plugins-manager-badge"');
