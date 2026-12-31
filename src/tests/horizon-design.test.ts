@@ -153,6 +153,15 @@ describe("Horizon web design", () => {
     expect(hero).not.toContain("Workload preview");
   });
 
+  it("shows copy failures in a persistent positioned callout without layout shift", () => {
+    const hero = read("src/components/Hero.astro");
+    expect(hero).toContain("relative mt-3 flex items-center justify-between");
+    expect(hero).toMatch(/id="hero-copy-error"[^>]*aria-hidden="true"[^>]*class="hero-copy-error absolute/);
+    expect(hero).toContain("Copy failed. Select the command and copy it manually.");
+    expect(hero).toMatch(/\.hero-copy-btn\[data-failed\] ~ \.hero-copy-error\s*\{\s*opacity: 1;\s*visibility: visible;/);
+    expect(hero).toMatch(/if \(!\(await copyText\(text\)\)\) \{\s*heroCopyBtn\.setAttribute\("data-failed", ""\);\s*announceCopyStatus\("Copy failed\. Select the command and copy it manually\."\);\s*return;/);
+  });
+
   it("places the free-tier summary and two install buttons cleanly after the hero headline without a download stat", () => {
     const hero = read("src/components/Hero.astro");
     expect(hero).toMatch(/<\/h1>\s*<p[^>]*>\{featherWandFreeSummary\}<\/p>\s*<div[^>]*>\s*<a\s+href=\{featherWandInstallUrl\}\s+data-cta="installation"[\s\S]*?data-cta="vscode-extension"/);

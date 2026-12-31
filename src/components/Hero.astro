@@ -69,7 +69,7 @@ import {
             </button>
           </div>
         </div>
-        <div class="mt-3 flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2.5" style="background:var(--page)">
+        <div class="relative mt-3 flex items-center justify-between gap-3 rounded border border-(--rule) px-3 py-2.5" style="background:var(--page)">
           <code id="hero-install-cmd" class="font-mono text-sm text-(--ink) break-all flex-1">{featherWandOneCommandWin}</code>
           <button
             type="button"
@@ -87,6 +87,13 @@ import {
             </svg>
           </button>
           <span id="hero-copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          <span
+            id="hero-copy-error"
+            aria-hidden="true"
+            class="hero-copy-error absolute right-0 top-[calc(100%+0.5rem)] z-20 w-60 rounded border border-(--rule) bg-(--panel) px-3 py-2 text-xs font-medium leading-5 text-(--ink) shadow-lg"
+          >
+            Copy failed. Select the command and copy it manually.
+          </span>
         </div>
         <div class="mt-4 flex flex-col items-start gap-3 border-t border-(--rule) pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <PluginsManagerBadge />
@@ -137,6 +144,19 @@ import {
   }
   .hero-copy-btn[data-copied] .hero-check-icon {
     display: block;
+  }
+
+  .hero-copy-error {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.25rem);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+    pointer-events: none;
+  }
+  .hero-copy-btn[data-failed] ~ .hero-copy-error {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 </style>
 
@@ -208,8 +228,7 @@ import {
 
     if (!(await copyText(text))) {
       heroCopyBtn.setAttribute("data-failed", "");
-      announceCopyStatus("Copy failed. Select and copy the command.");
-      copyTimer = window.setTimeout(resetCopyFeedback, 2000);
+      announceCopyStatus("Copy failed. Select the command and copy it manually.");
       return;
     }
 
