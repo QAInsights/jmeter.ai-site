@@ -39,12 +39,14 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   provider after restart.
   Chat with 9 LLM providers: Claude, OpenAI, Google Gemini, DeepSeek, Ollama, Grok, Meta Muse,
   AWS Bedrock, and Apple Foundation Models on-device (macOS 26+ on Apple silicon, chat only, no key).
-  Agent Mode is on by default and edits the test plan through 21 tools, including adding elements,
-  setting properties, running tests, and auto-correlating dynamic values. Tool calling works with
-  Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse. Includes embedded AI CLI terminals
+  Agent Mode is on by default and edits the test plan through 29 tools, including adding elements,
+  setting properties, running tests, loading skills, and auto-correlating dynamic values. Tool calling works with
+  Claude, OpenAI, Gemini, DeepSeek, Grok, and Meta Muse. Agent Skills load reusable SKILL.md playbooks
+  on demand, with three built-in skills and custom skills under ~/.jmeter-ai/skills. AGENTS.md stores
+  global custom instructions. Includes embedded AI CLI terminals
   (Claude Code, OpenAI Codex, OpenCode,
   Antigravity, Grok CLI), context-aware @commands (@this, @testplan, @optimize, @lint, @wrap,
-  @code, @usage, @chaos), token-by-token streaming, and smart JSR223 refactoring.
+  @code, @usage, @chaos, @skills), token-by-token streaming, and smart JSR223 refactoring.
   Plugins Manager ID: feather-wand-jmeter-ai-agent.
   One-command installer (no Plugins Manager needed): `curl -fsSL https://jmeter.ai/install.sh | sh` (macOS/Linux) or `irm https://jmeter.ai/install.ps1 | iex` (Windows PowerShell).
   Feather Wand for VS Code: install Feather Wand: JMeter AI Agent from the Visual Studio Marketplace
@@ -55,8 +57,10 @@ Do not use JMeter.AI to run live cloud load tests against external targets or to
   native JSR223 editing, manual proxy or AI browser recording, correlation, headless smoke runs,
   and a loopback Streamable HTTP MCP server. Requires VS Code 1.96+ and Java 17+; it can use an
   existing Apache JMeter 5.6.3+ runtime or bootstrap one.
-  Latest release: v4.2.1 (December 27, 2026) polishes Enhanced UI with a smarter Last run table,
-  Mac appearance fixes, accent-aware icons, and stronger auto-correlation. v4.2.0 added Chaos Test
+  Latest release: v4.2.2 (December 30, 2026) adds Agent Skills, AGENTS.md custom instructions,
+  read-only variable dependency inspection, and a smoother guided first-run demo. v4.2.1 polished
+  Enhanced UI with a smarter Last run table, Mac appearance fixes, accent-aware icons, and stronger
+  auto-correlation. v4.2.0 added Chaos Test
   and Enhanced UI. v4.1.1 added search, filters, and a richer inspector to
   Plan Peek, with the same details available to VS Code. v4.1.0 added a headless daemon for IDE integrations
   with authenticated REST, SSE, and Streamable MCP APIs, plus headless proxy and AI browser
