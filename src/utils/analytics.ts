@@ -36,19 +36,13 @@ function sendWebTelemetry(name: string, params: GtagParams): void {
   });
 
   try {
-    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      const sent = navigator.sendBeacon(
-        WEB_TELEMETRY_ENDPOINT,
-        new Blob([payload], { type: "text/plain" })
-      );
-      if (sent) return;
-    }
     if (typeof fetch === "function") {
       void fetch(WEB_TELEMETRY_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain" },
         body: payload,
         keepalive: true,
+        credentials: "omit",
       }).catch(() => {});
     }
   } catch {

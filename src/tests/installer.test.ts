@@ -42,7 +42,9 @@ describe("One-command installer scripts", () => {
     expect(combined).toContain("irm https://jmeter.ai/install.ps1 | iex");
 
     const fw = products.find((p) => p.id === "feather-wand")!;
-    const fwInstallCode = fw.installation.map((s) => s.code ?? "").join("\n");
+    const fwInstallCode = fw.installation
+      .flatMap((s) => (s.commands ? s.commands.map((c) => c.code) : [s.code ?? ""]))
+      .join("\n");
     expect(fwInstallCode).toContain("https://jmeter.ai/install.sh");
     expect(fwInstallCode).toContain("https://jmeter.ai/install.ps1");
   });

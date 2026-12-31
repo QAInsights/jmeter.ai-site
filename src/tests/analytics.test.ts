@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
+import { products } from "../data/products";
 import { trackEvent, WEB_TELEMETRY_ENDPOINT } from "../utils/analytics";
 
 describe("analytics and Cloudflare web telemetry", () => {
@@ -20,16 +21,22 @@ describe("analytics and Cloudflare web telemetry", () => {
     }
   });
 
-  it("sends anonymous beacons to telemetry.jmeter.ai on production hostnames", async () => {
+  it("sends credential-free keepalive requests to telemetry.jmeter.ai on production hostnames", () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
     const sendBeacon = vi.fn().mockReturnValue(true);
     vi.stubGlobal("window", { location: { hostname: "jmeter.ai", pathname: "/skills/http-sampler/" } });
     vi.stubGlobal("navigator", { doNotTrack: "0", sendBeacon });
+    vi.stubGlobal("fetch", fetchMock);
     try {
       trackEvent("skill_copy", { target: "http-sampler:SKILL.md", location: "skill_detail" });
-      expect(sendBeacon).toHaveBeenCalledOnce();
-      const [url, blob] = sendBeacon.mock.calls[0] as [string, Blob];
+      expect(sendBeacon).not.toHaveBeenCalled();
+      expect(fetchMock).toHaveBeenCalledOnce();
+      const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
       expect(url).toBe(WEB_TELEMETRY_ENDPOINT);
-      expect(JSON.parse(await blob.text())).toEqual({
+      expect(init.method).toBe("POST");
+      expect(init.keepalive).toBe(true);
+      expect(init.credentials).toBe("omit");
+      expect(JSON.parse(String(init.body))).toEqual({
         event: "skill_copy",
         target: "http-sampler:SKILL.md",
         location: "skill_detail",
@@ -40,24 +47,36 @@ describe("analytics and Cloudflare web telemetry", () => {
     }
   });
 
-  it("skips Cloudflare beacons on non-production hostnames and when DNT is enabled", () => {
-    const sendBeacon = vi.fn().mockReturnValue(true);
+  it("skips Cloudflare requests on non-production hostnames and when DNT is enabled", () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("window", { location: { hostname: "localhost", pathname: "/quickstart/" } });
-    vi.stubGlobal("navigator", { doNotTrack: "0", sendBeacon });
+    vi.stubGlobal("navigator", { doNotTrack: "0" });
     try {
       trackEvent("install_command_copy", { method: "one_command_unix", location: "quickstart" });
-      expect(sendBeacon).not.toHaveBeenCalled();
+      expect(fetchMock).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
     }
 
+    vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("window", { location: { hostname: "jmeter.ai", pathname: "/quickstart/" } });
-    vi.stubGlobal("navigator", { doNotTrack: "1", sendBeacon });
+    vi.stubGlobal("navigator", { doNotTrack: "1" });
     try {
       trackEvent("install_command_copy", { method: "one_command_unix", location: "quickstart" });
-      expect(sendBeacon).not.toHaveBeenCalled();
+      expect(fetchMock).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps platform-specific install commands separated so copy never mixes Windows and Unix shells", () => {
+    for (const product of products) {
+      for (const step of product.installation) {
+        if (step.code) {
+          expect(step.code).not.toMatch(/# Windows[\s\S]*# (?:Linux|macOS)|# (?:Linux|macOS)[\s\S]*# Windows/);
+        }
+      }
     }
   });
 
@@ -74,5 +93,6 @@ describe("analytics and Cloudflare web telemetry", () => {
     expect(skillsSlug).toContain('trackEvent("skill_download"');
     expect(installPanel).toContain("skill_install_copy");
     expect(installPanel).toContain("install_command_copy");
+    expect(installPanel).toContain("step.commands");
   });
 });
