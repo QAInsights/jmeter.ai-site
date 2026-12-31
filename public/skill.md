@@ -364,7 +364,7 @@ with open-source editions on GitHub.
 
 | Plugin | Purpose | Plugins Manager ID | Link |
 |---|---|---|---|
-| **Feather Wand** | AI agent for JMeter (MIT), Apache JMeter 5.6.3+ on Java 17+: 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, Apple on-device), Agent Mode on by default with 21 tools, tool calling with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, ChatGPT/Codex, and Claude Code CLI, quick-start settings append to user.properties, headless daemon for IDE integrations and the VS Code extension | `feather-wand-jmeter-ai-agent` | https://jmeter.ai/products/feather-wand/ |
+| **Feather Wand** | AI agent for JMeter (MIT), Apache JMeter 5.6.3+ on Java 17+: 9 LLM providers (Claude, OpenAI, Gemini, DeepSeek, Ollama, Grok, Meta Muse, AWS Bedrock, Apple on-device), Agent Mode on by default with 29 tools, tool calling with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, ChatGPT/Codex, and Claude Code CLI, quick-start settings append to user.properties, headless daemon for IDE integrations and the VS Code extension | `feather-wand-jmeter-ai-agent` | https://jmeter.ai/products/feather-wand/ |
 | **Super Key** | 70+ keyboard shortcuts and VS Code-style command palette for JMeter | `superkey` | https://jmeter.ai/products/super-key/ |
 | **Prism** | Multi-tab interface: open multiple .jmx test plans simultaneously | `prism` | https://jmeter.ai/products/prism/ |
 | **JMeter Studio** | Theme engine: dark mode, FlatLaf themes, icon packs, fonts | `jmeter-studio-oss` | https://jmeter.ai/products/jmeter-studio/ |
@@ -375,7 +375,7 @@ CLI install example: `bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-ag
 
 Feather Wand for VS Code is available as **Feather Wand: JMeter AI Agent** in the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=qainsights.feather-wand-jmeter. VS Code-compatible editors can install it from the Open VSX Registry: https://open-vsx.org/extension/qainsights/feather-wand-jmeter. Install it with `code --install-extension qainsights.feather-wand-jmeter`. It opens .jmx files in a three-pane Agent View with chat, live plan review, AI fixing for broken JMX, native JSR223 editing, recording, correlation, headless smoke runs, and a loopback Streamable HTTP MCP server. It requires VS Code 1.96+ and Java 17+, and can use an existing Apache JMeter 5.6.3+ runtime or bootstrap one.
 
-In Feather Wand 4.2.1, Workload Designer
+In Feather Wand 4.2.2, Agent Skills load reusable SKILL.md playbooks on demand. Three built-in skills cover OAuth2 token refresh, load profile design, and Groovy JSR223 best practices; custom skills live under ~/.jmeter-ai/skills, and the @skills picker inserts @skill:<name>. Global AGENTS.md instructions can be edited in Settings, and read-only variable dependency inspection is available to Agent Mode, the daemon, and MCP clients. Workload Designer
 turns rate or user targets into workload shapes, thread/generator estimates, plan changes,
 and local or distributed JMeter commands. Validate estimates with a calibration run.
 Workload Preflight checks listeners, local CSV availability, EOF settings, and inherited

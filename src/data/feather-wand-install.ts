@@ -6,7 +6,7 @@ export const featherWandVsCodeMarketplaceUrl = "https://marketplace.visualstudio
 export const featherWandVsCodeOpenVsxUrl = "https://open-vsx.org/extension/qainsights/feather-wand-jmeter";
 export const featherWandVsCodeInstallCommand = "code --install-extension qainsights.feather-wand-jmeter";
 
-export const featherWandLatestVersion = "4.2.1";
+export const featherWandLatestVersion = "4.2.2";
 export const featherWandFreeSummary = "25 free chat messages/month, no API key required.";
 export const featherWandFreeDetails = `In v${featherWandLatestVersion}, Feather Wand Free is selected on first run if no other chat provider is configured. You get 25 chat messages per month (resets monthly), plus a separate 10-turn Guided First Run Agent Mode allowance. Otherwise Free is chat-only; connect a supported provider to use Agent Mode on your own plans.`;
 // GitHub Releases JAR download total (22,046 on 2026-12-14); refresh periodically.

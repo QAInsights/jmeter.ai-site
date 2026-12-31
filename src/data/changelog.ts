@@ -19,13 +19,46 @@ const release = (tag: string) => `https://github.com/QAInsights/jmeter-ai/releas
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "4.2.2",
+    date: "December 30, 2026",
+    major: "4.x",
+    url: release("v4.2.2"),
+    compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.2.1...v4.2.2",
+    summary: "Feather Wand 4.2.2 adds Agent Skills, AGENTS.md custom instructions, read-only variable dependency inspection, and a smoother guided first-run demo.",
+    featured: true,
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Agent Skills: load reusable SKILL.md playbooks on demand. Three built-in skills cover OAuth2 token refresh, load profile design, and Groovy JSR223 best practices, and custom skills live under ~/.jmeter-ai/skills with optional reference files.",
+          "@skills picker: browse enabled skills from the composer and insert @skill:<name> when a task needs the full playbook immediately.",
+          "Skills manager: create, edit, duplicate, disable, and delete skills in Settings, with bounded reads, path confinement, atomic writes, and frontmatter preservation.",
+          "AGENTS.md custom instructions: keep global agent rules in ~/.jmeter-ai/AGENTS.md, edit them in Settings, reload them on every run, and reset to the starter template when needed.",
+          "Variable dependency inspection: the read-only get_variable_dependencies tool reports literal variable references and candidate source labels to Agent Mode, the daemon, and MCP clients without exposing values or reading files.",
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          "Guided first run: the demo target card and Run demo button start the Agent demo directly, while custom URLs still use Build & Run.",
+          "Skill prompt use: only a compact catalog enters the system prompt unless a skill is explicitly mentioned or loaded on demand.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Last run ordering: Transaction Controller rows keep their real execution order in shuffled runs, including duplicate labels in unexecuted branches.",
+        ],
+      },
+    ],
+  },
+  {
     version: "4.2.1",
     date: "December 27, 2026",
     major: "4.x",
     url: release("v4.2.1"),
     compareUrl: "https://github.com/QAInsights/jmeter-ai/compare/v4.2.0...v4.2.1",
     summary: "Feather Wand 4.2.1 polishes Enhanced UI: a smarter Last run table, Mac appearance fixes, accent-aware icons, and stronger auto-correlation.",
-    featured: true,
     sections: [
       {
         title: "Improved",

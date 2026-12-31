@@ -190,8 +190,13 @@ export const products: Product[] = [
       },
       {
         title: "Agent Mode",
-        description: "AI autonomously edits your live test plan through 21 tools: add elements, set properties, run tests, and auto-correlate dynamic values, with confirmation-gated destructive ops. Works with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, and OpenRouter.",
+        description: "AI autonomously edits your live test plan through 29 tools: add elements, set properties, run tests, load skills, and auto-correlate dynamic values, with confirmation-gated destructive ops. Works with Claude, OpenAI, Gemini, DeepSeek, Grok, Meta Muse, and OpenRouter.",
         icon: "🤖",
+      },
+      {
+        title: "Agent Skills and custom instructions",
+        description: "Load reusable SKILL.md playbooks only when needed, or force one with @skill:<name>. Start with built-in OAuth2, load profile, and Groovy JSR223 skills; manage custom skills and global AGENTS.md instructions in Settings.",
+        icon: "📚",
       },
       {
         title: "Chaos Test",
@@ -245,7 +250,7 @@ export const products: Product[] = [
       },
       {
         title: "Context-Aware @Commands",
-        description: "@this, @testplan, @optimize, @lint, @wrap, @code, and @usage. Each command understands your currently selected test-plan element.",
+        description: "@this, @testplan, @optimize, @lint, @wrap, @code, and @usage understand your currently selected test-plan element. Use @skills to browse and invoke enabled Agent Skills.",
         icon: "🔍",
       },
       {
@@ -309,7 +314,7 @@ export const products: Product[] = [
     faqs: [
       {
         question: "What ships in Feather Wand 4.x?",
-        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. The 4.x series also adds Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, custom quick replies, and a headless daemon for IDE integrations. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
+        answer: "Workload Designer models load targets and shapes, estimates threads and generator capacity, and prepares shell-specific run commands. Make it pass runs guarded repair rounds verified by real JMeter results. Agent Mode edits your live plan. The 4.x series also adds Agent Skills, AGENTS.md custom instructions, Workload Preflight, contextual chat starters, OpenRouter, a full-window Agent view with Peek plan, read-only Chat, spend limits, custom quick replies, and a headless daemon for IDE integrations. Download the latest release from GitHub Releases or install through JMeter Plugins Manager.",
       },
       {
         question: "What do I need to run a Chaos Test?",
@@ -329,7 +334,7 @@ export const products: Product[] = [
       },
       {
         question: "What is Agent Mode in Feather Wand?",
-        answer: "Agent Mode lets the AI autonomously edit your live test plan through 21 tools: reading the tree, adding and configuring elements, running tests, and detecting plus applying correlations. Destructive operations ask for confirmation, iterations are bounded, and everything is undoable with Ctrl+Z. It works with Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, and Meta Muse models, plus the ChatGPT/Codex, Claude Code, and OpenCode CLI providers, and is on by default; set jmeter.ai.agent.enabled=false to keep it off.",
+        answer: "Agent Mode lets the AI autonomously edit your live test plan through 29 tools: reading the tree, adding and configuring elements, running tests, loading skills, and detecting plus applying correlations. Destructive operations ask for confirmation, iterations are bounded, and everything is undoable with Ctrl+Z. It works with Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, and Meta Muse models, plus the ChatGPT/Codex, Claude Code, and OpenCode CLI providers, and is on by default; set jmeter.ai.agent.enabled=false to keep it off.",
       },
       {
         question: "How do I install Feather Wand?",
@@ -468,7 +473,7 @@ export const products: Product[] = [
         {
           feature: "Autonomous test plan edits",
           values: [
-            "Agent Mode, 21 tools (add, update, delete, move, run, correlate)",
+            "Agent Mode, 29 tools (add, update, delete, move, run, correlate, load skills)",
             "Yes, general file edits",
             "Yes, general file edits",
           ],
