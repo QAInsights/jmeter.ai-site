@@ -74,12 +74,20 @@ import {
           <button
             type="button"
             data-hero-copy
-            class="shrink-0 rounded border border-(--rule) bg-(--panel) px-3 py-1.5 text-sm font-semibold text-(--ink) hover:border-(--accent) hover:text-(--accent) transition"
+            aria-label="Copy install command"
+            title="Copy install command"
+            class="hero-copy-btn shrink-0 inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded border border-(--rule) bg-(--panel) text-(--ink) hover:border-(--accent) hover:text-(--accent) transition"
           >
-            Copy
+            <svg class="hero-copy-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <svg class="hero-check-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
           </button>
+          <span id="hero-copy-status" class="sr-only" role="status" aria-live="polite"></span>
         </div>
-        <p id="hero-copy-status" class="mt-2 text-sm text-(--accent) empty:mt-0" role="status" aria-live="polite"></p>
         <div class="mt-4 flex flex-col items-start gap-3 border-t border-(--rule) pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <PluginsManagerBadge />
           <a href="/quickstart/#upgrade" data-cta="upgrade" class="text-sm font-semibold text-(--accent) underline underline-offset-4">
@@ -116,6 +124,20 @@ import {
     border-color: var(--accent);
     color: var(--ink);
   }
+
+  .hero-copy-btn .hero-check-icon {
+    display: none;
+  }
+  .hero-copy-btn[data-copied] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .hero-copy-btn[data-copied] .hero-copy-icon {
+    display: none;
+  }
+  .hero-copy-btn[data-copied] .hero-check-icon {
+    display: block;
+  }
 </style>
 
 <script>
@@ -131,6 +153,26 @@ import {
   const heroCopyBtn = document.querySelector<HTMLButtonElement>("[data-hero-copy]");
   const heroCopyStatus = document.querySelector<HTMLElement>("#hero-copy-status");
   let activeHeroOs: "win" | "unix" = "win";
+  let copyTimer: number | undefined;
+  let lastAnnouncement = "";
+
+  function announceCopyStatus(message: string) {
+    if (!heroCopyStatus) return;
+    let next = message;
+    if (next === lastAnnouncement) next += "\u00A0";
+    lastAnnouncement = next;
+    heroCopyStatus.textContent = "";
+    requestAnimationFrame(() => {
+      heroCopyStatus.textContent = next;
+    });
+  }
+
+  function resetCopyFeedback() {
+    window.clearTimeout(copyTimer);
+    heroCopyBtn?.removeAttribute("data-copied");
+    heroCopyBtn?.removeAttribute("data-failed");
+    if (heroCopyStatus) heroCopyStatus.textContent = "";
+  }
 
   function setHeroOs(os: "win" | "unix") {
     activeHeroOs = os;
@@ -153,26 +195,30 @@ import {
   osButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       setHeroOs(btn.dataset.heroOs === "unix" ? "unix" : "win");
-      if (heroCopyStatus) heroCopyStatus.textContent = "";
+      resetCopyFeedback();
     });
   });
 
   heroCopyBtn?.addEventListener("click", async () => {
     const text = heroCmdEl?.textContent?.trim() ?? "";
     if (!text) return;
+    window.clearTimeout(copyTimer);
+    heroCopyBtn.removeAttribute("data-copied");
+    heroCopyBtn.removeAttribute("data-failed");
+
     if (!(await copyText(text))) {
-      if (heroCopyStatus) heroCopyStatus.textContent = "Copy unavailable. Select and copy the command.";
+      heroCopyBtn.setAttribute("data-failed", "");
+      announceCopyStatus("Copy failed. Select and copy the command.");
+      copyTimer = window.setTimeout(resetCopyFeedback, 2000);
       return;
     }
+
     trackEvent("install_command_copy", {
       method: activeHeroOs === "win" ? "one_command_windows" : "one_command_unix",
       location: "hero",
     });
-    const original = heroCopyBtn.textContent;
-    heroCopyBtn.textContent = "Copied!";
-    if (heroCopyStatus) heroCopyStatus.textContent = "Copied. Paste into your terminal.";
-    setTimeout(() => {
-      heroCopyBtn.textContent = original;
-    }, 2000);
+    heroCopyBtn.setAttribute("data-copied", "");
+    announceCopyStatus("Copied install command.");
+    copyTimer = window.setTimeout(resetCopyFeedback, 2000);
   });
 </script>
