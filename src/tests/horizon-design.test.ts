@@ -152,15 +152,16 @@ describe("Horizon web design", () => {
     expect(hero).not.toContain("Workload preview");
   });
 
-  it("places the install links immediately after the hero headline without a download stat", () => {
+  it("places the free-tier summary and two install buttons cleanly after the hero headline without a download stat", () => {
     const hero = read("src/components/Hero.astro");
-    expect(hero).toMatch(/<\/h1>\s*<div[^>]*>\s*<a\s+href=\{featherWandInstallUrl\}\s+data-cta="installation"[\s\S]*?<PluginsManagerBadge \/>/);
+    expect(hero).toMatch(/<\/h1>\s*<p[^>]*>\{featherWandFreeSummary\}<\/p>\s*<div[^>]*>\s*<a\s+href=\{featherWandInstallUrl\}\s+data-cta="installation"[\s\S]*?data-cta="vscode-extension"/);
+    expect(hero).toContain("Grok Build, Devin, or VSCodium");
     expect(hero).not.toMatch(/featherWandDownloads|>\s*downloads\s*</i);
   });
 
-  it("places the free-tier note with the left-aligned hero copy and keeps the installer above the demo", () => {
+  it("places the official Plugins Manager badge in the hero installer card above the demo", () => {
     const hero = read("src/components/Hero.astro");
-    expect(hero).toMatch(/class="[^"]*text-left[^"]*"\s*>\s*<h1[\s\S]*?<PluginsManagerBadge \/>[\s\S]*?\{featherWandFreeSummary\}[\s\S]*?id="hero-install-cmd"[\s\S]*?id="demo"[\s\S]*?<FeatherWandDemoVideoTabs\s*\/>/);
+    expect(hero).toMatch(/class="[^"]*text-left[^"]*"\s*>\s*<h1[\s\S]*?\{featherWandFreeSummary\}[\s\S]*?id="hero-install-cmd"[\s\S]*?<PluginsManagerBadge \/>[\s\S]*?id="demo"[\s\S]*?<FeatherWandDemoVideoTabs\s*\/>/);
     expect(hero).not.toContain("Review test plans, design workloads");
   });
 
